@@ -11,7 +11,9 @@ import {
 	useBlockProps,
 } from '@wordpress/block-editor';
 import {
+	BaseControl,
 	Button,
+	CheckboxControl,
 	ComboboxControl,
 	PanelBody,
 	RangeControl,
@@ -23,8 +25,11 @@ import { useSelect } from '@wordpress/data';
 import { date } from '@wordpress/date';
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
+import { TAXONOMIES, matches, outOfDates, shippingLabel } from './match';
 
-const DAY = 86400;
+export { matches };
+
+const SHIPPING = window.purplishShippingClasses || [];
 
 export const LABELS = {
 	bestseller: __( 'Best seller', 'purplish' ),
@@ -40,9 +45,12 @@ const RULES = [
 	{ value: 'tag', label: __( 'Products with a tag', 'purplish' ) },
 	{ value: 'category', label: __( 'Products in a category', 'purplish' ) },
 	{ value: 'sale', label: __( 'Products on sale', 'purplish' ) },
+	{
+		value: 'shipping',
+		label: __( 'Products in a shipping class', 'purplish' ),
+	},
+	{ value: 'all', label: __( 'All products', 'purplish' ) },
 ];
-
-const TAXONOMIES = { tag: 'product_tag', category: 'product_cat' };
 
 const LOOKS = [
 	{ value: 'chip', label: __( 'Chip', 'purplish' ) },
@@ -58,8 +66,6 @@ const SIZES = [
 	{ value: 'l', label: __( 'Large', 'purplish' ) },
 ];
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
-
 const CORNERS = [
 	{ value: 'top-right', label: __( 'Top right', 'purplish' ) },
 	{ value: 'top-left', label: __( 'Top left', 'purplish' ) },
@@ -68,39 +74,52 @@ const CORNERS = [
 ];
 
 /**
- * Whether the rule matches a product, from the `purplish_shelf` field.
+ * The help under the Text field.
  *
- * @param {Object} attributes Block attributes.
- * @param {Object} shelf      The product's rank, flags, terms and creation time.
- * @param {number} now        The time now, in seconds.
- * @param {string} today      Today in the store's timezone, as Y-m-d.
- * @return {boolean} Whether the tag prints on the product.
+ * @param {string}  rule     The tag's rule.
+ * @param {boolean} taxonomy Whether the rule reads a tag or category.
+ * @return {string|undefined} The help, or nothing.
  */
-export function matches( attributes, shelf, now, today ) {
-	const { from, until } = attributes;
-	if (
-		( from && DATE.test( from ) && today < from ) ||
-		( until && DATE.test( until ) && today > until )
-	) {
-		return false;
+function textHelp( rule, taxonomy ) {
+	if ( taxonomy ) {
+		return __(
+			'Leave it empty to use the name of the tag or category.',
+			'purplish'
+		);
 	}
-	if ( TAXONOMIES[ attributes.rule ] ) {
-		const terms =
-			( 'tag' === attributes.rule ? shelf.tags : shelf.cats ) || [];
-		return attributes.term > 0 && terms.includes( attributes.term );
+	if ( 'shipping' === rule ) {
+		return __(
+			'Leave it empty to use the name of the product’s shipping class.',
+			'purplish'
+		);
 	}
-	if ( 'sale' === attributes.rule ) {
-		return !! shelf.sale;
+	if ( 'all' === rule ) {
+		return __(
+			'The tag shows on every product, so it needs its own text, such as Free shipping or Handmade.',
+			'purplish'
+		);
 	}
-	if ( 'featured' === attributes.rule ) {
-		return !! shelf.featured;
+	return undefined;
+}
+
+/**
+ * What the tag says in the editor before it has any words.
+ *
+ * @param {string}  rule     The tag's rule.
+ * @param {boolean} taxonomy Whether the rule reads a tag or category.
+ * @return {string} A prompt, or an empty string.
+ */
+function emptyWords( rule, taxonomy ) {
+	if ( taxonomy ) {
+		return __( 'Pick a tag or category', 'purplish' );
 	}
-	if ( 'new' === attributes.rule ) {
-		const days = Math.max( 1, Math.min( 365, attributes.days || 30 ) );
-		return shelf.created >= now - days * DAY;
+	if ( 'shipping' === rule ) {
+		return __( 'Pick a shipping class', 'purplish' );
 	}
-	const top = Math.max( 1, Math.min( 50, attributes.top || 8 ) );
-	return shelf.rank > 0 && shelf.rank <= top;
+	if ( 'all' === rule ) {
+		return __( 'Add the tag’s text', 'purplish' );
+	}
+	return '';
 }
 
 /**
@@ -117,6 +136,7 @@ export default function Edit( { attributes, setAttributes, context } ) {
 		top,
 		days,
 		term,
+		classes,
 		from,
 		until,
 		label,
@@ -192,14 +212,17 @@ export default function Edit( { attributes, setAttributes, context } ) {
 	const today = date( 'Y-m-d' );
 	const shows = shelf
 		? matches( attributes, shelf, Math.floor( Date.now() / 1000 ), today )
-		: ! (
-				( from && DATE.test( from ) && today < from ) ||
-				( until && DATE.test( until ) && today > until )
-			);
+		: ! outOfDates( attributes, today );
 
-	let placeholder = LABELS[ rule ];
+	let placeholder = LABELS[ rule ] || '';
 	if ( taxonomy ) {
 		placeholder = picked ? picked.name : '';
+	} else if ( 'shipping' === rule ) {
+		placeholder = shippingLabel(
+			classes,
+			SHIPPING,
+			shelf ? shelf.shipping : 0
+		);
 	}
 	const words = label || placeholder;
 
@@ -315,18 +338,52 @@ export default function Edit( { attributes, setAttributes, context } ) {
 							}
 						/>
 					) }
+					{ 'shipping' === rule && (
+						<BaseControl
+							__nextHasNoMarginBottom
+							id="purplish-shelf-tag-classes"
+							label={ __( 'Shipping classes', 'purplish' ) }
+							help={
+								SHIPPING.length
+									? __(
+											'A variation with no class of its own uses its product’s class.',
+											'purplish'
+										)
+									: __(
+											'This store has no shipping classes yet. Add them in WooCommerce > Settings > Shipping > Classes.',
+											'purplish'
+										)
+							}
+						>
+							{ SHIPPING.map( ( item ) => (
+								<CheckboxControl
+									key={ item.id }
+									__nextHasNoMarginBottom
+									label={ item.name }
+									checked={ ( classes || [] ).includes(
+										item.id
+									) }
+									onChange={ ( on ) =>
+										setAttributes( {
+											classes: on
+												? [
+														...( classes || [] ),
+														item.id,
+													]
+												: ( classes || [] ).filter(
+														( id ) => id !== item.id
+													),
+										} )
+									}
+								/>
+							) ) }
+						</BaseControl>
+					) }
 					<TextControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
 						label={ __( 'Text', 'purplish' ) }
-						help={
-							taxonomy
-								? __(
-										'Leave it empty to use the name of the tag or category.',
-										'purplish'
-									)
-								: undefined
-						}
+						help={ textHelp( rule, !! taxonomy ) }
 						placeholder={ placeholder }
 						value={ label }
 						onChange={ ( value ) =>
@@ -481,10 +538,7 @@ export default function Edit( { attributes, setAttributes, context } ) {
 					/>
 				) : (
 					<span className="purplish-shelf-tag-text">
-						{ words ||
-							( taxonomy
-								? __( 'Pick a tag or category', 'purplish' )
-								: '' ) }
+						{ words || emptyWords( rule, !! taxonomy ) }
 					</span>
 				) }
 			</div>

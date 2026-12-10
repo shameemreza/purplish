@@ -2,11 +2,11 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "purplish/shelf-tag",
-	"version": "1.4.1",
+	"version": "1.4.3",
 	"title": "Shelf Tag",
 	"category": "purplish",
 	"description": "A small tag on product cards, such as New arrival, Best seller or a campaign. It shows only on the products its rule matches, and sits on the photo inside the Product Image block.",
-	"keywords": [ "badge", "label", "ribbon", "campaign", "new", "best seller", "featured", "sale" ],
+	"keywords": [ "badge", "label", "ribbon", "campaign", "new", "best seller", "featured", "sale", "shipping" ],
 	"textdomain": "purplish",
 	"ancestor": [
 		"woocommerce/product-template",
@@ -17,7 +17,7 @@
 	"attributes": {
 		"rule": {
 			"type": "string",
-			"enum": [ "bestseller", "new", "featured", "tag", "category", "sale" ],
+			"enum": [ "bestseller", "new", "featured", "tag", "category", "sale", "shipping", "all" ],
 			"default": "bestseller"
 		},
 		"top": {
@@ -31,6 +31,11 @@
 		"term": {
 			"type": "number",
 			"default": 0
+		},
+		"classes": {
+			"type": "array",
+			"items": { "type": "number" },
+			"default": []
 		},
 		"from": {
 			"type": "string",

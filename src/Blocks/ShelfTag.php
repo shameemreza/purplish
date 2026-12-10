@@ -27,7 +27,7 @@ final class ShelfTag implements Block {
 	 * @var array<string, string[]>
 	 */
 	const OPTIONS = array(
-		'rule'   => array( 'bestseller', 'new', 'featured', 'tag', 'category', 'sale' ),
+		'rule'   => array( 'bestseller', 'new', 'featured', 'tag', 'category', 'sale', 'shipping', 'all' ),
 		'look'   => array( 'chip', 'pill', 'glass', 'ribbon', 'image' ),
 		'corner' => array( 'top-right', 'top-left', 'bottom-left', 'bottom-right' ),
 		'size'   => array( 'm', 's', 'l' ),
@@ -59,6 +59,47 @@ final class ShelfTag implements Block {
 		add_action( 'woocommerce_recorded_sales', array( self::class, 'forget_ranks' ) );
 		add_action( 'rest_api_init', array( self::class, 'add_rest_field' ) );
 		add_filter( 'render_block_woocommerce/product-image', array( self::class, 'photo_radius' ), 10, 2 );
+		add_action( 'enqueue_block_editor_assets', array( self::class, 'editor_data' ) );
+	}
+
+	/**
+	 * Gives the block's panel the store's shipping classes. WooCommerce keeps
+	 * them out of the REST API, so the editor can't ask for them itself.
+	 *
+	 * @return void
+	 */
+	public static function editor_data() {
+		$handle = generate_block_asset_handle( 'purplish/shelf-tag', 'editorScript' );
+		if ( ! wp_script_is( $handle, 'registered' ) ) {
+			return;
+		}
+		wp_add_inline_script( $handle, 'window.purplishShippingClasses = ' . wp_json_encode( self::shipping_classes() ) . ';', 'before' );
+	}
+
+	/**
+	 * The store's shipping classes, by name.
+	 *
+	 * @return array<int, array{id: int, name: string}>
+	 */
+	public static function shipping_classes() {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'product_shipping_class',
+				'hide_empty' => false,
+				'orderby'    => 'name',
+			)
+		);
+		if ( ! is_array( $terms ) ) {
+			return array();
+		}
+		$classes = array();
+		foreach ( $terms as $term ) {
+			$classes[] = array(
+				'id'   => (int) $term->term_id,
+				'name' => html_entity_decode( $term->name, ENT_QUOTES, get_bloginfo( 'charset' ) ),
+			);
+		}
+		return $classes;
 	}
 
 	/**
@@ -115,17 +156,29 @@ final class ShelfTag implements Block {
 
 	/**
 	 * The tag's words when the label is left empty. Tag and category rules
-	 * use the term's name.
+	 * use the term's name, and the shipping class rule the class's name: the
+	 * product's own class when a product is given. The all products rule has
+	 * no words of its own, so it needs a label.
 	 *
-	 * @param string $rule       The tag's rule.
-	 * @param array  $attributes Block attributes.
+	 * @param string           $rule       The tag's rule.
+	 * @param array            $attributes Block attributes.
+	 * @param \WC_Product|null $product    The card's product, if known.
 	 * @return string
 	 */
-	public static function default_label( $rule, $attributes = array() ) {
+	public static function default_label( $rule, $attributes = array(), $product = null ) {
 		$taxonomy = self::taxonomy( $rule );
+		$term     = self::term( $attributes );
+		if ( 'shipping' === $rule ) {
+			$classes = self::classes( $attributes );
+			$own     = $product instanceof \WC_Product ? self::shipping_class( $product ) : 0;
+			$term    = in_array( $own, $classes, true ) ? $own : (int) reset( $classes );
+		}
 		if ( $taxonomy ) {
-			$term = get_term( self::term( $attributes ), $taxonomy );
+			$term = get_term( $term, $taxonomy );
 			return $term instanceof \WP_Term ? html_entity_decode( $term->name, ENT_QUOTES, get_bloginfo( 'charset' ) ) : '';
+		}
+		if ( 'all' === $rule ) {
+			return '';
 		}
 		$labels = array(
 			'bestseller' => __( 'Best seller', 'purplish' ),
@@ -146,6 +199,7 @@ final class ShelfTag implements Block {
 		$taxonomies = array(
 			'tag'      => 'product_tag',
 			'category' => 'product_cat',
+			'shipping' => 'product_shipping_class',
 		);
 		return isset( $taxonomies[ $rule ] ) ? $taxonomies[ $rule ] : '';
 	}
@@ -158,6 +212,33 @@ final class ShelfTag implements Block {
 	 */
 	public static function term( $attributes ) {
 		return isset( $attributes['term'] ) ? max( 0, (int) $attributes['term'] ) : 0;
+	}
+
+	/**
+	 * The shipping classes a shipping class rule picked, as term IDs.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @return int[]
+	 */
+	public static function classes( $attributes ) {
+		$classes = isset( $attributes['classes'] ) && is_array( $attributes['classes'] ) ? $attributes['classes'] : array();
+		return array_values( array_unique( array_filter( array_map( 'intval', $classes ) ) ) );
+	}
+
+	/**
+	 * The product's shipping class, as a term ID, or 0. A variation with no
+	 * class of its own reads its parent's, the way WooCommerce ships it.
+	 *
+	 * @param \WC_Product $product The card's product.
+	 * @return int
+	 */
+	public static function shipping_class( $product ) {
+		$class = (int) $product->get_shipping_class_id();
+		if ( ! $class && $product->get_parent_id() ) {
+			$parent = wc_get_product( $product->get_parent_id() );
+			$class  = $parent ? (int) $parent->get_shipping_class_id() : 0;
+		}
+		return $class;
 	}
 
 	/**
@@ -261,7 +342,12 @@ final class ShelfTag implements Block {
 			// Outside its dates a campaign is over, whatever a filter says.
 			return false;
 		}
-		if ( $taxonomy ) {
+		if ( 'all' === $rule ) {
+			$show = true;
+		} elseif ( 'shipping' === $rule ) {
+			$class = self::shipping_class( $product );
+			$show  = $class > 0 && in_array( $class, self::classes( $attributes ), true );
+		} elseif ( $taxonomy ) {
 			$show = self::has_term( $product, self::term( $attributes ), $taxonomy );
 		} elseif ( 'sale' === $rule ) {
 			$show = $product->is_on_sale();
@@ -334,7 +420,7 @@ final class ShelfTag implements Block {
 		$rule  = self::option( $attributes, 'rule' );
 		$look  = self::option( $attributes, 'look' );
 		$label = isset( $attributes['label'] ) ? trim( wp_strip_all_tags( (string) $attributes['label'] ) ) : '';
-		$label = '' === $label ? self::default_label( $rule, $attributes ) : $label;
+		$label = '' === $label ? self::default_label( $rule, $attributes, $product ) : $label;
 		$image = 'image' === $look ? self::image( $attributes, $label ) : '';
 		if ( 'image' === $look && '' === $image ) {
 			// No picture picked yet: the words keep the tag readable.
@@ -430,6 +516,7 @@ final class ShelfTag implements Block {
 							'items' => array( 'type' => 'integer' ),
 						),
 						'created'  => array( 'type' => 'integer' ),
+						'shipping' => array( 'type' => 'integer' ),
 						'stock'    => array(
 							'type'       => 'object',
 							'properties' => array(
@@ -452,7 +539,7 @@ final class ShelfTag implements Block {
 	 * real one.
 	 *
 	 * @param array $post The product as the REST API prepares it.
-	 * @return array{rank: int, featured: bool, sale: bool, tags: int[], cats: int[], created: int, stock: array{text: string, class: string, low: bool}}|null
+	 * @return array{rank: int, featured: bool, sale: bool, tags: int[], cats: int[], created: int, shipping: int, stock: array{text: string, class: string, low: bool}}|null
 	 */
 	public static function rest_value( $post ) {
 		$id = isset( $post['id'] ) ? (int) $post['id'] : 0;
@@ -476,6 +563,7 @@ final class ShelfTag implements Block {
 			'tags'     => array_map( 'intval', wc_get_product_term_ids( $id, 'product_tag' ) ),
 			'cats'     => array_values( array_unique( $cats ) ),
 			'created'  => $created ? $created->getTimestamp() : 0,
+			'shipping' => self::shipping_class( $product ),
 			'stock'    => array(
 				'text'  => (string) $stock['availability'],
 				'class' => (string) $stock['class'],

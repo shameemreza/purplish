@@ -849,7 +849,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'purplish/shelf-tag',
-		'version' => '1.4.1',
+		'version' => '1.4.3',
 		'title' => 'Shelf Tag',
 		'category' => 'purplish',
 		'description' => 'A small tag on product cards, such as New arrival, Best seller or a campaign. It shows only on the products its rule matches, and sits on the photo inside the Product Image block.',
@@ -861,7 +861,8 @@ return array(
 			'new',
 			'best seller',
 			'featured',
-			'sale'
+			'sale',
+			'shipping'
 		),
 		'textdomain' => 'purplish',
 		'ancestor' => array(
@@ -882,7 +883,9 @@ return array(
 					'featured',
 					'tag',
 					'category',
-					'sale'
+					'sale',
+					'shipping',
+					'all'
 				),
 				'default' => 'bestseller'
 			),
@@ -897,6 +900,15 @@ return array(
 			'term' => array(
 				'type' => 'number',
 				'default' => 0
+			),
+			'classes' => array(
+				'type' => 'array',
+				'items' => array(
+					'type' => 'number'
+				),
+				'default' => array(
+					
+				)
 			),
 			'from' => array(
 				'type' => 'string',
