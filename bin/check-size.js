@@ -30,6 +30,7 @@ const options = [
 	'swap.js',
 	'total.js',
 	'extras.js',
+	'buynow.js',
 	'picked.js',
 	'stock.js',
 	'keep.js',

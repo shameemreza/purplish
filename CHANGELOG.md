@@ -4,6 +4,10 @@ Every change to Purplish that a user or contributor would notice. The format fol
 
 ## [Unreleased]
 
+### Added
+
+- A Buy now button for Add to Cart + Options. It adds the product with the picked options, quantity and ticked matching extras, then opens checkout, with its own label and color, an option to empty the cart first, and a copy in the sticky bar on phones.
+
 ### Changed
 
 - Every pull request adds its own line here under Unreleased, or writes None and why, and `npm run check:release` names any pull request since the last tag that did neither.
