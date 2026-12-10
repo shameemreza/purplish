@@ -405,6 +405,133 @@ class ShelfTagTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The shipping class rule matches products in any picked class, takes
+	 * the product's own class name for its words, and a variation with no
+	 * class reads its parent's while one with its own class keeps it.
+	 */
+	public function test_shipping_rule() {
+		$free    = self::factory()->term->create(
+			array(
+				'taxonomy' => 'product_shipping_class',
+				'name'     => 'Free shipping',
+			)
+		);
+		$bulky   = self::factory()->term->create(
+			array(
+				'taxonomy' => 'product_shipping_class',
+				'name'     => 'Bulky',
+			)
+		);
+		$other   = self::factory()->term->create( array( 'taxonomy' => 'product_shipping_class' ) );
+		$light   = $this->product();
+		$heavy   = $this->product();
+		$plain   = $this->product();
+		$attribs = array(
+			'rule'    => 'shipping',
+			'classes' => array( $free, $bulky ),
+		);
+		$light->set_shipping_class_id( $free );
+		$light->save();
+		$heavy->set_shipping_class_id( $bulky );
+		$heavy->save();
+
+		$this->assertTrue( ShelfTag::matches( $light, $attribs ) );
+		$this->assertTrue( ShelfTag::matches( $heavy, $attribs ) );
+		$this->assertFalse( ShelfTag::matches( $plain, $attribs ), 'no class' );
+		$this->assertFalse( ShelfTag::matches( $light, array( 'rule' => 'shipping' ) ), 'no class picked' );
+		$this->assertFalse(
+			ShelfTag::matches(
+				$light,
+				array(
+					'rule'    => 'shipping',
+					'classes' => array( $other ),
+				)
+			),
+			'another class'
+		);
+		$this->assertSame( 'Free shipping', ShelfTag::default_label( 'shipping', $attribs ) );
+		$this->assertSame( 'Bulky', ShelfTag::default_label( 'shipping', $attribs, $heavy ) );
+		$this->assertStringContainsString( '>Bulky</span>', $this->render( $attribs, $heavy->get_id() ) );
+		$this->assertStringContainsString( '>Free shipping</span>', $this->render( $attribs, $light->get_id() ) );
+		$this->assertSame( '', $this->render( $attribs, $plain->get_id() ) );
+
+		$variable = new \WC_Product_Variable();
+		$variable->set_name( 'Scarf' );
+		$variable->set_shipping_class_id( $free );
+		$variable->save();
+		$inherits = new \WC_Product_Variation();
+		$inherits->set_parent_id( $variable->get_id() );
+		$inherits->save();
+		$own = new \WC_Product_Variation();
+		$own->set_parent_id( $variable->get_id() );
+		$own->set_shipping_class_id( $other );
+		$own->save();
+
+		$this->assertSame( $free, ShelfTag::shipping_class( wc_get_product( $inherits->get_id() ) ) );
+		$this->assertTrue( ShelfTag::matches( wc_get_product( $inherits->get_id() ), $attribs ), 'parent class' );
+		$this->assertFalse( ShelfTag::matches( wc_get_product( $own->get_id() ), $attribs ), 'own class wins' );
+	}
+
+	/**
+	 * The all products rule matches every product inside its dates, and
+	 * prints only once it has text.
+	 */
+	public function test_all_rule() {
+		$product = $this->product();
+
+		$this->assertTrue( ShelfTag::matches( $product, array( 'rule' => 'all' ) ) );
+		$this->assertSame( '', ShelfTag::default_label( 'all' ) );
+		$this->assertSame( '', $this->render( array( 'rule' => 'all' ), $product->get_id() ), 'no text' );
+		$this->assertStringContainsString(
+			'>Handmade</span>',
+			$this->render(
+				array(
+					'rule'  => 'all',
+					'label' => 'Handmade',
+					'look'  => 'ribbon',
+				),
+				$product->get_id()
+			)
+		);
+		$this->assertFalse(
+			ShelfTag::matches(
+				$product,
+				array(
+					'rule'  => 'all',
+					'until' => '2001-01-01',
+				)
+			),
+			'past its dates'
+		);
+	}
+
+	/**
+	 * The editor gets the store's shipping classes by name, entities
+	 * decoded, since WooCommerce keeps them out of the REST API.
+	 */
+	public function test_shipping_classes_for_editor() {
+		$class = self::factory()->term->create(
+			array(
+				'taxonomy' => 'product_shipping_class',
+				'name'     => 'Bikes & boards',
+			)
+		);
+
+		$this->assertContains(
+			array(
+				'id'   => $class,
+				'name' => 'Bikes & boards',
+			),
+			ShelfTag::shipping_classes()
+		);
+
+		ShelfTag::editor_data();
+		$handle = generate_block_asset_handle( self::NAME, 'editorScript' );
+		$before = wp_scripts()->get_data( $handle, 'before' );
+		$this->assertStringContainsString( 'window.purplishShippingClasses', implode( '', (array) $before ) );
+	}
+
+	/**
 	 * The REST field gives editors the rank, star, age and stock, and
 	 * nobody else anything.
 	 */
@@ -431,6 +558,7 @@ class ShelfTagTest extends WP_UnitTestCase {
 		$this->assertSame( 'Out of stock', $data['purplish_shelf']['stock']['text'] );
 		$this->assertFalse( $data['purplish_shelf']['sale'] );
 		$this->assertSame( array(), $data['purplish_shelf']['tags'] );
+		$this->assertSame( 0, $data['purplish_shelf']['shipping'] );
 	}
 
 	/**
