@@ -24,6 +24,53 @@
 	min-height: 52px;
 }
 
+/*
+ * Buy Now: a second button under the buy row, the full width of the form.
+ * It shares the add to cart button's class, so the button looks above
+ * reach it too. Its own color, when set, wins over the page color.
+ */
+:is(.wp-block-group, .woocommerce-variation-add-to-cart, form.cart):has(> .purplish-buynow) {
+	flex-wrap: wrap;
+}
+
+.single_add_to_cart_button.purplish-buynow {
+	flex: 1 0 100%;
+	box-sizing: border-box;
+	width: 100%;
+	margin-inline: 0;
+}
+
+.single_add_to_cart_button.purplish-buynow[hidden] {
+	display: none;
+}
+
+.single_add_to_cart_button.purplish-buynow.disabled {
+	opacity: 0.5;
+}
+
+.purplish-cart-large .single_add_to_cart_button.purplish-buynow {
+	min-height: 52px;
+}
+
+.purplish-buynow-paint.purplish-buynow-paint.purplish-buynow.single_add_to_cart_button {
+	background-color: var(--purplish-buynow);
+	border-color: var(--purplish-buynow);
+	color: var(--purplish-buynow-on);
+}
+
+.purplish-buynow-paint.purplish-buynow-paint.purplish-buynow.single_add_to_cart_button:focus-visible {
+	background-color: color-mix(in oklab, var(--purplish-buynow) 88%, var(--purplish-buynow-on));
+	border-color: color-mix(in oklab, var(--purplish-buynow) 88%, var(--purplish-buynow-on));
+}
+
+@media (hover: hover) {
+
+	.purplish-buynow-paint.purplish-buynow-paint.purplish-buynow.single_add_to_cart_button:hover {
+		background-color: color-mix(in oklab, var(--purplish-buynow) 88%, var(--purplish-buynow-on));
+		border-color: color-mix(in oklab, var(--purplish-buynow) 88%, var(--purplish-buynow-on));
+	}
+}
+
 @property --purplish-spin {
 	syntax: "<angle>";
 	inherits: false;
@@ -191,6 +238,11 @@ body.purplish-has-bar::after {
 
 .purplish-bar.purplish-cart-large .single_add_to_cart_button {
 	min-height: 52px;
+}
+
+.purplish-bar .single_add_to_cart_button.purplish-buynow {
+	flex: none;
+	width: auto;
 }
 
 .purplish-bar.is-sample {

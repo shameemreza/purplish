@@ -5,8 +5,9 @@
  * shows it while the block sits above the screen. Its price follows the
  * page's, which changes with the picked variation. The copy presses the
  * real button, so WooCommerce's own add flow and the drawer run as usual.
- * Until a variable product has a full pick, it scrolls up to the picker
- * instead.
+ * With Buy Now on, a copy of that button sits beside it and presses it the
+ * same way. Until a variable product has a full pick, both scroll up to the
+ * picker instead.
  */
 
 const BLOCK = '.wp-block-woocommerce-add-to-cart-with-options';
@@ -101,7 +102,9 @@ function setUp( bar ) {
 	const form = before?.matches( BLOCK )
 		? before
 		: before?.querySelector( BLOCK );
-	const real = form?.querySelector( '.single_add_to_cart_button' );
+	const real = form?.querySelector(
+		'.single_add_to_cart_button:not(.purplish-buynow)'
+	);
 	if ( ! real ) {
 		return;
 	}
@@ -120,9 +123,10 @@ function setUp( bar ) {
 		( label || button ).textContent = text;
 	};
 
-	button.addEventListener( 'click', () => {
+	// A copy presses its own button, or takes the shopper to the picker.
+	const press = ( own ) => () => {
 		if ( ! picking() ) {
-			real.click();
+			own.click();
 			return;
 		}
 		form.scrollIntoView( {
@@ -132,9 +136,16 @@ function setUp( bar ) {
 		form.querySelector(
 			'[role="radio"][aria-checked="false"]:not([disabled]), select'
 		)?.focus( { preventScroll: true } );
-	} );
-
+	};
+	button.addEventListener( 'click', press( real ) );
 	bar.append( button );
+
+	const buyNow = form.querySelector( '.purplish-buynow' );
+	if ( buyNow ) {
+		const buyCopy = copyButton( buyNow );
+		buyCopy.addEventListener( 'click', press( buyNow ) );
+		bar.append( buyCopy );
+	}
 	bar.style.setProperty( '--purplish-bar-ground', ground() );
 	bar.inert = true;
 	bar.hidden = false;

@@ -560,6 +560,8 @@ final class BlockEffects {
 					'sticky'   => true,
 					// Other products to tick under the button (Extras).
 					'extras'   => true,
+					// A second button that adds and goes to checkout (BuyNow).
+					'buynow'   => true,
 				),
 				'eyes'    => 'single_add_to_cart_button',
 				'preview' => true,
@@ -948,6 +950,9 @@ final class BlockEffects {
 		$html = self::add_eyes( $tags->get_updated_html(), $name, $block['attrs']['purplish'] );
 		if ( in_array( Extras::CLASS_NAME, $classes, true ) ) {
 			$html = Extras::render( $html, $block['attrs']['purplish'] );
+		}
+		if ( in_array( BuyNow::CLASS_NAME, $classes, true ) ) {
+			$html = BuyNow::render( $html, $block['attrs']['purplish'] );
 		}
 		if ( in_array( 'purplish-cart-sticky', $classes, true ) ) {
 			$html .= self::buy_bar( $classes );

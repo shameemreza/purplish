@@ -18,7 +18,7 @@ Select a block in the Site Editor, open the Purplish panel, and decide how it lo
 
 | Area | Block | What you can design |
 |---|---|---|
-| Product page | Add to Cart + Options | A color for each variation that the page follows, photo transitions, title and price rise, glow ring, halo, mesh background, color dots, liquid glass, a spectrum ring and googly eyes on the button, a large buy row, a sticky bar on phones, and matching extras under the button. |
+| Product page | Add to Cart + Options | A color for each variation that the page follows, photo transitions, title and price rise, glow ring, halo, mesh background, color dots, liquid glass, a spectrum ring and googly eyes on the button, a large buy row, a sticky bar on phones, matching extras under the button, and a Buy now button that goes straight to checkout. |
 | Product page | Variation Selector, On-Sale Badge | Photo swatches with the picked color's name, crossed out or blurred options that can't be bought, and a pill, circle, price tag or ribbon badge in any corner of the photo. |
 | Product page | Product Price | An instalment line under the price with the monthly amount, like "or $45.75/month for 12 months, 0% interest", from price bands you set once. It follows the picked variation, and a product or category can use its own bands or hide it. |
 | Product page | Size Chart, Variation Selector | Purplish's own Size Chart block: sizes by measurement in cm with a cm/in switch, picked for each category or product, and a Size guide link beside the size options that opens it in a dialog, with a fit note under them. |
@@ -80,6 +80,7 @@ On the same block:
 - **Large buy row:** the quantity box and the add to cart button share one 52px height, with the quantity box's edge counted in.
 - **Sticky bar on phones:** once the add to cart button scrolls up off a phone screen, a slim bar with the product's name, price and button stays at the bottom. Its price follows the picked variation. On a variable product, the button scrolls back to the options until a shopper picks them all. The bar takes the button's looks, keeps clear of the iPhone home bar, and shows without sliding when reduced motion is on. The editor shows a sample under the block.
 - **Matching extras:** a short list of other products under the add to cart button, each with a checkbox. Ticked ones go into the cart with the product on the same click. Pick the products yourself, use each product's Cross-sells, or let Auto match take products from the same category, then the same tags, best sellers first. Picks and Cross-sells can fall back to Auto match. Show them as cards, compact rows or tiles, change or hide the title, turn the photo, a See more details link and a short description on or off, and show 1 to 6. Only simple products in stock show. The editor shows the real list, or the store's best sellers.
+- **Buy now:** a second button under add to cart that adds the product with the picked options, quantity and ticked matching extras, then opens checkout. It checks the options the same way add to cart does. Give it its own label and color, or keep the add to cart button's looks. Other products stay in the cart unless Empty the cart first is on. With the sticky bar on, it shows in the bar too.
 
 On other blocks:
 

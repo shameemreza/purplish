@@ -4,7 +4,8 @@
  * boxes post with it and the server adds them. When the block adds through
  * its own store instead, this notes the ticked boxes on submit, waits for
  * WooCommerce to say the product went in, then adds each extra through the
- * Store API and asks the cart to refresh.
+ * Store API and asks the cart to refresh. Buy Now waits for the
+ * `purplish-extras-added` event that follows.
  */
 
 const LIST = '.purplish-extras';
@@ -66,6 +67,10 @@ document.querySelectorAll( LIST ).forEach( ( list ) => {
 					new window.CustomEvent( 'wc-blocks_store_sync_required', {
 						detail: { type: 'from_@wordpress/data' },
 					} )
+				);
+				// Buy Now waits for this before it opens checkout.
+				window.dispatchEvent(
+					new window.CustomEvent( 'purplish-extras-added' )
 				);
 			} );
 	} );

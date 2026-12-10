@@ -1,6 +1,6 @@
 /**
  * The scripts package's webpack config with the four 1.0 bundles and the
- * filters, grid, free shipping meter, load more, photo swap, sticky Add to Cart bar, checkout bar total, matching extras, picked color name, stock dot, kept column, instalment, trade-in and instant search scripts kept by name, plus the scripts each block lists in its
+ * filters, grid, free shipping meter, load more, photo swap, sticky Add to Cart bar, Buy Now, checkout bar total, matching extras, picked color name, stock dot, kept column, instalment, trade-in and instant search scripts kept by name, plus the scripts each block lists in its
  * block.json. A new block is a new folder in assets/src/blocks and nothing
  * else here. Each file in assets/src/effects/parts builds to its own
  * stylesheet, `style-effects-<part>.css`, so a page loads only the effects
@@ -53,6 +53,7 @@ module.exports = {
 	entry: () => ( {
 		admin: './assets/src/admin/index.js',
 		bar: './assets/src/bar/index.js',
+		buynow: './assets/src/buynow/index.js',
 		editor: './assets/src/editor/index.js',
 		frontend: './assets/src/frontend/index.js',
 		effects: './assets/src/effects/index.js',
