@@ -22,6 +22,7 @@ use Purplish\Blocks\SizeChart;
 use Purplish\Blocks\DeliveryLine;
 use Purplish\Blocks\MatchingExtras;
 use Purplish\Blocks\StoryDeck;
+use Purplish\Blocks\TabBar;
 use Purplish\Blocks\Wardrobe;
 use Purplish\Tests\Support\ProbeBlock;
 use WP_Block_Type_Registry;
@@ -92,7 +93,7 @@ class RegistryTest extends WP_UnitTestCase {
 	 * else under Purplish's name does.
 	 */
 	public function test_ships_its_blocks() {
-		$this->assertSame( array( HangingRail::class, StoryDeck::class, Runway::class, ScrollLookbook::class, Showfloor::class, ShowfloorLook::class, ChangingRoom::class, ChangingRoomPiece::class, Wardrobe::class, ShelfTag::class, ColorDots::class, Escalator::class, SizeChart::class, DeliveryLine::class, MatchingExtras::class ), Registry::blocks() );
+		$this->assertSame( array( HangingRail::class, StoryDeck::class, Runway::class, ScrollLookbook::class, Showfloor::class, ShowfloorLook::class, ChangingRoom::class, ChangingRoomPiece::class, Wardrobe::class, ShelfTag::class, ColorDots::class, Escalator::class, SizeChart::class, DeliveryLine::class, MatchingExtras::class, TabBar::class ), Registry::blocks() );
 
 		$ours = array_filter(
 			array_keys( WP_Block_Type_Registry::get_instance()->get_all_registered() ),
@@ -100,7 +101,7 @@ class RegistryTest extends WP_UnitTestCase {
 				return 0 === strpos( $name, 'purplish/' );
 			}
 		);
-		$this->assertSame( array( 'purplish/hanging-rail', 'purplish/story-deck', 'purplish/runway', 'purplish/scroll-lookbook', 'purplish/showfloor', 'purplish/showfloor-look', 'purplish/changing-room', 'purplish/changing-room-piece', 'purplish/wardrobe', 'purplish/shelf-tag', 'purplish/color-dots', 'purplish/escalator', 'purplish/size-chart', 'purplish/delivery-line', 'purplish/matching-extras' ), array_values( $ours ) );
+		$this->assertSame( array( 'purplish/hanging-rail', 'purplish/story-deck', 'purplish/runway', 'purplish/scroll-lookbook', 'purplish/showfloor', 'purplish/showfloor-look', 'purplish/changing-room', 'purplish/changing-room-piece', 'purplish/wardrobe', 'purplish/shelf-tag', 'purplish/color-dots', 'purplish/escalator', 'purplish/size-chart', 'purplish/delivery-line', 'purplish/matching-extras', 'purplish/tab-bar' ), array_values( $ours ) );
 	}
 
 	/**

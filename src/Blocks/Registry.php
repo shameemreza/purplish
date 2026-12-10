@@ -72,6 +72,7 @@ final class Registry {
 			SizeChart::class,
 			DeliveryLine::class,
 			MatchingExtras::class,
+			TabBar::class,
 		);
 	}
 

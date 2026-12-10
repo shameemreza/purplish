@@ -1465,6 +1465,81 @@ return array(
 		'viewScript' => 'file:./view.js',
 		'style' => 'file:./style-index.css'
 	),
+	'tab-bar' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'purplish/tab-bar',
+		'version' => '1.4.3',
+		'title' => 'Tab Bar',
+		'category' => 'purplish',
+		'description' => 'A row of tabs fixed to the bottom of the screen on phones: Shop, Search, Account, Cart, Menu and Filters, plus your own links. Put it in the Footer template part so every page has it.',
+		'keywords' => array(
+			'tab bar',
+			'bottom bar',
+			'phone',
+			'mobile',
+			'navigation',
+			'cart',
+			'menu',
+			'app'
+		),
+		'textdomain' => 'purplish',
+		'attributes' => array(
+			'tabs' => array(
+				'type' => 'array',
+				'default' => array(
+					array(
+						'type' => 'shop'
+					),
+					array(
+						'type' => 'filters'
+					),
+					array(
+						'type' => 'search'
+					),
+					array(
+						'type' => 'account'
+					),
+					array(
+						'type' => 'cart'
+					),
+					array(
+						'type' => 'menu'
+					)
+				),
+				'items' => array(
+					'type' => 'object'
+				)
+			),
+			'labels' => array(
+				'type' => 'boolean',
+				'default' => true
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'multiple' => false,
+			'reusable' => false,
+			'color' => array(
+				'background' => true,
+				'text' => true
+			),
+			'typography' => array(
+				'fontSize' => true
+			),
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'viewScript' => 'file:./view.js',
+		'style' => 'file:./style-index.css'
+	),
 	'wardrobe' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
