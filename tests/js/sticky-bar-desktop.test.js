@@ -1,7 +1,8 @@
 /*
  * Sticky Add to Cart bar on desktop: with Show on desktop too the bar shows
- * on a wide screen once the block scrolls up out of view and hides when it
- * comes back, at the foot or the top. Without it the bar stays a phone
+ * on a wide screen once the buy row scrolls up out of view and hides when
+ * it comes back, at the foot or the top, even while extras under the
+ * button keep the block in view. Without it the bar stays a phone
  * bar. A plain comment, since Jest reads the environment from it.
  *
  * @jest-environment jsdom
@@ -11,6 +12,7 @@ import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { effectPart } from './effect-styles';
 
 let seen;
+let watched;
 
 /**
  * Prints a block and its bar, fakes the screen and the observer, and runs
@@ -29,12 +31,18 @@ async function load( looks, phone ) {
 		matches: query.includes( '599px' ) ? phone : false,
 		addEventListener: () => {},
 	} );
+	seen = new Map();
+	watched = { block: null, row: null };
 	window.IntersectionObserver = class {
 		constructor( callback ) {
-			seen = callback;
+			this.callback = callback;
 		}
-		observe() {}
+		observe( element ) {
+			seen.set( element, this.callback );
+		}
 	};
+	watched.block = document.querySelector( 'form' );
+	watched.row = document.querySelector( 'form button' );
 	await jest.isolateModulesAsync(
 		() => import( '../../assets/src/bar/index.js' )
 	);
@@ -42,17 +50,20 @@ async function load( looks, phone ) {
 }
 
 /**
- * Tells the bar where the block is.
+ * Tells the bar where the block, or its buy row, is.
  *
- * @param {boolean} above Whether the block has gone up past the screen.
+ * @param {boolean} above Whether it has gone up past the screen.
+ * @param {string}  which `block` or `row`; both when left out.
  */
-const scroll = ( above ) =>
-	seen( [
-		{
-			isIntersecting: ! above,
-			boundingClientRect: { bottom: above ? -40 : 300 },
-		},
-	] );
+const scroll = ( above, which ) =>
+	( which ? [ which ] : [ 'block', 'row' ] ).forEach( ( key ) =>
+		seen.get( watched[ key ] )?.( [
+			{
+				isIntersecting: ! above,
+				boundingClientRect: { bottom: above ? -40 : 300 },
+			},
+		] )
+	);
 
 describe( 'sticky bar on desktop', () => {
 	afterEach( () => {
@@ -73,6 +84,22 @@ describe( 'sticky bar on desktop', () => {
 		scroll( false );
 		expect( bar.classList.contains( 'is-shown' ) ).toBe( false );
 		expect( bar.inert ).toBe( true );
+	} );
+
+	it( 'shows once the buy row goes up, while extras keep the block in view', async () => {
+		const bar = await load( 'purplish-cart-stickydesk', false );
+		scroll( true, 'row' );
+		expect( bar.classList.contains( 'is-shown' ) ).toBe( true );
+		scroll( false, 'row' );
+		expect( bar.classList.contains( 'is-shown' ) ).toBe( false );
+	} );
+
+	it( 'waits for the whole block on phones, as before', async () => {
+		const bar = await load( 'purplish-cart-stickydesk', true );
+		scroll( true, 'row' );
+		expect( bar.classList.contains( 'is-shown' ) ).toBe( false );
+		scroll( true, 'block' );
+		expect( bar.classList.contains( 'is-shown' ) ).toBe( true );
 	} );
 
 	it( 'keeps no room at the end of the page for a bar at the top', async () => {

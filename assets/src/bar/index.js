@@ -3,9 +3,10 @@
  * too, on wider screens. The server prints the bar hidden after the block,
  * with the product's name and price, and its photo for the desktop bar.
  * This adds a copy of the block's button, moves the bar to the end of the
- * page and shows it while the block sits above the screen. On desktop it
- * can sit at the top, below a pinned theme header and the admin bar. Its price follows the
- * page's, which changes with the picked variation. The copy presses the
+ * page and shows it while the block (on desktop, its buy row) sits above
+ * the screen. On desktop it can sit at the top, below a pinned theme header
+ * and the admin bar. Its price follows the page's, which changes with the
+ * picked variation. The copy presses the
  * real button, so WooCommerce's own add flow and the drawer run as usual.
  * With Buy Now on, a copy of that button sits beside it and presses it the
  * same way. Until a variable product has a full pick, both scroll up to the
@@ -195,10 +196,13 @@ function setUp( bar ) {
 		} );
 	}
 
-	// Shown only once the block has gone up past the top of the screen.
+	// On phones the bar shows once the whole block has gone up past the top
+	// of the screen. On desktop it shows once the buy row has: extras,
+	// trade-in and Buy now under it can keep a tall block in view long after
+	// the button has gone.
 	const desktop = bar.classList.contains( DESKTOP );
 	const top = desktop && bar.classList.contains( TOP );
-	let past = false;
+	const past = { block: false, row: false };
 	const place = () => {
 		if ( top && ! PHONE.matches ) {
 			bar.style.setProperty(
@@ -208,7 +212,7 @@ function setUp( bar ) {
 		}
 	};
 	const show = () => {
-		const on = past && ( PHONE.matches || desktop );
+		const on = PHONE.matches ? past.block : desktop && past.row;
 		bar.classList.toggle( 'is-shown', on );
 		bar.inert = ! on;
 		// Only a bar at the foot needs room kept at the end of the page.
@@ -222,10 +226,16 @@ function setUp( bar ) {
 		);
 		place();
 	};
-	new window.IntersectionObserver( ( [ entry ] ) => {
-		past = ! entry.isIntersecting && entry.boundingClientRect.bottom < 0;
-		show();
-	} ).observe( form );
+	const watch = ( element, key ) =>
+		new window.IntersectionObserver( ( [ entry ] ) => {
+			past[ key ] =
+				! entry.isIntersecting && entry.boundingClientRect.bottom < 0;
+			show();
+		} ).observe( element );
+	watch( form, 'block' );
+	if ( desktop ) {
+		watch( real, 'row' );
+	}
 	PHONE.addEventListener( 'change', show );
 
 	// A header can slide away or shrink once the page scrolls.
