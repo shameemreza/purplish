@@ -1,8 +1,10 @@
 /**
- * Sticky bar on phones for Add to Cart + Options. The server prints the bar
- * hidden after the block, with the product's name and price. This adds a
- * copy of the block's button, moves the bar to the end of the page and
- * shows it while the block sits above the screen. Its price follows the
+ * Sticky bar for Add to Cart + Options, on phones and, with Show on desktop
+ * too, on wider screens. The server prints the bar hidden after the block,
+ * with the product's name and price, and its photo for the desktop bar.
+ * This adds a copy of the block's button, moves the bar to the end of the
+ * page and shows it while the block sits above the screen. On desktop it
+ * can sit at the top, below a pinned theme header and the admin bar. Its price follows the
  * page's, which changes with the picked variation. The copy presses the
  * real button, so WooCommerce's own add flow and the drawer run as usual.
  * With Buy Now on, a copy of that button sits beside it and presses it the
@@ -10,9 +12,13 @@
  * picker instead.
  */
 
+import { pinnedBottom } from '../shared/header';
+
 const BLOCK = '.wp-block-woocommerce-add-to-cart-with-options';
 const PHONE = window.matchMedia( '(max-width: 599px)' );
 const STILL = window.matchMedia( '(prefers-reduced-motion: reduce)' );
+const DESKTOP = 'purplish-cart-stickydesk';
+const TOP = 'purplish-cart-stickyedge-top';
 
 /**
  * The page's background, for the bar to sit on. A transparent body falls
@@ -89,6 +95,22 @@ function pagePrice( form ) {
 		}
 	}
 	return null;
+}
+
+/**
+ * Where a bar at the top of a wide screen starts: below a pinned theme
+ * header, and below the admin bar while that one is fixed.
+ *
+ * @param {HTMLElement} bar The bar, left out of the header search.
+ * @return {number} Pixels from the top of the window.
+ */
+function barTop( bar ) {
+	const admin = document.getElementById( 'wpadminbar' );
+	const adminBottom =
+		admin && 'fixed' === window.getComputedStyle( admin ).position
+			? admin.getBoundingClientRect().bottom
+			: 0;
+	return Math.max( pinnedBottom( document, window, [ bar ] ), adminBottom );
 }
 
 /**
@@ -174,21 +196,56 @@ function setUp( bar ) {
 	}
 
 	// Shown only once the block has gone up past the top of the screen.
+	const desktop = bar.classList.contains( DESKTOP );
+	const top = desktop && bar.classList.contains( TOP );
 	let past = false;
+	const place = () => {
+		if ( top && ! PHONE.matches ) {
+			bar.style.setProperty(
+				'--purplish-bar-top',
+				Math.round( barTop( bar ) ) + 'px'
+			);
+		}
+	};
 	const show = () => {
-		const on = past && PHONE.matches;
+		const on = past && ( PHONE.matches || desktop );
 		bar.classList.toggle( 'is-shown', on );
 		bar.inert = ! on;
+		// Only a bar at the foot needs room kept at the end of the page.
+		document.body.classList.toggle(
+			'purplish-bar-foot',
+			PHONE.matches || ( desktop && ! top )
+		);
 		document.body.style.setProperty(
 			'--purplish-bar-height',
 			bar.offsetHeight + 'px'
 		);
+		place();
 	};
 	new window.IntersectionObserver( ( [ entry ] ) => {
 		past = ! entry.isIntersecting && entry.boundingClientRect.bottom < 0;
 		show();
 	} ).observe( form );
 	PHONE.addEventListener( 'change', show );
+
+	// A header can slide away or shrink once the page scrolls.
+	if ( top ) {
+		let queued = false;
+		window.addEventListener(
+			'scroll',
+			() => {
+				if ( queued || ! bar.classList.contains( 'is-shown' ) ) {
+					return;
+				}
+				queued = true;
+				window.requestAnimationFrame( () => {
+					queued = false;
+					place();
+				} );
+			},
+			{ passive: true }
+		);
+	}
 }
 
 document.querySelectorAll( '.purplish-bar' ).forEach( setUp );

@@ -1,6 +1,6 @@
 <?php
 /**
- * Tests for the sticky Add to Cart bar on phones.
+ * Tests for the sticky Add to Cart bar, on phones and on desktop.
  *
  * @package Purplish
  */
@@ -111,5 +111,82 @@ class BuyBarTest extends WP_UnitTestCase {
 		unset( $GLOBALS['post'] );
 		$this->assertStringNotContainsString( 'purplish-bar', $this->render( array( 'sticky' => true ) ) );
 		$this->assertFalse( wp_script_is( BlockEffects::BAR_HANDLE, 'enqueued' ) );
+	}
+	/**
+	 * Show on desktop too and its position need the bar, and the position
+	 * needs the desktop bar too. Bottom is the default, so only top saves.
+	 */
+	public function test_desktop_options() {
+		$name = 'woocommerce/add-to-cart-with-options';
+		$this->assertSame(
+			array( 'purplish-cart', 'purplish-cart-sticky', 'purplish-cart-stickydesk', 'purplish-cart-stickyedge-top' ),
+			BlockEffects::classes_for(
+				$name,
+				array(
+					'sticky'     => true,
+					'stickydesk' => true,
+					'stickyedge' => 'top',
+				)
+			)
+		);
+		$this->assertSame(
+			array( 'purplish-cart', 'purplish-cart-sticky', 'purplish-cart-stickydesk' ),
+			BlockEffects::classes_for(
+				$name,
+				array(
+					'sticky'     => true,
+					'stickydesk' => true,
+					'stickyedge' => 'bottom',
+				)
+			)
+		);
+		$this->assertSame(
+			array( 'purplish-cart', 'purplish-cart-sticky' ),
+			BlockEffects::classes_for(
+				$name,
+				array(
+					'sticky'     => true,
+					'stickyedge' => 'top',
+				)
+			)
+		);
+		$this->assertSame(
+			array(),
+			BlockEffects::classes_for(
+				$name,
+				array(
+					'stickydesk' => true,
+					'stickyedge' => 'top',
+				)
+			)
+		);
+	}
+
+	/**
+	 * The desktop bar carries its switches, so the stylesheet and the script
+	 * know where it sits, and the product photo with no alt text before the
+	 * name. The phone bar has no photo.
+	 */
+	public function test_desktop_bar() {
+		$product  = $this->on_product();
+		$image_id = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg', $product->get_id() );
+		$product->set_image_id( $image_id );
+		$product->save();
+
+		$out = $this->render(
+			array(
+				'sticky'     => true,
+				'stickydesk' => true,
+				'stickyedge' => 'top',
+			)
+		);
+		$this->assertStringContainsString( '</form><div class="purplish-bar purplish-cart purplish-cart-stickydesk purplish-cart-stickyedge-top" data-pick="Select options" hidden><img ', $out );
+		$this->assertMatchesRegularExpression( '/<img [^>]*class="purplish-bar-photo"[^>]*>/', $out );
+		$this->assertMatchesRegularExpression( '/<img [^>]*alt=""/', $out );
+		$this->assertMatchesRegularExpression( '/<img [^>]*loading="lazy"/', $out );
+		$this->assertStringContainsString( '><div class="purplish-bar-text"><p class="purplish-bar-name">', $out );
+		$this->assertTrue( wp_script_is( BlockEffects::BAR_HANDLE, 'enqueued' ) );
+
+		$this->assertStringNotContainsString( 'purplish-bar-photo', $this->render( array( 'sticky' => true ) ) );
 	}
 }

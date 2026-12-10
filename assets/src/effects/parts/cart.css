@@ -164,8 +164,9 @@
 }
 
 /*
- * Sticky bar on phones: the name, the price and a copy of the button at the
- * foot of the screen once the block scrolls up out of view. It sits on the
+ * Sticky bar: the name, the price and a copy of the button at the foot of
+ * the screen once the block scrolls up out of view, on phones and, with
+ * Show on desktop too, on wider screens (below). It sits on the
  * page's own background under one rule, clear of the iPhone's home bar, and
  * the end of the page gets the same height so nothing hides under it. The
  * editor shows a sample under the block.
@@ -251,14 +252,65 @@ body.purplish-has-bar::after {
 	border: 1px solid var(--wp--custom--purplish--rule, color-mix(in srgb, currentcolor 14%, transparent));
 }
 
+/*
+ * The photo shows on the desktop bar only, so the phone bar stays as it was.
+ */
+.purplish-bar-photo {
+	display: none;
+	flex: none;
+	width: 48px;
+	height: 48px;
+	object-fit: cover;
+	border-radius: 4px;
+}
+
 @media (min-width: 600px) {
 
-	.purplish-bar:not(.is-sample) {
+	.purplish-bar:not(.is-sample, .purplish-cart-stickydesk) {
 		display: none;
 	}
 
-	body.purplish-has-bar::after {
+	body.purplish-has-bar:not(.purplish-bar-foot)::after {
 		content: none;
+	}
+
+	/*
+	 * Show on desktop too: the same bar, its contents lined up with the
+	 * page's wide width, at the foot or the top of the window. At the top
+	 * it starts below a pinned theme header and the admin bar.
+	 */
+	.purplish-bar.purplish-cart-stickydesk {
+		gap: 16px;
+		padding-inline: max(24px, (100% - var(--wp--style--global--wide-size, 1200px)) / 2);
+	}
+
+	.purplish-bar.purplish-cart-stickydesk:not(.is-sample) {
+		padding-block: 12px;
+	}
+
+	.purplish-bar.purplish-cart-stickydesk .purplish-bar-photo {
+		display: block;
+	}
+
+	.purplish-bar.purplish-cart-stickydesk .purplish-bar-text {
+		font-size: 1rem;
+	}
+
+	.purplish-bar.purplish-cart-stickyedge-top:not(.is-sample) {
+		top: var(--purplish-bar-top, 0);
+		bottom: auto;
+		border-top: 0;
+		border-bottom: 1px solid var(--wp--custom--purplish--rule, color-mix(in srgb, currentcolor 14%, transparent));
+		transform: translateY(-100%);
+	}
+
+	.purplish-bar.purplish-cart-stickyedge-top.is-shown {
+		transform: none;
+	}
+
+	.purplish-bar.is-sample.purplish-cart-stickydesk {
+		max-width: none;
+		padding-inline: 16px;
 	}
 }
 

@@ -82,6 +82,7 @@ const METERS = {
 	'purplish-cartpage-meter': '',
 };
 const STICKY = 'purplish-cart-sticky';
+const DESKTOP = 'purplish-cart-stickydesk';
 const TOTAL = 'purplish-buybutton-total';
 const CART_TOTAL =
 	'.wc-block-components-totals-footer-item .wc-block-components-totals-item__value';
@@ -279,7 +280,8 @@ function useMeter( clientId, where, left ) {
  * canvas's own title, price and button. While the template loads, the
  * editor swaps the block's element for a new one, so each change on the
  * canvas looks the block up again. On the front end the bar sits at the
- * foot of a phone screen.
+ * foot of a phone screen; with Show on desktop too the sample spans the
+ * block and shows the product's photo.
  *
  * @param {string}   clientId The block's client ID.
  * @param {string[]} classes  The block's Purplish classes, or none without the bar.
@@ -325,6 +327,19 @@ function useBar( clientId, classes ) {
 			text.append( name, price );
 			const copy = button.cloneNode( true );
 			copy.classList.add( 'single_add_to_cart_button' );
+			// The desktop bar shows the product's photo before its name.
+			const picture = key.includes( DESKTOP )
+				? doc.querySelector(
+						'.wp-block-woocommerce-product-image-gallery img, .wp-block-woocommerce-product-image img, .wc-block-components-product-image img'
+					)
+				: null;
+			if ( picture ) {
+				const photo = doc.createElement( 'img' );
+				photo.className = 'purplish-bar-photo';
+				photo.src = picture.currentSrc || picture.src;
+				photo.alt = '';
+				bar.append( photo );
+			}
 			bar.append( text, copy );
 			block.append( bar );
 		};

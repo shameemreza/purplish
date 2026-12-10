@@ -7,6 +7,7 @@ Every change to Purplish that a user or contributor would notice. The format fol
 ### Added
 
 - A Buy now button for Add to Cart + Options. It adds the product with the picked options, quantity and ticked matching extras, then opens checkout, with its own label and color, an option to empty the cart first, and a copy in the sticky bar on phones.
+- Show on desktop too for the sticky bar on Add to Cart + Options. The bar shows on wider screens with the product photo, name, price, add to cart and Buy now, slides in from the bottom or the top once the buy row leaves the screen, and hides when it comes back. Reduced motion shows it without sliding.
 
 ### Changed
 
