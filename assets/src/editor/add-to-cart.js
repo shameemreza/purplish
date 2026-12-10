@@ -192,6 +192,37 @@ export default function AddToCartPanel( { saved, setSaved } ) {
 					checked={ true === options.sticky }
 					onChange={ ( sticky ) => save( { sticky } ) }
 				/>
+				{ true === options.sticky && (
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Show on desktop too', 'purplish' ) }
+						help={ __(
+							'The same bar on wider screens, with the product photo, once the add to cart button scrolls up out of view. It hides again when the button comes back.',
+							'purplish'
+						) }
+						checked={ true === options.stickydesk }
+						onChange={ ( stickydesk ) => save( { stickydesk } ) }
+					/>
+				) }
+				{ true === options.sticky && true === options.stickydesk && (
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Desktop bar position', 'purplish' ) }
+						help={ __(
+							'The bar slides in from this edge. At the top it sits below a header that stays in view. Visitors who ask for reduced motion see it appear without sliding.',
+							'purplish'
+						) }
+						value={ options.stickyedge || '' }
+						options={ [
+							{ value: '', label: __( 'Bottom', 'purplish' ) },
+							{ value: 'top', label: __( 'Top', 'purplish' ) },
+						] }
+						onChange={ ( edge ) =>
+							save( { stickyedge: edge || undefined } )
+						}
+					/>
+				) }
 				<ToggleControl
 					__nextHasNoMarginBottom
 					label={ __( 'Liquid glass button', 'purplish' ) }

@@ -37,7 +37,7 @@ final class BlockEffects {
 	const GRID_HANDLE = 'purplish-grid';
 
 	/**
-	 * The script for the sticky Add to Cart bar on phones, loaded only with it.
+	 * The script for the sticky Add to Cart bar, loaded only with it.
 	 */
 	const BAR_HANDLE = 'purplish-bar';
 
@@ -551,17 +551,30 @@ final class BlockEffects {
 			'woocommerce/add-to-cart-with-options'        => array(
 				'prefix'  => 'cart',
 				'options' => array(
-					'glass'    => true,
-					'spectrum' => true,
-					'eyes'     => self::EYES,
+					'glass'      => true,
+					'spectrum'   => true,
+					'eyes'       => self::EYES,
 					// The quantity box and the button at one taller height.
-					'large'    => true,
+					'large'      => true,
 					// A bar with the button at the foot of a phone screen.
-					'sticky'   => true,
+					'sticky'     => true,
+					// The same bar on wider screens, with the product photo.
+					'stickydesk' => true,
+					// Where the desktop bar sits; the foot without one.
+					'stickyedge' => array( 'top' ),
 					// Other products to tick under the button (Extras).
-					'extras'   => true,
+					'extras'     => true,
 					// A second button that adds and goes to checkout (BuyNow).
-					'buynow'   => true,
+					'buynow'     => true,
+				),
+				'needs'   => array(
+					'stickydesk' => array(
+						array( 'sticky', array( true ), true ),
+					),
+					'stickyedge' => array(
+						array( 'sticky', array( true ), true ),
+						array( 'stickydesk', array( true ), true ),
+					),
 				),
 				'eyes'    => 'single_add_to_cart_button',
 				'preview' => true,
@@ -1073,10 +1086,11 @@ final class BlockEffects {
 
 	/**
 	 * The sticky bar for Add to Cart + Options, printed hidden after the
-	 * block: the product's name and price. The script adds a copy of the
-	 * block's button, moves the bar to the end of the page and shows it on
-	 * phones once the block scrolls up out of view. The bar carries the
-	 * block's other classes, so its button takes the same looks.
+	 * block: the product's name and price, and its photo when the bar shows
+	 * on desktop too. The script adds a copy of the block's button, moves
+	 * the bar to the end of the page and shows it once the block scrolls up
+	 * out of view. The bar carries the block's other classes, so its button
+	 * takes the same looks and the stylesheet knows where it sits.
 	 *
 	 * @param string[] $classes The block's Purplish classes.
 	 * @return string
@@ -1091,10 +1105,20 @@ final class BlockEffects {
 		wp_enqueue_script( self::BAR_HANDLE, PURPLISH_URL . 'build/bar.js', $asset['dependencies'], $asset['version'], array( 'strategy' => 'defer' ) );
 
 		$looks = array_diff( $classes, array( 'purplish-cart-sticky' ) );
+		// The name beside it says what it is, so the photo has no alt text.
+		$photo = in_array( 'purplish-cart-stickydesk', $classes, true ) ? $product->get_image(
+			'woocommerce_gallery_thumbnail',
+			array(
+				'class'   => 'purplish-bar-photo',
+				'alt'     => '',
+				'loading' => 'lazy',
+			)
+		) : '';
 		return sprintf(
-			'<div class="%1$s" data-pick="%2$s" hidden><div class="purplish-bar-text"><p class="purplish-bar-name">%3$s</p><div class="purplish-bar-price">%4$s</div></div></div>',
+			'<div class="%1$s" data-pick="%2$s" hidden>%3$s<div class="purplish-bar-text"><p class="purplish-bar-name">%4$s</p><div class="purplish-bar-price">%5$s</div></div></div>',
 			esc_attr( implode( ' ', array_merge( array( 'purplish-bar' ), $looks ) ) ),
 			esc_attr__( 'Select options', 'purplish' ),
+			wp_kses_post( $photo ),
 			esc_html( $product->get_name() ),
 			wp_kses_post( $product->get_price_html() )
 		);
