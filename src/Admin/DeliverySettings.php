@@ -9,6 +9,7 @@
 namespace Purplish\Admin;
 
 use Purplish\Delivery;
+use Purplish\DeliveryMethods;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -79,7 +80,7 @@ final class DeliverySettings {
 			'7' => __( 'Sunday', 'purplish' ),
 		);
 
-		return array(
+		$fields = array(
 			array(
 				'id'    => 'purplish_delivery_dates',
 				'type'  => 'title',
@@ -178,6 +179,33 @@ final class DeliverySettings {
 				'type' => 'sectionend',
 			),
 		);
+
+		$methods = DeliveryMethods::all();
+		if ( ! $methods ) {
+			return $fields;
+		}
+		$fields[] = array(
+			'id'    => 'purplish_delivery_estimates',
+			'type'  => 'title',
+			'title' => __( 'Shipping method estimates', 'purplish' ),
+			'desc'  => __( 'The Delivery Line’s Methods look lists each shipping method with its price and the delivery time you type here, like "2 to 6 days" or "Next day". Leave one empty to show the method without a time.', 'purplish' ),
+		);
+		foreach ( $methods as $id => $name ) {
+			$fields[] = array(
+				'id'                => $key( 'estimate_' . $id ),
+				'type'              => 'text',
+				'title'             => $name,
+				'default'           => isset( $saved['estimates'][ $id ] ) ? $saved['estimates'][ $id ] : '',
+				'placeholder'       => __( '2 to 6 days', 'purplish' ),
+				'css'               => 'width:16em',
+				'custom_attributes' => array( 'maxlength' => 60 ),
+			);
+		}
+		$fields[] = array(
+			'id'   => 'purplish_delivery_estimates',
+			'type' => 'sectionend',
+		);
+		return $fields;
 	}
 
 	/**
@@ -191,6 +219,11 @@ final class DeliverySettings {
 	public function sanitize( $value ) {
 		$clean             = Delivery::clean( is_array( $value ) ? $value : array() );
 		$clean['holidays'] = implode( "\n", $clean['holidays'] );
+		// Each estimate field reads its own key, so they're saved flat.
+		foreach ( $clean['estimates'] as $id => $text ) {
+			$clean[ 'estimate_' . $id ] = $text;
+		}
+		unset( $clean['estimates'] );
 		return $clean;
 	}
 

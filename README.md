@@ -22,7 +22,7 @@ Select a block in the Site Editor, open the Purplish panel, and decide how it lo
 | Product page | Variation Selector, On-Sale Badge | Photo swatches with the picked color's name, crossed out or blurred options that can't be bought, and a pill, circle, price tag or ribbon badge in any corner of the photo. |
 | Product page | Product Price | An instalment line under the price with the monthly amount, like "or $45.75/month for 12 months, 0% interest", from price bands you set once. It follows the picked variation, and a product or category can use its own bands or hide it. |
 | Product page | Size Chart, Variation Selector | Purplish's own Size Chart block: sizes by measurement in cm with a cm/in switch, picked for each category or product, and a Size guide link beside the size options that opens it in a dialog, with a fit note under them. |
-| Product page | Delivery Line | Purplish's own block: when an order arrives with the time left to order, the returns window linked to your policy, and a pickup line with Local pickup on. Set the dates once for the store in the Shipping settings. |
+| Product page | Delivery Line | Purplish's own block: when an order arrives with the time left to order, or the shipping methods with their price and delivery time, the returns window linked to your policy, and a pickup line with Local pickup on. Set the dates once for the store in the Shipping settings. |
 | Product page | Matching Extras | Purplish's own block: the matching extras list for an Add to Cart part, with the same options as the switch on Add to Cart + Options. |
 | Product page | Column | Keep the product details in view beside a photo grid on wide screens, until the photos end. |
 | Product page | Product Reviews, Product Specifications | Reviews on soft cards or in chat bubbles, and a striped or card-style specifications table with its rows in groups under headings. |
@@ -391,13 +391,15 @@ The shopper's cm or in choice stays for the visit, on every chart on the page.
 
 A block of Purplish's own, in the Purplish group of the block inserter. Short lines under the buy button tell shoppers when their order arrives, how returns work and when they can pick it up, without a separate delivery date plugin.
 
-- **Delivery dates:** set them once for the store in WooCommerce > Settings > Shipping > Delivery dates: processing days, the daily cut-off time, the days you ship, holidays, and how many days delivery takes, like 2 to 4. A made-to-order product can add extra processing days on its Shipping tab.
+- **Delivery dates:** set them once for the store in WooCommerce > Settings > Shipping > Delivery dates: processing days, the daily cut-off time, the days you ship, holidays, and how many days delivery takes, like 2 to 4, and each shipping method's delivery time. A made-to-order product can add extra processing days on its Shipping tab.
 - **Date line:** "Arrives by Fri, Nov 27", or a range like "Arrives Wed, Nov 25 to Fri, Nov 27". Before the cut-off it starts with the time left to order for that date, like "Order within 3 hours 20 minutes". The time changes when the page loads or comes back into view, not every minute.
+- **Methods look:** pick Shipping methods under Show in the block panel to list the methods for the shopper's country, or your store's until they give one, like "Standard, Free, 2 to 6 days" and "Express, $25.00, Next day". Each price is for one of the product. Free shipping with a minimum says "Free over $100.00", and one that needs a coupon is left out. Type each method's delivery time in WooCommerce > Settings > Shipping > Delivery dates, under Shipping method estimates. Methods that can't take the product's shipping class are left out, the same way checkout hides them.
+- **Cut-off line:** under the list, "Order within 3 hours to ship Mon, Nov 23" before the cut-off, then "Ships Tue, Nov 24". It uses the Time left setting and stays right on cached pages, like the date line.
 - **Cached pages:** the page carries the dates for the next week, so a cached page still shows the right date and time left for the shopper's clock.
 - **Returns line:** "Free returns within 30 days", or "Returns within 14 days", linked to WooCommerce's Refund and Returns page once it's published. Set the days to 0 to hide it.
 - **Pickup line:** with WooCommerce's Local pickup on, "Free pickup at Downtown from Mon, Nov 23" for one location, or "Free pickup in store from Mon, Nov 23" for several. When pickup has a cost, the line drops "Free".
 - **Products it can't promise:** virtual, sold-out and backorder products show only the returns line.
-- **Options:** turn each line on or off, show the latest date or a range, hide the time left, the policy link or the icons, and use a short date or the site's date format. Lines or Boxed from the block's Styles panel.
+- **Options:** show the date line or the shipping methods, turn each line on or off, show the latest date or a range, hide the time left, the policy link or the icons, and use a short date or the site's date format. Lines or Boxed from the block's Styles panel.
 - **Looks:** the Purple theme's colors and fonts first, and any block theme's otherwise. The icons take the text color. The editor shows the real lines for the product.
 
 ## Purple's Add to Cart parts

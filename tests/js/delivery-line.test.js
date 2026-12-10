@@ -7,6 +7,7 @@ import {
 	dateLine,
 	parts,
 	pick,
+	shipLine,
 	split,
 	timeLeft,
 } from '../../assets/src/blocks/delivery-line/states';
@@ -122,5 +123,43 @@ describe( 'dateLine', () => {
 			dateLine( range, { ...states[ 1 ], a: 'Mon, Nov 30' }, 600 )
 				.template
 		).toBe( data.texts.by );
+	} );
+} );
+
+describe( 'shipLine', () => {
+	const methods = {
+		...data,
+		look: 'methods',
+		texts: {
+			ship: 'Ships %1$s',
+			ship_left: 'Order within %1$s to ship %2$s',
+			hm: '%1$s %2$s',
+		},
+	};
+
+	it( 'shows the time left to ship while the cut-off is ahead', () => {
+		expect(
+			shipLine( methods, states[ 0 ], 500 - 3600 - 20 * 60 )
+		).toEqual( {
+			template: methods.texts.ship_left,
+			values: [ '1 hour 20 minutes', 'Mon, Nov 23' ],
+		} );
+	} );
+
+	it( 'shows the day it ships after the cut-off or when it is off', () => {
+		expect( shipLine( methods, states[ 1 ], 600 ) ).toEqual( {
+			template: methods.texts.ship,
+			values: [ 'Tue, Nov 24' ],
+		} );
+		expect(
+			shipLine( { ...methods, countdown: false }, states[ 0 ], 200 )
+				.values
+		).toEqual( [ 'Mon, Nov 23' ] );
+	} );
+
+	it( 'is what the date line gives in the Methods look', () => {
+		expect( dateLine( methods, states[ 1 ], 600 ) ).toEqual(
+			shipLine( methods, states[ 1 ], 600 )
+		);
 	} );
 } );

@@ -52,6 +52,7 @@ final class Delivery {
 			'to'           => 4,
 			'returns'      => 30,
 			'free_returns' => 'yes',
+			'estimates'    => array(),
 		);
 	}
 
@@ -136,7 +137,35 @@ final class Delivery {
 			'to'           => max( $from, $number( 'to', 0, 60 ) ),
 			'returns'      => $number( 'returns', 0, 365 ),
 			'free_returns' => isset( $raw['free_returns'] ) && in_array( $raw['free_returns'], array( 'no', false, 0, '0' ), true ) ? 'no' : 'yes',
+			'estimates'    => self::estimates( $raw ),
 		);
+	}
+
+	/**
+	 * Each shipping method's estimate, like "2 to 6 days", by method
+	 * instance ID. Read from an `estimates` list, or from the saved
+	 * option's `estimate_{ID}` keys, which the settings fields use. Empty
+	 * ones are left out, the rest are plain text of 60 characters at most.
+	 *
+	 * @param array<string, mixed> $raw Raw settings.
+	 * @return array<int, string>
+	 */
+	public static function estimates( $raw ) {
+		$items = isset( $raw['estimates'] ) && is_array( $raw['estimates'] ) ? $raw['estimates'] : array();
+		foreach ( $raw as $key => $value ) {
+			if ( is_string( $key ) && preg_match( '/^estimate_(\d+)$/', $key, $match ) ) {
+				$items[ $match[1] ] = $value;
+			}
+		}
+		$estimates = array();
+		foreach ( $items as $id => $text ) {
+			$text = is_scalar( $text ) ? trim( sanitize_text_field( (string) $text ) ) : '';
+			if ( (int) $id > 0 && '' !== $text ) {
+				$estimates[ (int) $id ] = mb_substr( $text, 0, 60 );
+			}
+		}
+		ksort( $estimates );
+		return $estimates;
 	}
 
 	/**

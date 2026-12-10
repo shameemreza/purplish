@@ -106,6 +106,9 @@ export function parts( template, values, plain = [] ) {
  * @return {{template: string, values: string[]}} What to show.
  */
 export function dateLine( data, state, now ) {
+	if ( 'methods' === data.look ) {
+		return shipLine( data, state, now );
+	}
 	const range = data.range && state.a !== state.b;
 	const dates = range ? [ state.a, state.b ] : [ state.b ];
 	if ( data.countdown && state.c > now ) {
@@ -118,4 +121,26 @@ export function dateLine( data, state, now ) {
 		};
 	}
 	return { template: data.texts[ range ? 'range' : 'by' ], values: dates };
+}
+
+/**
+ * The cut-off line's sentence and values for a state, in the Methods look:
+ * the time left to ship on the next day, or the day it ships.
+ *
+ * @param {Object} data  The block's data.
+ * @param {Object} state A state.
+ * @param {number} now   The moment, in seconds.
+ * @return {{template: string, values: string[]}} What to show.
+ */
+export function shipLine( data, state, now ) {
+	if ( data.countdown && state.c > now ) {
+		return {
+			template: data.texts.ship_left,
+			values: [
+				timeLeft( state.c - now, data.locale, data.texts.hm ),
+				state.p,
+			],
+		};
+	}
+	return { template: data.texts.ship, values: [ state.p ] };
 }
