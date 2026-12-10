@@ -44,6 +44,11 @@ class DeliveryLineTest extends WP_UnitTestCase {
 		delete_option( 'woocommerce_pickup_location_settings' );
 		delete_option( 'pickup_location_pickup_locations' );
 		delete_option( 'woocommerce_refund_returns_page_id' );
+		$zone = new \WC_Shipping_Zone( 0 );
+		foreach ( $zone->get_shipping_methods() as $method ) {
+			$zone->delete_shipping_method( $method->instance_id );
+		}
+		\WC_Cache_Helper::get_transient_version( 'shipping', true );
 		unset( $GLOBALS['product'] );
 		parent::tear_down();
 	}
@@ -234,9 +239,106 @@ class DeliveryLineTest extends WP_UnitTestCase {
 				'pickup'    => true,
 				'icons'     => true,
 				'format'    => 'short',
+				'look'      => 'lines',
 			),
-			DeliveryLine::options( array( 'range' => 'other' ) )
+			DeliveryLine::options(
+				array(
+					'range' => 'other',
+					'look'  => 'other',
+				)
+			)
 		);
+	}
+
+	/**
+	 * Adds Standard and Express flat rates to the zone every address falls
+	 * into, with an estimate each.
+	 */
+	private function methods() {
+		$zone  = new \WC_Shipping_Zone( 0 );
+		$saved = array();
+		foreach ( array(
+			'Standard' => array( '0', '2 to 6 days' ),
+			'Express'  => array( '25', 'Next day' ),
+		) as $title => $item ) {
+			$id = $zone->add_shipping_method( 'flat_rate' );
+			update_option(
+				'woocommerce_flat_rate_' . $id . '_settings',
+				array(
+					'title' => $title,
+					'cost'  => $item[0],
+				)
+			);
+			$saved[ 'estimate_' . $id ] = $item[1];
+		}
+		update_option( Delivery::OPTION, $saved );
+		\WC_Cache_Helper::get_transient_version( 'shipping', true );
+	}
+
+	/**
+	 * The Methods look lists each method with its price and estimate, then
+	 * the cut-off line with the time left, in place of the date line.
+	 */
+	public function test_methods_look_lists_methods_and_the_cut_off_line() {
+		$this->methods();
+		$html = $this->render(
+			array(
+				'look'    => 'methods',
+				'returns' => false,
+			)
+		);
+		$this->assertSame( 'Standard Free 2 to 6 days Express $25.00 Next day Order within 4 hours to ship Mon, Nov 23', trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( str_replace( '</span>', ' </span>', $html ) ) ) ) );
+		$this->assertStringContainsString( '<ul class="purplish-delivery-line__methods"', $html );
+		$this->assertStringContainsString( '<div class="purplish-delivery-line__text"><ul', $html );
+		$this->assertStringContainsString( 'purplish-delivery-line__method is-free', $html );
+		$this->assertStringContainsString( 'purplish-delivery-line--methods', $html );
+		$this->assertStringNotContainsString( 'arrives by', $html );
+
+		preg_match( '/data-purplish-delivery="([^"]+)"/', $html, $match );
+		$data = json_decode( html_entity_decode( $match[1] ), true );
+		$this->assertSame( 'methods', $data['look'] );
+		$this->assertSame( 'Order within %1$s to ship %2$s', $data['texts']['ship_left'] );
+		$this->assertArrayNotHasKey( 'by', $data['texts'] );
+	}
+
+	/**
+	 * With the time left off, the cut-off line goes and the list stays; a
+	 * product that can't be promised, or a store with no methods, shows no list.
+	 */
+	public function test_methods_look_without_the_cut_off_line_or_methods() {
+		$this->methods();
+		$html = $this->render(
+			array(
+				'look'      => 'methods',
+				'countdown' => false,
+				'returns'   => false,
+			)
+		);
+		$this->assertStringContainsString( 'Express', $html );
+		$this->assertStringNotContainsString( 'data-purplish-delivery-row="ship"', $html );
+		$this->assertStringNotContainsString( 'data-purplish-delivery=', $html );
+
+		$product = new WC_Product_Simple();
+		$product->set_stock_status( 'onbackorder' );
+		$product->save();
+		$GLOBALS['product'] = $product; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce's own global.
+		$this->assertSame(
+			'',
+			$this->render(
+				array(
+					'look'    => 'methods',
+					'returns' => false,
+				)
+			)
+		);
+		unset( $GLOBALS['product'] );
+
+		$zone = new \WC_Shipping_Zone( 0 );
+		foreach ( $zone->get_shipping_methods() as $method ) {
+			$zone->delete_shipping_method( $method->instance_id );
+		}
+		\WC_Cache_Helper::get_transient_version( 'shipping', true );
+		$this->assertSame( 'Free returns within 30 days', $this->words( $this->render( array( 'look' => 'methods' ) ) ) );
 	}
 
 	/**

@@ -99,6 +99,32 @@ class DeliveryTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Estimates come from a list or the saved keys, by method ID, as plain
+	 * text of 60 characters at most, empty ones left out.
+	 */
+	public function test_estimates_read_the_list_and_the_saved_keys() {
+		$this->assertSame( array(), Delivery::settings()['estimates'] );
+		$this->assertSame(
+			array(
+				3 => 'Next day',
+				7 => '2 to 6 days',
+			),
+			Delivery::clean(
+				array(
+					'estimates'  => array(
+						'7' => ' 2 to 6 days ',
+						'0' => 'No ID',
+						'9' => '',
+					),
+					'estimate_3' => '<b>Next</b> day',
+					'estimate_x' => 'Bad key',
+				)
+			)['estimates']
+		);
+		$this->assertSame( 60, mb_strlen( Delivery::estimates( array( 'estimate_1' => str_repeat( 'é', 80 ) ) )[1] ) );
+	}
+
+	/**
 	 * Holidays keep real dates only, once each, in order.
 	 */
 	public function test_holidays_keep_real_dates_once_and_sorted() {

@@ -9,6 +9,7 @@ namespace Purplish\Blocks;
 
 use DateTimeImmutable;
 use Purplish\Delivery;
+use Purplish\DeliveryMethods;
 use Purplish\Frontend\PurpleParts;
 
 defined( 'ABSPATH' ) || exit;
@@ -31,6 +32,7 @@ final class DeliveryLine implements Block {
 	const ICONS = array(
 		'date'    => '<path d="M2.75 6.75h10.5v9.5H2.75zM13.25 9.75h4.1l3.9 3.6v2.9h-8" /><circle cx="6.75" cy="17.25" r="1.75" /><circle cx="17.25" cy="17.25" r="1.75" />',
 		'returns' => '<path d="M8.75 5.25 5 9l3.75 3.75" /><path d="M5.5 9h9.25a4.25 4.25 0 0 1 0 8.5H10" />',
+		'ship'    => '<circle cx="12" cy="12" r="8.25" /><path d="M12 7.75V12l2.75 1.75" />',
 		'pickup'  => '<path d="M4 9.25 5.25 4.75h13.5L20 9.25M4 9.25a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0M5.25 11.5v7.75h13.5V11.5M10 19.25v-4.5h4v4.5" />',
 	);
 
@@ -62,6 +64,7 @@ final class DeliveryLine implements Block {
 			'pickup'    => $flag( 'pickup', true ),
 			'icons'     => $flag( 'icons', true ),
 			'format'    => isset( $attributes['format'] ) && 'site' === $attributes['format'] ? 'site' : 'short',
+			'look'      => isset( $attributes['look'] ) && 'methods' === $attributes['look'] ? 'methods' : 'lines',
 		);
 	}
 
@@ -93,15 +96,23 @@ final class DeliveryLine implements Block {
 	 * @return array<string, string>
 	 */
 	public static function templates( $options, $pickup ) {
-		$range = 'range' === $options['range'];
-		$texts = array(
-			/* translators: %1$s: a delivery date, like Thu, Nov 26. */
-			'by'      => __( 'Arrives by %1$s', 'purplish' ),
-			/* translators: 1: time left, like 3 hours 20 minutes. 2: a delivery date, like Thu, Nov 26. */
-			'by_left' => __( 'Order within %1$s, arrives by %2$s', 'purplish' ),
+		$methods = 'methods' === $options['look'];
+		$range   = ! $methods && 'range' === $options['range'];
+		$texts   = array(
 			/* translators: 1: time left in hours, like 3 hours. 2: minutes, like 20 minutes. */
-			'hm'      => _x( '%1$s %2$s', 'hours and minutes left', 'purplish' ),
+			'hm' => _x( '%1$s %2$s', 'hours and minutes left', 'purplish' ),
 		);
+		if ( $methods ) {
+			/* translators: %1$s: the day the order ships, like Mon, Nov 23. */
+			$texts['ship'] = __( 'Ships %1$s', 'purplish' );
+			/* translators: 1: time left, like 3 hours 20 minutes. 2: the day the order ships, like Fri, Nov 20. */
+			$texts['ship_left'] = __( 'Order within %1$s to ship %2$s', 'purplish' );
+		} else {
+			/* translators: %1$s: a delivery date, like Thu, Nov 26. */
+			$texts['by'] = __( 'Arrives by %1$s', 'purplish' );
+			/* translators: 1: time left, like 3 hours 20 minutes. 2: a delivery date, like Thu, Nov 26. */
+			$texts['by_left'] = __( 'Order within %1$s, arrives by %2$s', 'purplish' );
+		}
 		if ( $range ) {
 			/* translators: 1: the earliest delivery date. 2: the latest delivery date. */
 			$texts['range'] = __( 'Arrives %1$s to %2$s', 'purplish' );
@@ -161,22 +172,67 @@ final class DeliveryLine implements Block {
 	}
 
 	/**
-	 * One line: icon and words.
+	 * The cut-off line's words for one state, in the Methods look: the
+	 * time left to ship on the next day, or the day it ships.
 	 *
-	 * @param string $kind    date, returns or pickup.
-	 * @param string $html    The words, already escaped.
-	 * @param bool   $icons   Whether icons show.
+	 * @param array<string, string> $texts   Sentences from templates().
+	 * @param array<string, mixed>  $state   A state from Delivery::states().
+	 * @param array<string, mixed>  $options Cleaned block options.
+	 * @param int                   $now     The time now.
+	 * @return string HTML.
+	 */
+	public static function ship_text( $texts, $state, $options, $now ) {
+		if ( $options['countdown'] && $state['c'] > $now ) {
+			return self::fill( $texts['ship_left'], array( Delivery::time_left( $state['c'] - $now ), $state['p'] ) );
+		}
+		return self::fill( $texts['ship'], array( $state['p'] ) );
+	}
+
+	/**
+	 * The shipping methods list, in the Methods look.
+	 *
+	 * @param array<int, array<string, mixed>> $methods Rows from DeliveryMethods::rows().
+	 * @param bool                             $icons   Whether icons show.
 	 * @return string
 	 */
-	private static function row( $kind, $html, $icons ) {
+	private static function methods( $methods, $icons ) {
+		$items = '';
+		foreach ( $methods as $method ) {
+			$estimate = isset( $method['estimate'] ) ? (string) $method['estimate'] : '';
+			$items   .= sprintf(
+				'<li class="purplish-delivery-line__method%1$s"><span class="purplish-delivery-line__name">%2$s</span><span class="purplish-delivery-line__price">%3$s</span>%4$s</li>',
+				empty( $method['free'] ) ? '' : ' is-free',
+				esc_html( (string) $method['name'] ),
+				esc_html( (string) $method['price'] ),
+				'' !== $estimate ? '<span class="purplish-delivery-line__estimate">' . esc_html( $estimate ) . '</span>' : ''
+			);
+		}
+		$list = '<ul class="purplish-delivery-line__methods" aria-label="' . esc_attr__( 'Shipping methods', 'purplish' ) . '">' . $items . '</ul>';
+		return self::row( 'date', $list, $icons, 'methods', 'div' );
+	}
+
+	/**
+	 * One line: icon and words.
+	 *
+	 * @param string $kind    date, ship, returns or pickup.
+	 * @param string $html    The words, already escaped.
+	 * @param bool   $icons   Whether icons show.
+	 * @param string $name    The row's name, when it isn't the icon's.
+	 * @param string $tag     The words' tag: span, or div around a list.
+	 * @return string
+	 */
+	private static function row( $kind, $html, $icons, $name = '', $tag = 'span' ) {
+		$name = '' !== $name ? $name : $kind;
+		$tag  = 'div' === $tag ? 'div' : 'span';
 		$icon = $icons
 			? '<svg class="purplish-delivery-line__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . self::ICONS[ $kind ] . '</svg>'
 			: '';
 		return sprintf(
-			'<div class="purplish-delivery-line__row purplish-delivery-line__row--%1$s" data-purplish-delivery-row="%1$s">%2$s<span class="purplish-delivery-line__text">%3$s</span></div>',
-			esc_attr( $kind ),
+			'<div class="purplish-delivery-line__row purplish-delivery-line__row--%1$s" data-purplish-delivery-row="%1$s">%2$s<%4$s class="purplish-delivery-line__text">%3$s</%4$s></div>',
+			esc_attr( $name ),
 			$icon,
-			$html
+			$html,
+			$tag
 		);
 	}
 
@@ -208,13 +264,24 @@ final class DeliveryLine implements Block {
 		 *
 		 * @param int $now Unix timestamp.
 		 */
-		$now   = (int) apply_filters( 'purplish_delivery_now', time() );
-		$clock = ( new DateTimeImmutable( '@' . $now ) )->setTimezone( wp_timezone() );
-		$data  = Delivery::states( $clock, $settings, $options['format'] );
-		$state = $data['states'][0];
-		$rows  = '';
+		$now     = (int) apply_filters( 'purplish_delivery_now', time() );
+		$clock   = ( new DateTimeImmutable( '@' . $now ) )->setTimezone( wp_timezone() );
+		$data    = Delivery::states( $clock, $settings, $options['format'] );
+		$state   = $data['states'][0];
+		$rows    = '';
+		$methods = 'methods' === $options['look'];
+		$ship    = false;
 
-		if ( $options['date'] && $dated ) {
+		if ( $methods && $dated ) {
+			$list = DeliveryMethods::rows( $product );
+			if ( $list ) {
+				$rows .= self::methods( $list, $options['icons'] );
+				$ship  = $options['countdown'];
+			}
+			if ( $ship ) {
+				$rows .= self::row( 'ship', self::ship_text( $texts, $state, $options, $now ), $options['icons'] );
+			}
+		} elseif ( $options['date'] && $dated ) {
 			$rows .= self::row( 'date', self::date_text( $texts, $state, $options, $now ), $options['icons'] );
 		}
 		if ( $options['returns'] && $settings['returns'] > 0 ) {
@@ -237,14 +304,15 @@ final class DeliveryLine implements Block {
 			return '';
 		}
 
-		$extra = array( 'class' => $options['icons'] ? '' : 'purplish-delivery-line--no-icons' );
-		if ( ( $options['date'] && $dated ) || $pickup ) {
+		$extra = array( 'class' => trim( ( $options['icons'] ? '' : 'purplish-delivery-line--no-icons' ) . ( $methods ? ' purplish-delivery-line--methods' : '' ) ) );
+		if ( ( ! $methods && $options['date'] && $dated ) || $ship || $pickup ) {
 			$extra['data-purplish-delivery'] = wp_json_encode(
 				array(
 					'states'    => $data['states'],
 					'end'       => $data['end'],
 					'texts'     => $texts,
-					'range'     => 'range' === $options['range'],
+					'range'     => ! $methods && 'range' === $options['range'],
+					'look'      => $options['look'],
 					'countdown' => $options['countdown'],
 					'place'     => $pickup ? $pickup['name'] : '',
 					'locale'    => str_replace( '_', '-', determine_locale() ),

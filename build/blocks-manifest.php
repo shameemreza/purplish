@@ -351,14 +351,16 @@ return array(
 		'version' => '1.4.0',
 		'title' => 'Delivery Line',
 		'category' => 'purplish',
-		'description' => 'When an order arrives, as a date, with the returns policy and a pickup line when Local pickup is on. The dates come from WooCommerce > Settings > Shipping > Delivery dates.',
+		'description' => 'When an order arrives, as a date or as a list of shipping methods with their price and delivery time, with the returns policy and a pickup line when Local pickup is on. The dates come from WooCommerce > Settings > Shipping > Delivery dates.',
 		'keywords' => array(
 			'delivery',
 			'shipping',
 			'arrives',
 			'returns',
 			'pickup',
-			'cut-off'
+			'cut-off',
+			'methods',
+			'rates'
 		),
 		'textdomain' => 'purplish',
 		'usesContext' => array(
@@ -366,6 +368,14 @@ return array(
 			'postType'
 		),
 		'attributes' => array(
+			'look' => array(
+				'type' => 'string',
+				'enum' => array(
+					'lines',
+					'methods'
+				),
+				'default' => 'lines'
+			),
 			'date' => array(
 				'type' => 'boolean',
 				'default' => true

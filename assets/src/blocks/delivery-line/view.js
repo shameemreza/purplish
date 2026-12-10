@@ -1,6 +1,7 @@
 /**
  * Keeps a Delivery Line current on cached pages: picks the state for the
- * shopper's clock from the ones the page carries, and hides the dated lines
+ * shopper's clock from the ones the page carries (the date line, or the
+ * Methods look's cut-off line), and hides the dated lines
  * once every state is in the past. The words change only when the page
  * loads, when it's shown again, and when a cut-off or midnight passes, so
  * nothing updates on its own while the shopper reads (WCAG 2.2.2).
@@ -43,7 +44,7 @@ function start( block ) {
 	}
 	const row = ( kind ) =>
 		block.querySelector( `[data-purplish-delivery-row="${ kind }"]` );
-	const date = row( 'date' );
+	const date = row( 'methods' === data.look ? 'ship' : 'date' );
 	const pickup = row( 'pickup' );
 	let timer = 0;
 

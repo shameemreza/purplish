@@ -72,6 +72,44 @@ class DeliverySettingsTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Each shipping method gets an estimate field, saved flat under its own
+	 * key so the field shows it again, and read back by method ID.
+	 */
+	public function test_estimate_fields_save_per_method() {
+		$zone = new \WC_Shipping_Zone( 0 );
+		$id   = $zone->add_shipping_method( 'flat_rate' );
+		\WC_Cache_Helper::get_transient_version( 'shipping', true );
+
+		$fields = wp_list_pluck( DeliverySettings::fields(), 'id' );
+		$this->assertContains( 'purplish_delivery[estimate_' . $id . ']', $fields );
+
+		( new DeliverySettings() )->register();
+		\WC_Admin_Settings::save_fields(
+			DeliverySettings::fields(),
+			array(
+				'purplish_delivery' => array(
+					'processing'      => '1',
+					'cutoff'          => '14:00',
+					'days'            => array( '1' ),
+					'holidays'        => '',
+					'from'            => '2',
+					'to'              => '4',
+					'returns'         => '30',
+					'free_returns'    => 'yes',
+					'estimate_' . $id => ' Next <i>day</i> ',
+				),
+			)
+		);
+		$saved = get_option( Delivery::OPTION );
+		$this->assertSame( 'Next day', $saved[ 'estimate_' . $id ] );
+		$this->assertArrayNotHasKey( 'estimates', $saved );
+		$this->assertSame( array( $id => 'Next day' ), Delivery::settings()['estimates'] );
+
+		$zone->delete_shipping_method( $id );
+		\WC_Cache_Helper::get_transient_version( 'shipping', true );
+	}
+
+	/**
 	 * The product field saves extra days in range and clears when empty.
 	 */
 	public function test_product_field_saves_and_clears_extra_days() {

@@ -26,8 +26,9 @@ const SETTINGS =
  * @param {Object}                    props.context       Post context.
  */
 export default function Edit( { attributes, setAttributes, context } ) {
-	const { date, range, countdown, returns, link, pickup, format } =
+	const { look, date, range, countdown, returns, link, pickup, format } =
 		attributes;
+	const methods = 'methods' === look;
 	const blockProps = useBlockProps();
 	const toggle = ( key, label, help ) => (
 		<ToggleControl
@@ -43,8 +44,50 @@ export default function Edit( { attributes, setAttributes, context } ) {
 		<>
 			<InspectorControls>
 				<PanelBody title={ __( 'Lines', 'purplish' ) }>
-					{ toggle( 'date', __( 'Delivery date', 'purplish' ) ) }
-					{ date && (
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Show', 'purplish' ) }
+						value={ look }
+						options={ [
+							{
+								value: 'lines',
+								label: __( 'Delivery date', 'purplish' ),
+							},
+							{
+								value: 'methods',
+								label: __(
+									'Shipping methods, with price and time',
+									'purplish'
+								),
+							},
+						] }
+						help={
+							methods
+								? __(
+										'Lists the methods for the shopper’s country, or the store’s until they give one. Methods that can’t ship this product are left out.',
+										'purplish'
+									)
+								: undefined
+						}
+						onChange={ ( value ) =>
+							setAttributes( { look: value } )
+						}
+					/>
+					{ methods &&
+						toggle(
+							'countdown',
+							__( 'Cut-off line', 'purplish' ),
+							countdown
+								? __(
+										'Shows “Order within … to ship …” under the list while today’s cut-off still counts, then the day it ships.',
+										'purplish'
+									)
+								: undefined
+						) }
+					{ ! methods &&
+						toggle( 'date', __( 'Delivery date', 'purplish' ) ) }
+					{ ! methods && date && (
 						<SelectControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
@@ -68,7 +111,8 @@ export default function Edit( { attributes, setAttributes, context } ) {
 							}
 						/>
 					) }
-					{ date &&
+					{ ! methods &&
+						date &&
 						toggle(
 							'countdown',
 							__( 'Time left before the cut-off', 'purplish' ),
@@ -133,7 +177,7 @@ export default function Edit( { attributes, setAttributes, context } ) {
 				<PanelBody title={ __( 'Delivery dates', 'purplish' ) }>
 					<p>
 						{ __(
-							'Processing days, the cut-off time, working days, holidays, delivery days and the returns window are set once for the whole store.',
+							'Processing days, the cut-off time, working days, holidays, delivery days, each shipping method’s delivery time and the returns window are set once for the whole store.',
 							'purplish'
 						) }
 					</p>
@@ -155,7 +199,7 @@ export default function Edit( { attributes, setAttributes, context } ) {
 					EmptyResponsePlaceholder={ () => (
 						<p className="purplish-delivery-line-empty">
 							{ __(
-								'Nothing to show: every line is off, or this product doesn’t ship.',
+								'Nothing to show: every line is off, this product doesn’t ship, or no shipping method can take it.',
 								'purplish'
 							) }
 						</p>
