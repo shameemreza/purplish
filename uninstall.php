@@ -3,8 +3,8 @@
  * Runs when Purplish is deleted from the Plugins screen. Removes its
  * settings, its variation data, its size chart picks and fit notes, its
  * delivery dates settings and extra processing days, its instalment
- * and trade-in settings with their product and category overrides, the
- * trade-in device table, and its queued background jobs. Size charts are
+ * and trade-in settings with their product and category overrides, its
+ * specification groups, the trade-in device table, and its queued background jobs. Size charts are
  * the store's own synced patterns, so they stay. The trade-in lines on
  * past orders are part of those orders' records, so they stay too.
  *
@@ -23,6 +23,7 @@ delete_option( 'purplish_delivery' );
 delete_option( 'purplish_instalments' );
 delete_option( 'purplish_trade_in' );
 delete_option( 'purplish_trade_in_devices' );
+delete_option( 'purplish_spec_groups' );
 
 // Variation and product meta. Both are posts, so this is the meta API, not SQL.
 foreach ( array( '_purplish_mode', '_purplish_custom_color', '_purplish_auto_color', '_purplish_auto_source', '_purplish_size_chart', '_purplish_fit_note', '_purplish_processing_days', '_purplish_instalments', '_purplish_trade_in' ) as $purplish_meta_key ) {

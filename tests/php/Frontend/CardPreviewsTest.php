@@ -29,13 +29,14 @@ class CardPreviewsTest extends WP_UnitTestCase {
 			'woocommerce/accordion-group',
 			'core/details',
 			'woocommerce/product-reviews',
-			'woocommerce/product-specifications',
 			'core/query-pagination',
 		) as $name ) {
 			$this->assertArrayHasKey( $name, $map, $name );
 			$this->assertSame( $blocks[ $name ]['prefix'], $map[ $name ]['prefix'], $name );
 			$this->assertSame( $blocks[ $name ]['options'], $map[ $name ]['options'], $name );
 		}
+		// The editor draws Product Specifications itself, so only the table style previews, not the groups.
+		$this->assertSame( array( 'style' => array( 'striped', 'cards' ) ), $map['woocommerce/product-specifications']['options'] );
 		$this->assertContains( 'roster', $map['woocommerce/product-collection']['options']['hover'] );
 		$this->assertTrue( $map['woocommerce/product-collection']['options']['overlay'] );
 	}

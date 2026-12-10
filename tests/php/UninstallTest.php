@@ -12,6 +12,7 @@ use Purplish\Instalments;
 use Purplish\Jobs\DetectColors;
 use Purplish\Meta;
 use Purplish\SizeCharts;
+use Purplish\SpecGroups;
 use Purplish\Tests\Support\Products;
 use Purplish\TradeIn;
 use WP_UnitTestCase;
@@ -32,6 +33,7 @@ class UninstallTest extends WP_UnitTestCase {
 		update_option( Delivery::OPTION, array( 'processing' => 2 ) );
 		update_option( Instalments::OPTION, array( 'minimum' => 100 ) );
 		update_option( TradeIn::OPTION, array( 'scope' => 'chosen' ) );
+		update_option( SpecGroups::OPTION, array( 'other' => 'More' ) );
 		TradeIn::save_devices( array( array( 'Apple', 'iPhone 13', '128GB', 600, 680 ) ) );
 
 		$variations = Products::sweater();
@@ -86,6 +88,7 @@ class UninstallTest extends WP_UnitTestCase {
 		$this->assertSame( '', get_term_meta( $term['term_id'], Instalments::META, true ) );
 		$this->assertFalse( get_option( TradeIn::OPTION ) );
 		$this->assertFalse( get_option( TradeIn::DEVICES ) );
+		$this->assertFalse( get_option( SpecGroups::OPTION ) );
 		$this->assertSame( '', get_post_meta( $product, TradeIn::META, true ) );
 		$this->assertSame( '', get_term_meta( $term['term_id'], TradeIn::META, true ) );
 		$this->assertSame( 'publish', get_post_status( $chart ), 'charts are the store owner\'s patterns and stay' );
