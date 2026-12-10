@@ -48,6 +48,7 @@ Select a block in the Site Editor, open the Purplish panel, and decide how it lo
 | Any page | Image, Button | The 7 gallery hover styles on any image, and a glow ring, light sweep, liquid glass, spectrum ring and googly eyes on any button. |
 | Any page | Story Deck | Purplish's own block: customer stories on a deck of cards that visitors flick through, with the story beside the top card. |
 | Any page | Escalator | Purplish's own block: photos or products ride two or three columns that move in opposite directions, with a hover look and an add to cart button for each tile, and two hero patterns with text and buttons beside it. |
+| Any page | Tab Bar | Purplish's own block: a bar fixed to the bottom of phone screens with up to six tabs from Shop, Search, Account, Cart, Menu, Filters and your own link. The tabs open the cart drawer, Instant Search, the phone menu or the filters on the same page. |
 | Scroll motion | Heading, Group, Columns, Cover, Featured Category, Featured Product | Headings that rise or come into focus, sections and columns that fade up or zoom in, and covers with a slow zoom, parallax or pill reveal as the page scrolls. |
 | Page sections | Accordion, Accordion Group, Details, Group, Pagination, Terms Query | A soft style for both accordions and the Details block, a drawn heading line and chevron for the Accordion, boxed or underlined page numbers, a Load more button for product grids, category lists as tabs, chips or shaped photos that mark the current one, and sections that take the page color. |
 
@@ -402,6 +403,21 @@ A block of Purplish's own, in the Purplish group of the block inserter. Short li
 - **Options:** show the date line or the shipping methods, turn each line on or off, show the latest date or a range, hide the time left, the policy link or the icons, and use a short date or the site's date format. Lines or Boxed from the block's Styles panel.
 - **Looks:** the Purple theme's colors and fonts first, and any block theme's otherwise. The icons take the text color. The editor shows the real lines for the product.
 
+## Tab Bar block
+
+A block of Purplish's own, in the Purplish group of the block inserter. Phones get a bar at the bottom of the screen, so the shop, search, cart and menu are one tap away while shoppers scroll.
+
+- **Where it goes:** put it in the Footer template part so it shows on every page. It shows on screens under 782px only and stays above the phone's home bar. The page gets room at the bottom, so the bar never covers content, and the sticky add to cart bar sits above it.
+- **Tabs:** pick up to six of the seven: Shop, Search, Account, Cart, Menu, Filters and Custom link. Put them in any order and change each label. A custom link takes a URL and one of six icons: heart, star, pin, chat, gift or bag.
+- **Cart:** shows the same count as the Mini-Cart and opens its drawer. On the cart and checkout pages it goes to the cart page.
+- **Search:** opens a sheet from the top with Purplish Instant Search, so results show as shoppers type.
+- **Menu:** opens the header's phone menu.
+- **Filters:** shows on the shop, category, tag and product search pages only, and opens the Product Filters overlay.
+- **Missing parts:** a Menu or Filters tab hides itself when the page has no phone menu or filters to open.
+- **Current page:** the tab for the page shoppers are on gets a short line and a bolder label.
+- **Options:** hide the labels to show icons only, and set the background color, text color and label size.
+- **Looks:** the page's own background and text colors unless you set others, with no motion at all. In the editor, the bar shows every tab.
+
 ## Purple's Add to Cart parts
 
 The Purple theme has an Add to Cart part for each product type. In WooCommerce > Settings > Products > Purplish, turn on the Delivery Line and Matching Extras for them, and both go at the end of the simple, variable and grouped parts, under the buy button, with no template edits. External products link to another store, so they get neither.
@@ -449,7 +465,7 @@ Purplish is built for block themes. Classic themes get a smaller set under WooCo
 
 1. Install and activate Purplish. It reads the colors of your variation photos in the background.
 2. To change a variation's color, edit the product, open Variations and use the Page color field. For a simple, bundle, composite, mix and match or grouped product, it's on the General tab.
-3. On a block theme, open a template in the Site Editor and select a block. Purplish adds a panel to WooCommerce's Product Gallery, Thumbnails, Add to Cart + Options, Variation Selector, Product Collection, On-Sale Badge, Product Reviews, Product Specifications, Product Stock Indicator, Product Price, Featured Category, Featured Product, Product Filters, Mini-Cart, Mini-Cart Contents, Mini-Cart Proceed to Checkout Button, Accordion Group, Cart, Proceed to Checkout, Checkout, checkout Actions, Order Status and Order Summary blocks, and to the Accordion, Details, Group, Pagination, Terms Query, Product Results Count, Columns, Column, Heading, Cover, Image, Button, Search and Social Icons blocks. Its own blocks, Hanging Rail, Story Deck, Runway, Scroll Lookbook, Showfloor, Changing Room, Escalator, Size Chart, Delivery Line and Matching Extras, are in the Purplish group of the block inserter, Shelf Tag and Color Dots join them inside a product card, and Wardrobe is in the Navigation block's inserter. On a classic theme, go to WooCommerce > Settings > Products > Purplish.
+3. On a block theme, open a template in the Site Editor and select a block. Purplish adds a panel to WooCommerce's Product Gallery, Thumbnails, Add to Cart + Options, Variation Selector, Product Collection, On-Sale Badge, Product Reviews, Product Specifications, Product Stock Indicator, Product Price, Featured Category, Featured Product, Product Filters, Mini-Cart, Mini-Cart Contents, Mini-Cart Proceed to Checkout Button, Accordion Group, Cart, Proceed to Checkout, Checkout, checkout Actions, Order Status and Order Summary blocks, and to the Accordion, Details, Group, Pagination, Terms Query, Product Results Count, Columns, Column, Heading, Cover, Image, Button, Search and Social Icons blocks. Its own blocks, Hanging Rail, Story Deck, Runway, Scroll Lookbook, Showfloor, Changing Room, Escalator, Size Chart, Delivery Line, Matching Extras and Tab Bar, are in the Purplish group of the block inserter, Shelf Tag and Color Dots join them inside a product card, and Wardrobe is in the Navigation block's inserter. On a classic theme, go to WooCommerce > Settings > Products > Purplish.
 
 ## Requirements
 

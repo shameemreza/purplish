@@ -1,0 +1,52 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "purplish/tab-bar",
+	"version": "1.4.3",
+	"title": "Tab Bar",
+	"category": "purplish",
+	"description": "A row of tabs fixed to the bottom of the screen on phones: Shop, Search, Account, Cart, Menu and Filters, plus your own links. Put it in the Footer template part so every page has it.",
+	"keywords": [ "tab bar", "bottom bar", "phone", "mobile", "navigation", "cart", "menu", "app" ],
+	"textdomain": "purplish",
+	"attributes": {
+		"tabs": {
+			"type": "array",
+			"default": [
+				{ "type": "shop" },
+				{ "type": "filters" },
+				{ "type": "search" },
+				{ "type": "account" },
+				{ "type": "cart" },
+				{ "type": "menu" }
+			],
+			"items": {
+				"type": "object"
+			}
+		},
+		"labels": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false,
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"typography": {
+			"fontSize": true
+		},
+		"interactivity": {
+			"clientNavigation": true
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style-index.css"
+}
