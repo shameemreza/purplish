@@ -60,6 +60,43 @@
 	opacity: 1;
 }
 
+/*
+ * Groups: each group is its own table body, opened by a heading row. The
+ * heading sits on the page, not in a stripe or card, a step above the rows.
+ */
+.purplish-specs.purplish-specs-groups tbody tr.purplish-specs-heading > th {
+	padding: 1.5rem 0 0.5rem !important;
+	border: 0 !important;
+	background: none !important;
+	font-size: 1.125em;
+	font-weight: 600;
+	text-align: start;
+}
+
+.purplish-specs.purplish-specs-groups tbody:first-of-type tr.purplish-specs-heading > th {
+	padding-top: 0.25rem !important;
+}
+
+.purplish-specs-heading > th > * {
+	vertical-align: middle;
+}
+
+.purplish-specs-heading .purplish-specs-icon {
+	width: 1.25em;
+	height: 1.25em;
+	margin-inline-end: 0.5em;
+	color: var(--purplish-color);
+}
+
+/* Stripes start again under each heading, on the group's first row. */
+.purplish-specs.purplish-specs-groups.purplish-specs-style-striped tbody tr:nth-child(odd) :is(th, td) {
+	background-color: transparent !important;
+}
+
+.purplish-specs.purplish-specs-groups.purplish-specs-style-striped tbody tr:nth-child(even) :is(th, td) {
+	background-color: var(--purplish-specs-row, var(--purplish-color-soft)) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
 	[class*="purplish-specs-"] * {

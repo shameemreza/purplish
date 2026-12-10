@@ -125,6 +125,7 @@ final class Plugin {
 			( new Admin\InstalmentSettings() )->register();
 			( new Admin\TradeInSettings() )->register();
 			( new Admin\TradeInOverride() )->register();
+			( new Admin\SpecGroupSettings() )->register();
 		}
 
 		/**

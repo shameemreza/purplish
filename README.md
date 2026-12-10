@@ -25,7 +25,7 @@ Select a block in the Site Editor, open the Purplish panel, and decide how it lo
 | Product page | Delivery Line | Purplish's own block: when an order arrives with the time left to order, the returns window linked to your policy, and a pickup line with Local pickup on. Set the dates once for the store in the Shipping settings. |
 | Product page | Matching Extras | Purplish's own block: the matching extras list for an Add to Cart part, with the same options as the switch on Add to Cart + Options. |
 | Product page | Column | Keep the product details in view beside a photo grid on wide screens, until the photos end. |
-| Product page | Product Reviews, Product Specifications | Reviews on soft cards or in chat bubbles, and a striped or card-style specifications table. |
+| Product page | Product Reviews, Product Specifications | Reviews on soft cards or in chat bubbles, and a striped or card-style specifications table with its rows in groups under headings. |
 | Product gallery | Product Gallery | 7 hover styles, 5 full-screen styles, 4 slide styles, hidden, rounded or circle thumbnails, rounded corners and round arrows on hover. |
 | Shop and collection pages | Product Collection | 23 card effects, details or add to cart on the photo as a small button or a full-width bar, an outline button under the card, a carousel that ends on part of the next card, and button motion. |
 | Shop and collection pages | Shelf Tag, Stock Indicator | Purplish's own Shelf Tag block: a tag on the photo for best sellers, new arrivals, featured products, products on sale, or a product tag or category you choose, shown only on the cards its rule matches and only between the dates you set. A sold-out pill from the Stock Indicator, with the sold-out photo greyed. |
@@ -90,6 +90,7 @@ On other blocks:
 - **Product Price, Instalment line:** a line under the price with the monthly amount, from price bands, a minimum price, wording, an info link and a logo set in WooCommerce > Settings > Products > Instalments. It follows the picked variation, and a product or category can use its own bands or hide it. It only shows the sum, so checkout doesn't change.
 - **Product Reviews, Review style:** each review on its own soft card, or the review text in a chat bubble.
 - **Product Specifications, Table style:** every other row shaded, or each row on its own soft card. Screen readers still read it as a table.
+- **Product Specifications, Groups:** a heading row above each group of rows, like Overview, Connectivity and Power. Set the groups once in WooCommerce > Settings > Products > Specification groups: a name, an optional icon, and the global attributes, weight and dimensions each one holds. Rows no group holds go last under Other. It works with every table style, and screen readers read each heading as the start of its group. The editor shows the table without the groups.
 
 Soft panels, like accordions and the cart drawer, take a light mix of the page color. To keep them on a neutral fill from your theme's text color, turn off Tint panels with the page color in WooCommerce > Settings > Products > Purplish. The page background tint keeps the page color.
 

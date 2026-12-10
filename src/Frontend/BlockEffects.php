@@ -462,9 +462,12 @@ final class BlockEffects {
 			'woocommerce/product-specifications'          => array(
 				'prefix'  => 'specs',
 				'options' => array(
-					'style' => array( 'striped', 'cards' ),
+					'style'  => array( 'striped', 'cards' ),
+					// A heading row above each group set in Purplish settings.
+					'groups' => true,
 				),
-				'preview' => true,
+				// The editor draws the table itself, without the groups.
+				'preview' => array( 'style' ),
 			),
 			// Only shows on an attribute with swatches, where WooCommerce hides the names.
 			'woocommerce/product-filter-chips'            => array(
@@ -966,6 +969,9 @@ final class BlockEffects {
 		}
 		if ( in_array( BuyNow::CLASS_NAME, $classes, true ) ) {
 			$html = BuyNow::render( $html, $block['attrs']['purplish'] );
+		}
+		if ( in_array( GroupedSpecs::CLASS_NAME, $classes, true ) ) {
+			$html = GroupedSpecs::render( $html );
 		}
 		if ( in_array( 'purplish-cart-sticky', $classes, true ) ) {
 			$html .= self::buy_bar( $classes );

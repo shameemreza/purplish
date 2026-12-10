@@ -8,6 +8,7 @@ Every change to Purplish that a user or contributor would notice. The format fol
 
 - A Buy now button for Add to Cart + Options. It adds the product with the picked options, quantity and ticked matching extras, then opens checkout, with its own label and color, an option to empty the cart first, and a copy in the sticky bar on phones.
 - Show on desktop too for the sticky bar on Add to Cart + Options. The bar shows on wider screens with the product photo, name, price, add to cart and Buy now, slides in from the bottom or the top once the buy row leaves the screen, and hides when it comes back. Reduced motion shows it without sliding.
+- Groups for Product Specifications. Set them once in WooCommerce > Settings > Products > Specification groups, each with a name, an optional icon and the global attributes, weight and dimensions it holds, and turn on Groups in the block's Purplish panel. Each group gets a heading row, rows no group holds go last under Other, and it works with the striped and card table styles.
 
 ### Changed
 
