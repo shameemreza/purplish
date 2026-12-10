@@ -352,6 +352,486 @@
 	pointer-events: auto;
 }
 
+/*
+ * Department list. PHP prints the label as a link and a button that opens
+ * the list under the header, or with "stay" a title over a list that stays
+ * open; the phone tabs; and the rows, each a Wardrobe with
+ * purplish-wardrobe-row. A row's panel opens beside the list, level with
+ * its top: rows are static, so the list is their panels' containing block.
+ * The script sets --purplish-wardrobe-room, the width left before the
+ * page's right edge, and -max for the panel's height.
+ */
+.wp-block-purplish-wardrobe.purplish-wardrobe-department {
+	--purplish-wardrobe-list-width: 288px;
+	--purplish-wardrobe-row-radius: min(12px, var(--purplish-wardrobe-radius));
+}
+
+.purplish-wardrobe-department > .purplish-wardrobe-toggle {
+	white-space: nowrap;
+}
+
+.purplish-wardrobe-lines {
+	width: 1.05em;
+	height: 1.05em;
+}
+
+.purplish-wardrobe-toggle[aria-expanded="true"] .purplish-wardrobe-lines {
+	rotate: none;
+}
+
+.purplish-wardrobe-tabs {
+	display: none;
+}
+
+.wp-block-purplish-wardrobe.purplish-wardrobe-department > .purplish-wardrobe-list {
+	width: var(--purplish-wardrobe-list-width);
+	padding: 8px;
+}
+
+.purplish-wardrobe-title {
+	margin: 0;
+	padding: 6px 12px 8px;
+	color: color-mix(in srgb, var(--purplish-wardrobe-ink) 62%, transparent);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.purplish-wardrobe-rows {
+	display: grid;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.purplish-wardrobe-rows > .wp-block-purplish-wardrobe.purplish-wardrobe-row {
+	position: static;
+	display: block;
+	margin: 0;
+	padding: 0;
+}
+
+.purplish-wardrobe-rows > .purplish-wardrobe-row > :is(.purplish-wardrobe-toggle, .purplish-wardrobe-link) {
+	box-sizing: border-box;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	min-height: 44px;
+	padding: 8px 12px;
+	border-radius: var(--purplish-wardrobe-row-radius);
+	color: var(--purplish-wardrobe-ink);
+	font-size: inherit;
+	line-height: 1.3;
+	text-align: start;
+	text-decoration: none;
+	transition: background-color 0.15s, color 0.15s;
+}
+
+.purplish-wardrobe-rows > .purplish-wardrobe-row:not(.is-ready) > .purplish-wardrobe-link,
+.purplish-wardrobe-rows > .purplish-wardrobe-row.is-ready > .purplish-wardrobe-toggle {
+	display: flex;
+}
+
+.purplish-wardrobe-row .wp-block-navigation-item__label {
+	flex: 1;
+	min-width: 0;
+}
+
+.purplish-wardrobe-rows > .purplish-wardrobe-row.is-open > .purplish-wardrobe-toggle {
+	background: var(--purplish-wardrobe-tint);
+	color: var(--purplish-wardrobe-accent);
+}
+
+@media (hover: hover) {
+
+	.purplish-wardrobe-rows > .purplish-wardrobe-row > :is(.purplish-wardrobe-toggle, .purplish-wardrobe-link):hover {
+		background: var(--purplish-wardrobe-tint);
+		color: var(--purplish-wardrobe-accent);
+	}
+}
+
+.purplish-wardrobe-rows > .purplish-wardrobe-row > :is(.purplish-wardrobe-toggle, .purplish-wardrobe-link):focus-visible {
+	outline: 2px solid var(--purplish-wardrobe-accent);
+	outline-offset: -2px;
+	border-radius: var(--purplish-wardrobe-row-radius);
+}
+
+.purplish-wardrobe-row .purplish-wardrobe-icon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 1.375em;
+	height: 1.375em;
+}
+
+.purplish-wardrobe-row .purplish-wardrobe-icon svg {
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	rotate: none;
+}
+
+/* The first letter stands in for a missing icon on the rail only. */
+.purplish-wardrobe-row .purplish-wardrobe-icon.is-letter {
+	display: none;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--purplish-wardrobe-accent) 14%, var(--purplish-wardrobe-base));
+	color: var(--purplish-wardrobe-shade);
+	font-size: 0.8em;
+	font-weight: 600;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.purplish-wardrobe-row .purplish-wardrobe-chevron {
+	width: 0.875em;
+	height: 0.875em;
+	opacity: 0.5;
+}
+
+.purplish-wardrobe-row > .purplish-wardrobe-toggle[aria-expanded="true"] .purplish-wardrobe-chevron {
+	rotate: none;
+	opacity: 1;
+}
+
+/* A row's panel, beside the list. */
+.purplish-wardrobe-rows > .wp-block-purplish-wardrobe.purplish-wardrobe-row > .purplish-wardrobe-panel {
+	top: 0;
+	left: calc(100% + var(--purplish-wardrobe-gap));
+	width: min(var(--purplish-wardrobe-width), var(--purplish-wardrobe-room, 100vw));
+	min-height: 100%;
+	clip-path: none;
+	transition: none;
+}
+
+.purplish-wardrobe-rows .purplish-wardrobe-row > .purplish-wardrobe-panel::before {
+	top: 0;
+	right: 100%;
+	bottom: auto;
+	left: auto;
+	width: var(--purplish-wardrobe-gap);
+	height: 100%;
+}
+
+/* Rows switch at once while the pointer scans the list. */
+.purplish-wardrobe-rows .purplish-wardrobe-panel :is(.purplish-wardrobe-inner > *, .purplish-wardrobe-inner > .wp-block-columns > .wp-block-column) {
+	transition: none;
+}
+
+.purplish-wardrobe-rows > .purplish-wardrobe-look-flat > .purplish-wardrobe-panel,
+.purplish-wardrobe-department.purplish-wardrobe-look-flat > .purplish-wardrobe-list {
+	border: 0;
+	border-inline: 1px solid color-mix(in srgb, var(--purplish-wardrobe-ink) 10%, transparent);
+}
+
+.purplish-wardrobe-department.purplish-wardrobe-look-flat > .purplish-wardrobe-list {
+	border-block: 1px solid color-mix(in srgb, var(--purplish-wardrobe-ink) 10%, transparent);
+}
+
+/* Stay: a column in the page, not a panel over it. */
+.wp-block-navigation:has(> .wp-block-navigation__container > .purplish-wardrobe-stay),
+.wp-block-navigation__container:has(> .purplish-wardrobe-stay) {
+	align-self: stretch;
+	width: 100%;
+}
+
+.wp-block-purplish-wardrobe.purplish-wardrobe-stay {
+	display: block;
+	align-self: stretch;
+	width: 100%;
+}
+
+.wp-block-purplish-wardrobe.purplish-wardrobe-stay > .purplish-wardrobe-list {
+	position: relative;
+	top: auto;
+	left: auto;
+	z-index: 20;
+	width: 100%;
+	clip-path: none;
+	transition: none;
+}
+
+/*
+ * Rail: on desktop the column slims to its icons and widens over the page
+ * while a pointer or focus is on it, or a row is open. It keeps its slim
+ * width in the layout, so the page doesn't move.
+ */
+@media (min-width: 782px) {
+
+	.wp-block-purplish-wardrobe.purplish-wardrobe-rail {
+		--purplish-wardrobe-rail-open: var(--purplish-wardrobe-list-width);
+		width: 64px;
+	}
+
+	.wp-block-purplish-wardrobe.purplish-wardrobe-rail > .purplish-wardrobe-list {
+		box-sizing: border-box;
+		width: var(--purplish-wardrobe-list-width);
+		margin-inline-end: calc(64px - var(--purplish-wardrobe-list-width));
+	}
+
+	.purplish-wardrobe-rail:not(:hover, :focus-within, :has(.purplish-wardrobe-row.is-open)) > .purplish-wardrobe-list {
+		width: 64px;
+		margin-inline-end: 0;
+	}
+
+	.purplish-wardrobe-rail .purplish-wardrobe-row .purplish-wardrobe-icon.is-letter {
+		display: grid;
+	}
+
+	.purplish-wardrobe-rail .purplish-wardrobe-row > :is(.purplish-wardrobe-toggle, .purplish-wardrobe-link) {
+		overflow: hidden;
+		white-space: nowrap;
+	}
+
+	.purplish-wardrobe-rail > .purplish-wardrobe-list > .purplish-wardrobe-title {
+		overflow: hidden;
+		white-space: nowrap;
+	}
+
+	.purplish-wardrobe-rail:not(:hover, :focus-within, :has(.purplish-wardrobe-row.is-open)) :is(.purplish-wardrobe-title, .purplish-wardrobe-row .wp-block-navigation-item__label, .purplish-wardrobe-chevron) {
+		opacity: 0;
+	}
+}
+
+@media (min-width: 782px) and (prefers-reduced-motion: no-preference) {
+
+	.wp-block-purplish-wardrobe.purplish-wardrobe-rail > .purplish-wardrobe-list {
+		transition: width 0.3s var(--purplish-wardrobe-ease), margin 0.3s var(--purplish-wardrobe-ease);
+	}
+
+	.purplish-wardrobe-rail :is(.purplish-wardrobe-title, .purplish-wardrobe-row .wp-block-navigation-item__label, .purplish-wardrobe-chevron) {
+		transition: opacity 0.2s;
+	}
+}
+
+/*
+ * Phones, and the Navigation overlay at any width: Categories and Menu
+ * tabs over the rows when the Navigation holds other items. The script
+ * adds is-tabbed and switches to the menu with is-tab-menu.
+ */
+.purplish-wardrobe-tabs {
+	grid-template-columns: 1fr 1fr;
+	margin: 0 0 12px;
+	border-bottom: 1px solid color-mix(in srgb, currentcolor 14%, transparent);
+}
+
+.purplish-wardrobe-tab {
+	margin: 0;
+	padding: 12px 4px;
+	border: 0;
+	background: none;
+	box-shadow: inset 0 -2px 0 transparent;
+	color: color-mix(in srgb, currentcolor 62%, transparent);
+	font-family: inherit;
+	font-size: var(--wp--preset--font-size--small, 0.9375rem);
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: normal;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.purplish-wardrobe-department .purplish-wardrobe-tab[aria-pressed="true"] {
+	box-shadow: inset 0 -2px 0 var(--purplish-wardrobe-accent);
+	color: inherit;
+}
+
+.purplish-wardrobe-tab:focus-visible {
+	outline: 2px solid var(--purplish-wardrobe-accent);
+	outline-offset: -2px;
+}
+
+@media (max-width: 599px) {
+
+	.wp-block-navigation:has(> .wp-block-navigation__container > .purplish-wardrobe-department),
+	.wp-block-navigation__container:has(> .purplish-wardrobe-department) {
+		align-self: stretch;
+		width: 100%;
+	}
+
+	/* The list itself, rows first in the menu, with the tabs on top. */
+	.wp-block-purplish-wardrobe.purplish-wardrobe-department {
+		--purplish-wardrobe-stacked: 1;
+		order: -1;
+		display: block;
+		align-self: stretch;
+		width: 100%;
+	}
+
+	.wp-block-purplish-wardrobe.purplish-wardrobe-department > :is(.purplish-wardrobe-link, .purplish-wardrobe-toggle) {
+		display: none;
+	}
+
+	.wp-block-purplish-wardrobe.purplish-wardrobe-department.is-tabbed > .purplish-wardrobe-tabs {
+		display: grid;
+	}
+
+	.wp-block-purplish-wardrobe.purplish-wardrobe-department > .purplish-wardrobe-list.purplish-wardrobe-panel {
+		position: static;
+		display: block;
+		width: auto;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		color: inherit;
+		font-size: inherit;
+		clip-path: none;
+	}
+
+	.wp-block-purplish-wardrobe.purplish-wardrobe-department.is-tab-menu > .purplish-wardrobe-list.purplish-wardrobe-panel,
+	.purplish-wardrobe-department > .purplish-wardrobe-list > .purplish-wardrobe-title {
+		display: none;
+	}
+
+	:has(> .purplish-wardrobe-department.is-tabbed:not(.is-tab-menu)) > :not(.purplish-wardrobe-department) {
+		display: none;
+	}
+
+	/* Rows open in place, as accordions. */
+	.purplish-wardrobe-rows > .wp-block-purplish-wardrobe.purplish-wardrobe-row.is-ready > .purplish-wardrobe-toggle {
+		display: flex;
+	}
+
+	.purplish-wardrobe-rows > .wp-block-purplish-wardrobe.purplish-wardrobe-row.is-ready > .purplish-wardrobe-link {
+		display: none;
+	}
+
+	.purplish-wardrobe-rows > .purplish-wardrobe-row > :is(.purplish-wardrobe-toggle, .purplish-wardrobe-link) {
+		padding-inline: 0;
+	}
+
+	.purplish-wardrobe-rows .purplish-wardrobe-row > .purplish-wardrobe-toggle .purplish-wardrobe-chevron {
+		rotate: 90deg;
+	}
+
+	.purplish-wardrobe-rows .purplish-wardrobe-row > .purplish-wardrobe-toggle[aria-expanded="true"] .purplish-wardrobe-chevron {
+		rotate: -90deg;
+	}
+
+	.purplish-wardrobe-rows > .purplish-wardrobe-row.is-open > .purplish-wardrobe-toggle {
+		background: none;
+	}
+
+	.purplish-wardrobe-rows > .wp-block-purplish-wardrobe.purplish-wardrobe-row > .purplish-wardrobe-panel:not([hidden]) {
+		position: static;
+		display: block;
+		width: auto;
+		min-height: 0;
+		margin: 0;
+		padding: 4px 0 20px;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font-size: var(--wp--preset--font-size--small, 0.9375rem);
+	}
+
+	.purplish-wardrobe-rows > .purplish-wardrobe-row > .purplish-wardrobe-panel > .purplish-wardrobe-inner {
+		max-height: none;
+		overflow: visible;
+	}
+}
+
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation:has(> .wp-block-navigation__container > .purplish-wardrobe-department),
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container:has(> .purplish-wardrobe-department) {
+	align-self: stretch;
+	width: 100%;
+}
+
+/* The list itself, rows first in the menu, with the tabs on top. */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-purplish-wardrobe.purplish-wardrobe-department {
+	--purplish-wardrobe-stacked: 1;
+	order: -1;
+	display: block;
+	align-self: stretch;
+	width: 100%;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-purplish-wardrobe.purplish-wardrobe-department > :is(.purplish-wardrobe-link, .purplish-wardrobe-toggle) {
+	display: none;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-purplish-wardrobe.purplish-wardrobe-department.is-tabbed > .purplish-wardrobe-tabs {
+	display: grid;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-purplish-wardrobe.purplish-wardrobe-department > .purplish-wardrobe-list.purplish-wardrobe-panel {
+	position: static;
+	display: block;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font-size: inherit;
+	clip-path: none;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-purplish-wardrobe.purplish-wardrobe-department.is-tab-menu > .purplish-wardrobe-list.purplish-wardrobe-panel,
+.wp-block-navigation__responsive-container.is-menu-open .purplish-wardrobe-department > .purplish-wardrobe-list > .purplish-wardrobe-title {
+	display: none;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open :has(> .purplish-wardrobe-department.is-tabbed:not(.is-tab-menu)) > :not(.purplish-wardrobe-department) {
+	display: none;
+}
+
+/* Rows open in place, as accordions. */
+.wp-block-navigation__responsive-container.is-menu-open .purplish-wardrobe-rows > .wp-block-purplish-wardrobe.purplish-wardrobe-row.is-ready > .purplish-wardrobe-toggle {
+	display: flex;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .purplish-wardrobe-rows > .wp-block-purplish-wardrobe.purplish-wardrobe-row.is-ready > .purplish-wardrobe-link {
+	display: none;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .purplish-wardrobe-rows > .purplish-wardrobe-row > :is(.purplish-wardrobe-toggle, .purplish-wardrobe-link) {
+	padding-inline: 0;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .purplish-wardrobe-rows .purplish-wardrobe-row > .purplish-wardrobe-toggle .purplish-wardrobe-chevron {
+	rotate: 90deg;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .purplish-wardrobe-rows .purplish-wardrobe-row > .purplish-wardrobe-toggle[aria-expanded="true"] .purplish-wardrobe-chevron {
+	rotate: -90deg;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .purplish-wardrobe-rows > .purplish-wardrobe-row.is-open > .purplish-wardrobe-toggle {
+	background: none;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .purplish-wardrobe-rows > .wp-block-purplish-wardrobe.purplish-wardrobe-row > .purplish-wardrobe-panel:not([hidden]) {
+	position: static;
+	display: block;
+	width: auto;
+	min-height: 0;
+	margin: 0;
+	padding: 4px 0 20px;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	font-size: var(--wp--preset--font-size--small, 0.9375rem);
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .purplish-wardrobe-rows > .purplish-wardrobe-row > .purplish-wardrobe-panel > .purplish-wardrobe-inner {
+	max-height: none;
+	overflow: visible;
+}
+
 /* Opening: the panel unrolls from the top and its columns rise in. */
 @media (prefers-reduced-motion: no-preference) {
 
@@ -382,10 +862,19 @@
 		transition-delay: 0.18s;
 	}
 
+	/* A department list leaves room on the right for its rows' panels. */
+	.wp-block-purplish-wardrobe.purplish-wardrobe-department > .purplish-wardrobe-list {
+		clip-path: inset(-200px -100vw -100vh -80px);
+	}
+
 	@starting-style {
 
 		.wp-block-purplish-wardrobe > .purplish-wardrobe-panel {
 			clip-path: inset(0 0 100% 0 round var(--purplish-wardrobe-radius));
+		}
+
+		.wp-block-purplish-wardrobe.purplish-wardrobe-department > .purplish-wardrobe-list {
+			clip-path: inset(0 -100vw 100% 0);
 		}
 
 		.purplish-wardrobe-panel :is(.purplish-wardrobe-inner > :not(.wp-block-columns), .purplish-wardrobe-inner > .wp-block-columns > .wp-block-column) {

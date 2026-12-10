@@ -6,15 +6,18 @@
   "title": "Wardrobe",
   "category": "purplish",
   "parent": [
-    "core/navigation"
+    "core/navigation",
+    "purplish/wardrobe"
   ],
-  "description": "A menu item that opens a big panel of blocks: category links, photo tiles, a look. Goes inside the Navigation block.",
+  "description": "A menu item that opens a big panel of blocks, or a department list whose rows each open a panel to the side. Goes inside the Navigation block.",
   "keywords": [
     "mega menu",
     "dropdown",
     "menu panel",
     "submenu",
-    "navigation"
+    "navigation",
+    "department menu",
+    "all categories"
   ],
   "textdomain": "purplish",
   "attributes": {
@@ -43,12 +46,36 @@
         "flat"
       ],
       "default": "card"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "panel",
+        "department"
+      ],
+      "default": "panel"
+    },
+    "stay": {
+      "type": "boolean",
+      "default": false
+    },
+    "rail": {
+      "type": "boolean",
+      "default": false
+    },
+    "icon": {
+      "type": "string",
+      "default": ""
     }
+  },
+  "providesContext": {
+    "purplish/wardrobeMode": "mode"
   },
   "usesContext": [
     "submenuVisibility",
     "openSubmenusOnClick",
-    "showSubmenuIcon"
+    "showSubmenuIcon",
+    "purplish/wardrobeMode"
   ],
   "supports": {
     "html": false,
@@ -57,5 +84,65 @@
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "viewScript": "file:./view.js",
-  "style": "file:./style-index.css"
+  "style": "file:./style-index.css",
+  "variations": [
+    {
+      "name": "department",
+      "title": "Department menu",
+      "description": "An \"All categories\" button with a list of departments. Each row opens its own panel to the side.",
+      "keywords": [
+        "all categories",
+        "departments",
+        "vertical menu"
+      ],
+      "attributes": {
+        "mode": "department"
+      },
+      "isActive": [
+        "mode"
+      ],
+      "example": {
+        "viewportWidth": 400,
+        "attributes": {
+          "mode": "department",
+          "label": "All categories",
+          "stay": true
+        },
+        "innerBlocks": [
+          {
+            "name": "purplish/wardrobe",
+            "attributes": {
+              "label": "New in",
+              "icon": "star"
+            }
+          },
+          {
+            "name": "purplish/wardrobe",
+            "attributes": {
+              "label": "Coats",
+              "icon": "shirt"
+            }
+          },
+          {
+            "name": "purplish/wardrobe",
+            "attributes": {
+              "label": "Knitwear",
+              "icon": "leaf"
+            }
+          },
+          {
+            "name": "purplish/wardrobe",
+            "attributes": {
+              "label": "Gifts",
+              "icon": "gift"
+            }
+          }
+        ]
+      },
+      "scope": [
+        "inserter",
+        "block"
+      ]
+    }
+  ]
 }
