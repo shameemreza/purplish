@@ -73,6 +73,7 @@ final class Registry {
 			DeliveryLine::class,
 			MatchingExtras::class,
 			TabBar::class,
+			CategoryList::class,
 		);
 	}
 

@@ -1,6 +1,65 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'category-list' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'purplish/category-list',
+		'version' => '1.4.3',
+		'title' => 'Category List',
+		'category' => 'purplish',
+		'parent' => array(
+			'core/navigation',
+			'core/navigation-submenu'
+		),
+		'description' => 'Your product categories as menu items. Goes inside a Navigation block or a Submenu, and new categories show up on their own.',
+		'keywords' => array(
+			'categories',
+			'product categories',
+			'menu',
+			'submenu',
+			'navigation',
+			'shop'
+		),
+		'textdomain' => 'purplish',
+		'attributes' => array(
+			'parent' => array(
+				'type' => 'integer',
+				'default' => 0
+			),
+			'depth' => array(
+				'type' => 'integer',
+				'default' => 1
+			),
+			'hideEmpty' => array(
+				'type' => 'boolean',
+				'default' => true
+			)
+		),
+		'usesContext' => array(
+			'textColor',
+			'customTextColor',
+			'backgroundColor',
+			'customBackgroundColor',
+			'overlayTextColor',
+			'customOverlayTextColor',
+			'overlayBackgroundColor',
+			'customOverlayBackgroundColor',
+			'fontSize',
+			'customFontSize',
+			'showSubmenuIcon',
+			'maxNestingLevel',
+			'openSubmenusOnClick',
+			'submenuVisibility',
+			'style'
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css'
+	),
 	'changing-room' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
