@@ -58,7 +58,7 @@ Find them in the Purplish group of the block inserter.
 * **Scroll Lookbook:** a story of Cover shots. As visitors scroll, the camera holds at each shot and brings in that product's card.
 * **Showfloor:** shop the look on a turning oval floor of looks, with a numbered marker on each piece and one button that adds the whole look to the cart.
 * **Changing Room:** tops and bottoms turn in two rings around a photo of a model. Visitors dress the model and add the outfit to the cart.
-* **Wardrobe:** a mega menu item for the Navigation block that opens a big panel of category links, photo tiles and a look for each link.
+* **Wardrobe:** a mega menu item for the Navigation block that opens a big panel of category links, photo tiles and a look for each link. Its Department menu variation is a list of categories, each opening its own side panel, behind an All categories button or open as a column or a slim icon rail.
 * **Shelf Tag:** a best seller, new arrival, featured, deal, shipping class, store-wide or campaign tag on the product photo, as a chip, a pill, frosted glass, a corner ribbon or your own image, with start and end dates.
 * **Color Dots:** the colors a product comes in, as dots or swatches on its card. Tap or point at one to see that color's photo.
 * **Escalator:** photos or products ride two or three columns that move in opposite directions, with a hover look and an add to cart button for each tile, for a store home page hero.

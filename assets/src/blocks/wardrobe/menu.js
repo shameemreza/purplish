@@ -2,16 +2,32 @@
  * One Wardrobe menu item on the page. The label button opens and closes the
  * panel; with the Navigation set to open submenus on hover, a mouse resting
  * on the item opens it too. Escape, a click outside and focus leaving the
- * item close it, and only one panel is open at a time. Where the button is
- * hidden (phones and the Navigation overlay show the plain link), nothing
- * opens.
+ * item close it, and only one panel is open at a time: one menu item, and
+ * one row in each department list. Where the button is hidden (phones and
+ * the Navigation overlay show the plain link), nothing opens. A department
+ * list on a phone shows its rows as accordions, so hover leaves them be.
  */
 import { place } from './place';
 
 export const OPEN_DELAY = 120;
 export const CLOSE_DELAY = 220;
 
-let openOne = null;
+const openIn = new WeakMap();
+
+/**
+ * Whether the item sits in a department list shown as a phone menu, where
+ * rows open in place. The stylesheet says so with a custom property, since
+ * the list also stacks inside the Navigation overlay at any width.
+ *
+ * @param {HTMLElement} item A Wardrobe menu item.
+ * @return {boolean} True on a phone list.
+ */
+export const stacked = ( item ) =>
+	'1' ===
+	item.ownerDocument.defaultView
+		.getComputedStyle( item )
+		.getPropertyValue( '--purplish-wardrobe-stacked' )
+		.trim();
 
 /**
  * Turns one item on.
@@ -28,6 +44,8 @@ export function wardrobe( item ) {
 
 	const doc = item.ownerDocument;
 	const view = doc.defaultView;
+	const group =
+		item.parentElement?.closest( '.purplish-wardrobe-rows' ) || doc;
 	let timer;
 	let byHover = false;
 
@@ -39,16 +57,21 @@ export function wardrobe( item ) {
 			return;
 		}
 		if ( state ) {
-			if ( openOne ) {
-				openOne( false );
-			}
+			openIn.get( group )?.( false );
 			panel.hidden = false;
 			place( item, panel );
-			openOne = open;
+			openIn.set( group, open );
 		} else {
 			panel.hidden = true;
 			byHover = false;
-			openOne = openOne === open ? null : openOne;
+			if ( openIn.get( group ) === open ) {
+				openIn.delete( group );
+			}
+			// A department list closing closes its open row too.
+			const rows = panel.querySelector( '.purplish-wardrobe-rows' );
+			if ( rows ) {
+				openIn.get( rows )?.( false );
+			}
 		}
 		toggle.setAttribute( 'aria-expanded', String( state ) );
 		item.classList.toggle( 'is-open', state );
@@ -71,7 +94,7 @@ export function wardrobe( item ) {
 
 	if ( 'hover' === item.dataset.open ) {
 		item.addEventListener( 'pointerenter', ( event ) => {
-			if ( 'mouse' !== event.pointerType ) {
+			if ( 'mouse' !== event.pointerType || stacked( item ) ) {
 				return;
 			}
 			if ( panel.hidden ) {
@@ -81,7 +104,7 @@ export function wardrobe( item ) {
 			}
 		} );
 		item.addEventListener( 'pointerleave', ( event ) => {
-			if ( 'mouse' === event.pointerType ) {
+			if ( 'mouse' === event.pointerType && ! stacked( item ) ) {
 				later( false, CLOSE_DELAY );
 			}
 		} );
@@ -160,4 +183,105 @@ export function looks( panel ) {
 		card.addEventListener( 'focusin', () => show( index ) )
 	);
 	show( 0 );
+}
+
+/**
+ * The parts of a department list beyond its rows: the Categories and Menu
+ * tabs a phone shows when the Navigation holds other items, and arrow keys
+ * between rows. Up and Down move between rows, Home and End go to the
+ * first and last, Right opens the row's panel and moves into it, and Left
+ * in a panel goes back to its row.
+ *
+ * @param {HTMLElement} item The department menu item.
+ * @return {?Object} show( tab ), or null without rows.
+ */
+export function department( item ) {
+	const rows = item.querySelector( '.purplish-wardrobe-rows' );
+	if ( ! rows ) {
+		return null;
+	}
+	const view = item.ownerDocument.defaultView;
+	const tabs = item.querySelectorAll(
+		':scope > .purplish-wardrobe-tabs > .purplish-wardrobe-tab'
+	);
+
+	// The tabs only show with other items in the Navigation to switch to.
+	if ( tabs.length && item.parentElement?.children.length > 1 ) {
+		item.classList.add( 'is-tabbed' );
+	}
+	const show = ( name ) => {
+		tabs.forEach( ( tab ) =>
+			tab.setAttribute(
+				'aria-pressed',
+				String( name === tab.dataset.tab )
+			)
+		);
+		item.classList.toggle( 'is-tab-menu', 'menu' === name );
+	};
+	tabs.forEach( ( tab ) =>
+		tab.addEventListener( 'click', () => show( tab.dataset.tab ) )
+	);
+
+	const shown = ( element ) =>
+		element && 'none' !== view.getComputedStyle( element ).display;
+	const heads = () =>
+		[ ...rows.children ]
+			.map( ( row ) =>
+				[
+					...row.querySelectorAll(
+						':scope > .purplish-wardrobe-toggle, :scope > .purplish-wardrobe-link'
+					),
+				].find( shown )
+			)
+			.filter( Boolean );
+
+	rows.addEventListener( 'keydown', ( event ) => {
+		const list = heads();
+		const at = list.indexOf( event.target );
+		if ( at < 0 ) {
+			if ( 'ArrowLeft' === event.key && ! stacked( item ) ) {
+				const row = event.target.closest( '.purplish-wardrobe-row' );
+				const toggle = row?.querySelector(
+					':scope > .purplish-wardrobe-toggle'
+				);
+				if (
+					toggle &&
+					'true' === toggle.getAttribute( 'aria-expanded' )
+				) {
+					event.preventDefault();
+					toggle.click();
+					toggle.focus();
+				}
+			}
+			return;
+		}
+		const go = {
+			ArrowDown: Math.min( at + 1, list.length - 1 ),
+			ArrowUp: Math.max( at - 1, 0 ),
+			Home: 0,
+			End: list.length - 1,
+		}[ event.key ];
+		if ( undefined !== go ) {
+			event.preventDefault();
+			list[ go ].focus();
+			return;
+		}
+		if (
+			'ArrowRight' === event.key &&
+			event.target.matches( '.purplish-wardrobe-toggle' ) &&
+			! stacked( item )
+		) {
+			event.preventDefault();
+			if ( 'true' !== event.target.getAttribute( 'aria-expanded' ) ) {
+				event.target.click();
+			}
+			event.target.parentElement
+				.querySelector(
+					':scope > .purplish-wardrobe-panel :is(a[href], button, input, select, textarea)'
+				)
+				?.focus();
+		}
+	} );
+
+	return { show };
 }

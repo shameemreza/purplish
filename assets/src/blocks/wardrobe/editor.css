@@ -37,3 +37,16 @@
 .purplish-wardrobe-panel .purplish-wardrobe-look:is(.is-selected, .has-child-selected) {
 	display: flex;
 }
+
+/* Department rows fill the list; a list that stays open always shows. */
+.purplish-wardrobe-rows > .wp-block-purplish-wardrobe.purplish-wardrobe-row > .purplish-wardrobe-toggle {
+	display: flex;
+}
+
+.wp-block-purplish-wardrobe.purplish-wardrobe-stay > .purplish-wardrobe-list {
+	display: block;
+}
+
+.purplish-wardrobe-department > .purplish-wardrobe-list > .purplish-wardrobe-rows {
+	min-height: 44px;
+}

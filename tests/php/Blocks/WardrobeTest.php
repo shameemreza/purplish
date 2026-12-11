@@ -60,8 +60,10 @@ class WardrobeTest extends WP_UnitTestCase {
 		$this->assertSame( 'Wardrobe', $type->title );
 		$this->assertSame( Registry::CATEGORY, $type->category );
 		$this->assertTrue( $type->is_dynamic(), 'server render' );
-		$this->assertSame( array( 'core/navigation' ), $type->parent );
-		$this->assertSame( array( 'submenuVisibility', 'openSubmenusOnClick', 'showSubmenuIcon' ), $type->uses_context );
+		$this->assertSame( array( 'core/navigation', self::NAME ), $type->parent );
+		$this->assertSame( array( 'submenuVisibility', 'openSubmenusOnClick', 'showSubmenuIcon', 'purplish/wardrobeMode' ), $type->uses_context );
+		$this->assertSame( array( 'purplish/wardrobeMode' => 'mode' ), $type->provides_context );
+		$this->assertSame( 'panel', $type->attributes['mode']['default'] );
 		$this->assertSame( 'wide', $type->attributes['width']['default'] );
 		$this->assertSame( 'card', $type->attributes['look']['default'] );
 		$this->assertNotEmpty( $type->view_script_handles );
@@ -314,5 +316,132 @@ class WardrobeTest extends WP_UnitTestCase {
 
 		$look = $columns['innerBlocks'][2]['innerBlocks'][0];
 		$this->assertSame( 'purplish-wardrobe-look', $look['attributes']['className'] );
+	}
+
+	/**
+	 * Department markup: a parent Wardrobe holding rows.
+	 *
+	 * @param array  $attributes Department attributes.
+	 * @param string $rows       Inner markup, rows by default.
+	 * @return string
+	 */
+	private function department( $attributes = array(), $rows = null ) {
+		if ( null === $rows ) {
+			$rows = '<!-- wp:purplish/wardrobe {"label":"Coats","icon":"shirt"} -->' . self::INNER . '<!-- /wp:purplish/wardrobe -->'
+				. '<!-- wp:purplish/wardrobe {"label":"Ünique"} -->' . self::INNER . '<!-- /wp:purplish/wardrobe -->';
+		}
+		return $this->render(
+			array_merge(
+				array(
+					'label' => 'All categories',
+					'mode'  => 'department',
+				),
+				$attributes
+			),
+			$rows
+		);
+	}
+
+	/**
+	 * A department prints the phone tabs, a toggle with the lines icon and
+	 * a hidden list of rows; each row opens its own panel to the side.
+	 */
+	public function test_renders_department() {
+		$html = $this->department();
+		$tags = new WP_HTML_Tag_Processor( $html );
+
+		$this->assertTrue( $tags->next_tag( 'li' ) );
+		$this->assertTrue( $tags->has_class( 'purplish-wardrobe-department' ) );
+		$this->assertFalse( $tags->has_class( 'purplish-wardrobe-stay' ) );
+
+		$this->assertTrue( $tags->next_tag( 'div' ) );
+		$this->assertTrue( $tags->has_class( 'purplish-wardrobe-tabs' ) );
+		$this->assertTrue( $tags->next_tag( 'button' ) );
+		$this->assertSame( 'categories', $tags->get_attribute( 'data-tab' ) );
+		$this->assertSame( 'true', $tags->get_attribute( 'aria-pressed' ) );
+		$this->assertTrue( $tags->next_tag( 'button' ) );
+		$this->assertSame( 'menu', $tags->get_attribute( 'data-tab' ) );
+
+		$this->assertTrue( $tags->next_tag( 'a' ) );
+		$this->assertTrue( $tags->next_tag( 'button' ) );
+		$this->assertTrue( $tags->has_class( 'purplish-wardrobe-toggle' ) );
+		$this->assertTrue( $tags->next_tag( 'svg' ) );
+		$this->assertTrue( $tags->has_class( 'purplish-wardrobe-lines' ) );
+
+		$this->assertTrue( $tags->next_tag( 'div' ) );
+		$this->assertTrue( $tags->has_class( 'purplish-wardrobe-list' ) );
+		$this->assertTrue( $tags->get_attribute( 'hidden' ) );
+		$this->assertTrue( $tags->next_tag( 'ul' ) );
+		$this->assertTrue( $tags->has_class( 'purplish-wardrobe-rows' ) );
+		$this->assertSame( 'All categories', $tags->get_attribute( 'aria-label' ) );
+
+		$this->assertTrue( $tags->next_tag( 'li' ) );
+		$this->assertTrue( $tags->has_class( 'purplish-wardrobe-row' ) );
+		$this->assertFalse( $tags->has_class( 'purplish-wardrobe-department' ), 'a row is never a department' );
+
+		$rows = 0;
+		$all  = new WP_HTML_Tag_Processor( $html );
+		while ( $all->next_tag( array( 'class_name' => 'purplish-wardrobe-row' ) ) ) {
+			++$rows;
+		}
+		$this->assertSame( 2, $rows );
+		$this->assertStringContainsString( 'class="purplish-wardrobe-chevron"', $html, 'side arrow on rows' );
+		$this->assertStringContainsString( '<span class="purplish-wardrobe-icon"><svg', $html, 'icon mark' );
+		$this->assertStringContainsString( '<span class="purplish-wardrobe-icon is-letter" aria-hidden="true">Ü</span>', $html, 'letter mark without an icon' );
+	}
+
+	/**
+	 * Kept open, the list shows with its title and no toggle; the rail only
+	 * comes with a list that stays.
+	 */
+	public function test_department_stays_open() {
+		$html = $this->department(
+			array(
+				'stay' => true,
+				'rail' => true,
+			)
+		);
+		$tags = new WP_HTML_Tag_Processor( $html );
+
+		$this->assertTrue( $tags->next_tag( 'li' ) );
+		$this->assertTrue( $tags->has_class( 'purplish-wardrobe-stay' ) );
+		$this->assertTrue( $tags->has_class( 'purplish-wardrobe-rail' ) );
+		$this->assertStringNotContainsString( 'purplish-wardrobe-toggle" aria-expanded="false" aria-controls="purplish-wardrobe-', strstr( $html, '<ul', true ) );
+		$this->assertStringContainsString( '<p class="purplish-wardrobe-title">All categories</p>', $html );
+
+		$tags->next_tag( array( 'class_name' => 'purplish-wardrobe-list' ) );
+		$this->assertNull( $tags->get_attribute( 'hidden' ) );
+
+		$tags = new WP_HTML_Tag_Processor( $this->department( array( 'rail' => true ) ) );
+		$tags->next_tag( 'li' );
+		$this->assertFalse( $tags->has_class( 'purplish-wardrobe-rail' ), 'no rail on a list behind a button' );
+	}
+
+	/**
+	 * Only Wardrobe rows print in the list; a department with none is a
+	 * plain link.
+	 */
+	public function test_department_rows_only() {
+		$stray = '<!-- wp:paragraph --><p>Stray.</p><!-- /wp:paragraph -->';
+		$html  = $this->department( array(), $stray . '<!-- wp:purplish/wardrobe {"label":"Coats"} -->' . self::INNER . '<!-- /wp:purplish/wardrobe -->' );
+
+		$this->assertStringNotContainsString( 'Stray.', $html );
+		$this->assertStringContainsString( 'purplish-wardrobe-row', $html );
+
+		$html = $this->department( array(), '' );
+		$this->assertStringNotContainsString( 'purplish-wardrobe-rows', $html );
+		$this->assertStringNotContainsString( '<button', $html );
+		$this->assertStringContainsString( 'purplish-wardrobe-link', $html );
+	}
+
+	/**
+	 * Every icon name draws an SVG; anything else falls back to the letter.
+	 */
+	public function test_icons() {
+		foreach ( Wardrobe::ICONS as $name ) {
+			$this->assertStringStartsWith( '<svg', Wardrobe::icon( $name ), $name );
+		}
+		$this->assertStringContainsString( 'is-letter', Wardrobe::mark( 'nope', 'Coats' ) );
+		$this->assertStringContainsString( '>C<', Wardrobe::mark( '', 'Coats' ) );
 	}
 }

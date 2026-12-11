@@ -1548,15 +1548,18 @@ return array(
 		'title' => 'Wardrobe',
 		'category' => 'purplish',
 		'parent' => array(
-			'core/navigation'
+			'core/navigation',
+			'purplish/wardrobe'
 		),
-		'description' => 'A menu item that opens a big panel of blocks: category links, photo tiles, a look. Goes inside the Navigation block.',
+		'description' => 'A menu item that opens a big panel of blocks, or a department list whose rows each open a panel to the side. Goes inside the Navigation block.',
 		'keywords' => array(
 			'mega menu',
 			'dropdown',
 			'menu panel',
 			'submenu',
-			'navigation'
+			'navigation',
+			'department menu',
+			'all categories'
 		),
 		'textdomain' => 'purplish',
 		'attributes' => array(
@@ -1585,12 +1588,36 @@ return array(
 					'flat'
 				),
 				'default' => 'card'
+			),
+			'mode' => array(
+				'type' => 'string',
+				'enum' => array(
+					'panel',
+					'department'
+				),
+				'default' => 'panel'
+			),
+			'stay' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'rail' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'icon' => array(
+				'type' => 'string',
+				'default' => ''
 			)
+		),
+		'providesContext' => array(
+			'purplish/wardrobeMode' => 'mode'
 		),
 		'usesContext' => array(
 			'submenuVisibility',
 			'openSubmenusOnClick',
-			'showSubmenuIcon'
+			'showSubmenuIcon',
+			'purplish/wardrobeMode'
 		),
 		'supports' => array(
 			'html' => false,
@@ -1599,6 +1626,66 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'viewScript' => 'file:./view.js',
-		'style' => 'file:./style-index.css'
+		'style' => 'file:./style-index.css',
+		'variations' => array(
+			array(
+				'name' => 'department',
+				'title' => 'Department menu',
+				'description' => 'An "All categories" button with a list of departments. Each row opens its own panel to the side.',
+				'keywords' => array(
+					'all categories',
+					'departments',
+					'vertical menu'
+				),
+				'attributes' => array(
+					'mode' => 'department'
+				),
+				'isActive' => array(
+					'mode'
+				),
+				'example' => array(
+					'viewportWidth' => 400,
+					'attributes' => array(
+						'mode' => 'department',
+						'label' => 'All categories',
+						'stay' => true
+					),
+					'innerBlocks' => array(
+						array(
+							'name' => 'purplish/wardrobe',
+							'attributes' => array(
+								'label' => 'New in',
+								'icon' => 'star'
+							)
+						),
+						array(
+							'name' => 'purplish/wardrobe',
+							'attributes' => array(
+								'label' => 'Coats',
+								'icon' => 'shirt'
+							)
+						),
+						array(
+							'name' => 'purplish/wardrobe',
+							'attributes' => array(
+								'label' => 'Knitwear',
+								'icon' => 'leaf'
+							)
+						),
+						array(
+							'name' => 'purplish/wardrobe',
+							'attributes' => array(
+								'label' => 'Gifts',
+								'icon' => 'gift'
+							)
+						)
+					)
+				),
+				'scope' => array(
+					'inserter',
+					'block'
+				)
+			)
+		)
 	)
 );
