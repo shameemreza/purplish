@@ -1,0 +1,24 @@
+/**
+ * Category List in the editor. The server's items sit inside the block's
+ * wrapper and the preview's own wrapper, so both pass the menu's flex
+ * layout through: the items line up like the menu's other items, in a row
+ * in the bar and in a column inside a submenu.
+ */
+.purplish-category-list-preview,
+.purplish-category-list-preview > div {
+	display: flex;
+	flex-direction: inherit;
+	flex-wrap: inherit;
+	gap: inherit;
+	align-items: inherit;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.purplish-category-list-empty {
+	margin: 0;
+	padding: 0.5em 0;
+	font-size: 0.8125rem;
+	opacity: 0.75;
+}

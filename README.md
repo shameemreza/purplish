@@ -359,6 +359,18 @@ A block of Purplish's own that goes inside the Navigation block, where you add i
 
 The panel sits centered under the header, stays inside the window and scrolls when the window is short. Visitors who turn on reduced motion see it open without the unroll. Without the script the label is a plain link.
 
+## Category List block
+
+Category List prints your product categories as menu items inside a Navigation block. Each category is a normal Navigation link, so it takes your menu's font, color and spacing, and a category with children opens as a Submenu.
+
+- **Where it goes:** inside a Submenu, or straight in the Navigation block. It isn't in the inserter anywhere else.
+- **Show:** the top-level categories, or the children of one category you pick.
+- **Levels:** one to three. Levels under the first open as submenus.
+- **Hide empty categories:** on by default. A category with products only in its children still shows.
+- **Order:** follows the drag order in Products > Categories.
+- **Phones:** in Purple's phone menu every level shows open, so shoppers see all the categories without tapping.
+- **Current page:** the category page a shopper is on is marked as current, like any menu link.
+
 ## Escalator block
 
 A block of Purplish's own, in the Purplish group of the block inserter. Photos or products ride two or three columns that move in opposite directions, like the up and down escalators in a department store.
@@ -466,7 +478,7 @@ Purplish is built for block themes. Classic themes get a smaller set under WooCo
 
 1. Install and activate Purplish. It reads the colors of your variation photos in the background.
 2. To change a variation's color, edit the product, open Variations and use the Page color field. For a simple, bundle, composite, mix and match or grouped product, it's on the General tab.
-3. On a block theme, open a template in the Site Editor and select a block. Purplish adds a panel to WooCommerce's Product Gallery, Thumbnails, Add to Cart + Options, Variation Selector, Product Collection, On-Sale Badge, Product Reviews, Product Specifications, Product Stock Indicator, Product Price, Featured Category, Featured Product, Product Filters, Mini-Cart, Mini-Cart Contents, Mini-Cart Proceed to Checkout Button, Accordion Group, Cart, Proceed to Checkout, Checkout, checkout Actions, Order Status and Order Summary blocks, and to the Accordion, Details, Group, Pagination, Terms Query, Product Results Count, Columns, Column, Heading, Cover, Image, Button, Search and Social Icons blocks. Its own blocks, Hanging Rail, Story Deck, Runway, Scroll Lookbook, Showfloor, Changing Room, Escalator, Size Chart, Delivery Line, Matching Extras and Tab Bar, are in the Purplish group of the block inserter, Shelf Tag and Color Dots join them inside a product card, and Wardrobe is in the Navigation block's inserter. On a classic theme, go to WooCommerce > Settings > Products > Purplish.
+3. On a block theme, open a template in the Site Editor and select a block. Purplish adds a panel to WooCommerce's Product Gallery, Thumbnails, Add to Cart + Options, Variation Selector, Product Collection, On-Sale Badge, Product Reviews, Product Specifications, Product Stock Indicator, Product Price, Featured Category, Featured Product, Product Filters, Mini-Cart, Mini-Cart Contents, Mini-Cart Proceed to Checkout Button, Accordion Group, Cart, Proceed to Checkout, Checkout, checkout Actions, Order Status and Order Summary blocks, and to the Accordion, Details, Group, Pagination, Terms Query, Product Results Count, Columns, Column, Heading, Cover, Image, Button, Search and Social Icons blocks. Its own blocks, Hanging Rail, Story Deck, Runway, Scroll Lookbook, Showfloor, Changing Room, Escalator, Size Chart, Delivery Line, Matching Extras and Tab Bar, are in the Purplish group of the block inserter, Shelf Tag and Color Dots join them inside a product card, and Wardrobe and Category List are in the Navigation block's inserter. On a classic theme, go to WooCommerce > Settings > Products > Purplish.
 
 ## Requirements
 
