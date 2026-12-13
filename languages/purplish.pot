@@ -2,40 +2,40 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Purplish - Block Design Toolkit for WooCommerce 1.4.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/purplish\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T18:22:31+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-13T03:54:48+00:00\n"
+"Project-Id-Version: Purplish - Block Design Toolkit for WooCommerce 1.4.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/purplish\n"
 "X-Domain: purplish\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: purplish.php
+#: purplish.php:3
 msgid "Purplish - Block Design Toolkit for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: purplish.php
+#: purplish.php:4
 msgid "https://purplish.io/"
 msgstr ""
 
 #. Description of the plugin
-#: purplish.php
+#: purplish.php:5
 msgid "A block design toolkit for your WooCommerce store. Style the product page, gallery and product cards in the block sidebar. Works with block and classic themes."
 msgstr ""
 
 #. Author of the plugin
-#: purplish.php
+#: purplish.php:7
 msgid "Shameem Reza"
 msgstr ""
 
 #. Author URI of the plugin
-#: purplish.php
+#: purplish.php:8
 msgid "https://shameemreza.com/"
 msgstr ""
 
@@ -59,7 +59,10 @@ msgid "Atelier shop"
 msgstr ""
 
 #: patterns/atelier-shop.php:115
+#: src/Blocks/Wardrobe.php:405
 #: src/Frontend/InstantSearch.php:208
+#: assets/src/blocks/category-list/edit.js:59
+#: build/blocks/category-list/index.js:1
 msgid "Categories"
 msgstr ""
 
@@ -89,9 +92,11 @@ msgstr ""
 #: patterns/boutique-shop.php:69
 #: patterns/flagship-shop.php:55
 #: assets/src/blocks/escalator/edit.js:174
-#: assets/src/blocks/shelf-tag/edit.js:297
+#: assets/src/blocks/shelf-tag/edit.js:320
+#: assets/src/blocks/wardrobe/edit.js:129
 #: build/blocks/escalator/index.js:1
 #: build/blocks/shelf-tag/index.js:1
+#: build/blocks/wardrobe/index.js:1
 msgid "Category"
 msgstr ""
 
@@ -153,6 +158,8 @@ msgid "Steps"
 msgstr ""
 
 #: patterns/checkout-header.php:122
+#: assets/src/blocks/tab-bar/edit.js:59
+#: build/blocks/tab-bar/index.js:1
 msgid "Bag"
 msgstr ""
 
@@ -195,8 +202,10 @@ msgstr ""
 #: patterns/flagship-header.php:15
 #: patterns/flagship-header.php:17
 #: patterns/flagship-phone-menu.php:16
-#: src/Blocks/Wardrobe.php:87
-#: src/Blocks/Wardrobe.php:94
+#: src/Blocks/Wardrobe.php:101
+#: src/Blocks/Wardrobe.php:108
+#: assets/src/blocks/wardrobe/edit.js:41
+#: build/blocks/wardrobe/index.js:1
 msgid "Coats"
 msgstr ""
 
@@ -206,8 +215,8 @@ msgstr ""
 #: patterns/flagship-header.php:15
 #: patterns/flagship-header.php:18
 #: patterns/flagship-phone-menu.php:17
-#: src/Blocks/Wardrobe.php:87
-#: src/Blocks/Wardrobe.php:95
+#: src/Blocks/Wardrobe.php:101
+#: src/Blocks/Wardrobe.php:109
 msgid "Jackets"
 msgstr ""
 
@@ -240,7 +249,7 @@ msgstr ""
 #: patterns/flagship-best-sellers.php:63
 #: src/Patterns.php:164
 #: assets/src/blocks/escalator/edit.js:38
-#: assets/src/blocks/shelf-tag/edit.js:37
+#: assets/src/blocks/shelf-tag/edit.js:42
 #: build/blocks/escalator/index.js:1
 #: build/blocks/shelf-tag/index.js:1
 msgid "Best sellers"
@@ -265,7 +274,7 @@ msgid "Nothing in here yet. The new season is already on the floor."
 msgstr ""
 
 #: patterns/empty-cart.php:93
-#: src/Blocks/Wardrobe.php:183
+#: src/Blocks/Wardrobe.php:197
 msgid "Shop new in"
 msgstr ""
 
@@ -281,6 +290,8 @@ msgid "Start with a category"
 msgstr ""
 
 #: patterns/empty-cart.php:103
+#: assets/src/blocks/wardrobe/edit.js:127
+#: build/blocks/wardrobe/index.js:1
 msgid "All categories"
 msgstr ""
 
@@ -366,7 +377,7 @@ msgstr ""
 
 #: patterns/flagship-categories.php:33
 #: patterns/flagship-header.php:61
-#: src/Blocks/Wardrobe.php:124
+#: src/Blocks/Wardrobe.php:138
 msgid "All clothing"
 msgstr ""
 
@@ -453,12 +464,12 @@ msgstr ""
 #: src/Abilities.php:57
 #: src/Admin/Settings.php:46
 #: src/Admin/Settings.php:76
-#: src/Blocks/Registry.php:158
+#: src/Blocks/Registry.php:160
 #: src/Patterns.php:46
 #: src/Patterns.php:317
 #: assets/src/editor/accordion-group.js:16
 #: assets/src/editor/accordion.js:19
-#: assets/src/editor/add-to-cart.js:52
+#: assets/src/editor/add-to-cart.js:53
 #: assets/src/editor/badge.js:32
 #: assets/src/editor/button.js:112
 #: assets/src/editor/buy-button.js:79
@@ -486,7 +497,7 @@ msgstr ""
 #: assets/src/editor/price.js:19
 #: assets/src/editor/reviews.js:22
 #: assets/src/editor/social.js:21
-#: assets/src/editor/specs.js:22
+#: assets/src/editor/specs.js:28
 #: assets/src/editor/stock.js:33
 #: assets/src/editor/terms.js:48
 #: assets/src/editor/thumbs.js:22
@@ -497,8 +508,11 @@ msgstr ""
 
 #: patterns/flagship-footer.php:19
 #: patterns/flagship-header.php:47
-#: src/Blocks/Wardrobe.php:195
-#: assets/src/blocks/wardrobe/edit.js:79
+#: src/Blocks/TabBar.php:77
+#: src/Blocks/Wardrobe.php:209
+#: assets/src/blocks/tab-bar/edit.js:22
+#: assets/src/blocks/wardrobe/edit.js:125
+#: build/blocks/tab-bar/index.js:1
 #: build/blocks/wardrobe/index.js:1
 msgid "Shop"
 msgstr ""
@@ -507,7 +521,9 @@ msgstr ""
 #: patterns/flagship-header.php:15
 #: patterns/flagship-header.php:103
 #: patterns/flagship-phone-menu.php:15
-#: src/Blocks/Wardrobe.php:87
+#: src/Blocks/Wardrobe.php:101
+#: assets/src/blocks/wardrobe/edit.js:40
+#: build/blocks/wardrobe/index.js:1
 msgid "New in"
 msgstr ""
 
@@ -669,6 +685,10 @@ msgid "Stories"
 msgstr ""
 
 #: patterns/flagship-header.php:113
+#: src/Blocks/TabBar.php:79
+#: src/Blocks/TabBar.php:322
+#: assets/src/blocks/tab-bar/edit.js:24
+#: build/blocks/tab-bar/index.js:1
 msgid "Search"
 msgstr ""
 
@@ -751,8 +771,8 @@ msgid " off"
 msgstr ""
 
 #: patterns/flagship-shop.php:285
-#: src/Blocks/ShelfTag.php:132
-#: assets/src/blocks/shelf-tag/edit.js:31
+#: src/Blocks/ShelfTag.php:185
+#: assets/src/blocks/shelf-tag/edit.js:36
 #: build/blocks/shelf-tag/index.js:1
 msgid "New arrival"
 msgstr ""
@@ -1135,111 +1155,123 @@ msgstr ""
 msgid "The path of the block the pattern goes after."
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:47
-#: src/Admin/DeliverySettings.php:86
-#: assets/src/blocks/delivery-line/edit.js:133
+#: src/Admin/DeliverySettings.php:48
+#: src/Admin/DeliverySettings.php:87
+#: assets/src/blocks/delivery-line/edit.js:177
 #: build/blocks/delivery-line/index.js:1
 msgid "Delivery dates"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:73
+#: src/Admin/DeliverySettings.php:74
 msgid "Monday"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:74
+#: src/Admin/DeliverySettings.php:75
 msgid "Tuesday"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:75
+#: src/Admin/DeliverySettings.php:76
 msgid "Wednesday"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:76
+#: src/Admin/DeliverySettings.php:77
 msgid "Thursday"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:77
+#: src/Admin/DeliverySettings.php:78
 msgid "Friday"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:78
+#: src/Admin/DeliverySettings.php:79
 msgid "Saturday"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:79
+#: src/Admin/DeliverySettings.php:80
 msgid "Sunday"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:87
+#: src/Admin/DeliverySettings.php:88
 msgid "The Delivery Line block turns these into a date shoppers can read next to the buy button, like \"Order within 3 hours, arrives by Thu, Nov 26\". Days count only the working days below, skipping holidays, in the site’s time zone."
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:92
+#: src/Admin/DeliverySettings.php:93
 msgid "Processing days"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:93
+#: src/Admin/DeliverySettings.php:94
 msgid "Working days to pack an order. 0 ships it the same day when it comes in before the cut-off."
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:106
+#: src/Admin/DeliverySettings.php:107
 msgid "Cut-off time"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:107
+#: src/Admin/DeliverySettings.php:108
 msgid "Orders after this time count from the next working day."
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:116
+#: src/Admin/DeliverySettings.php:117
 msgid "Working days"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:117
+#: src/Admin/DeliverySettings.php:118
 msgid "The days orders are packed and carriers deliver."
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:124
+#: src/Admin/DeliverySettings.php:125
 msgid "Holidays"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:125
+#: src/Admin/DeliverySettings.php:126
 msgid "Days the store is closed, one per line, as 2026-12-25."
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:133
+#: src/Admin/DeliverySettings.php:134
 msgid "Delivery takes from"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:134
-#: src/Admin/DeliverySettings.php:147
+#: src/Admin/DeliverySettings.php:135
+#: src/Admin/DeliverySettings.php:148
 msgid "working days after it ships"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:146
+#: src/Admin/DeliverySettings.php:147
 msgid "Delivery takes up to"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:159
+#: src/Admin/DeliverySettings.php:160
 msgid "Returns window"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:160
+#: src/Admin/DeliverySettings.php:161
 msgid "days. 0 hides the returns line."
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:172
+#: src/Admin/DeliverySettings.php:173
 msgid "Free returns"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:173
+#: src/Admin/DeliverySettings.php:174
 msgid "Say returns are free"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:211
+#: src/Admin/DeliverySettings.php:190
+msgid "Shipping method estimates"
+msgstr ""
+
+#: src/Admin/DeliverySettings.php:191
+msgid "The Delivery Line’s Methods look lists each shipping method with its price and the delivery time you type here, like \"2 to 6 days\" or \"Next day\". Leave one empty to show the method without a time."
+msgstr ""
+
+#: src/Admin/DeliverySettings.php:199
+msgid "2 to 6 days"
+msgstr ""
+
+#: src/Admin/DeliverySettings.php:244
 msgid "Extra processing days"
 msgstr ""
 
-#: src/Admin/DeliverySettings.php:212
+#: src/Admin/DeliverySettings.php:245
 msgid "Working days this product adds before it ships, like a made-to-order item. Used by the Delivery Line block."
 msgstr ""
 
@@ -1341,6 +1373,7 @@ msgstr ""
 #: src/Admin/InstalmentSettings.php:233
 #: src/Admin/InstalmentSettings.php:248
 #: src/Admin/InstalmentSettings.php:270
+#: src/Admin/SpecGroupSettings.php:181
 #: src/Admin/TradeInSettings.php:220
 #: src/Admin/TradeInSettings.php:259
 #: assets/src/blocks/changing-room/photos.js:107
@@ -1408,26 +1441,26 @@ msgstr ""
 
 #: src/Admin/Settings.php:96
 #: assets/src/blocks/escalator/edit.js:224
-#: assets/src/editor/add-to-cart.js:19
+#: assets/src/editor/add-to-cart.js:20
 #: build/blocks/escalator/index.js:1
 #: build/editor.js:6
 msgid "Add to cart button"
 msgstr ""
 
 #: src/Admin/Settings.php:97
-#: assets/src/editor/add-to-cart.js:21
+#: assets/src/editor/add-to-cart.js:22
 #: build/editor.js:6
 msgid "Sale badge"
 msgstr ""
 
 #: src/Admin/Settings.php:98
-#: assets/src/editor/add-to-cart.js:22
+#: assets/src/editor/add-to-cart.js:23
 #: build/editor.js:6
 msgid "Sale price"
 msgstr ""
 
 #: src/Admin/Settings.php:99
-#: assets/src/editor/add-to-cart.js:23
+#: assets/src/editor/add-to-cart.js:24
 #: build/editor.js:6
 msgid "Page background tint"
 msgstr ""
@@ -1466,8 +1499,9 @@ msgstr ""
 #: assets/src/blocks/showfloor/choices.js:57
 #: assets/src/blocks/size-chart/inspector.js:31
 #: assets/src/blocks/size-chart/inspector.js:46
-#: assets/src/editor/add-to-cart.js:92
-#: assets/src/editor/add-to-cart.js:135
+#: assets/src/blocks/wardrobe/edit.js:248
+#: assets/src/editor/add-to-cart.js:93
+#: assets/src/editor/add-to-cart.js:136
 #: assets/src/editor/cards.js:685
 #: assets/src/editor/checkout-page.js:16
 #: assets/src/editor/checkout-page.js:23
@@ -1484,6 +1518,7 @@ msgstr ""
 #: build/blocks/escalator/index.js:1
 #: build/blocks/showfloor/index.js:1
 #: build/blocks/size-chart/index.js:1
+#: build/blocks/wardrobe/index.js:1
 #: build/editor.js:1
 #: build/editor.js:6
 #: build/editor.js:8
@@ -1501,7 +1536,7 @@ msgstr ""
 
 #: src/Admin/Settings.php:146
 #: src/Admin/Settings.php:166
-#: assets/src/editor/add-to-cart.js:104
+#: assets/src/editor/add-to-cart.js:105
 #: assets/src/editor/gallery.js:41
 #: assets/src/editor/terms.js:129
 #: build/editor.js:6
@@ -1555,13 +1590,13 @@ msgid "Slow zoom"
 msgstr ""
 
 #: src/Admin/Settings.php:158
-#: assets/src/editor/add-to-cart.js:83
+#: assets/src/editor/add-to-cart.js:84
 #: build/editor.js:12
 msgid "Photo transition"
 msgstr ""
 
 #: src/Admin/Settings.php:159
-#: assets/src/editor/add-to-cart.js:84
+#: assets/src/editor/add-to-cart.js:85
 #: build/editor.js:12
 msgid "Plays when the photo changes with the color. Visitors who ask for reduced motion see no effect."
 msgstr ""
@@ -1569,7 +1604,7 @@ msgstr ""
 #: src/Admin/Settings.php:164
 #: assets/src/blocks/changing-room/choices.js:28
 #: assets/src/blocks/color-dots/edit.js:30
-#: assets/src/editor/add-to-cart.js:96
+#: assets/src/editor/add-to-cart.js:97
 #: assets/src/editor/cards.js:427
 #: build/blocks/changing-room/index.js:1
 #: build/blocks/color-dots/index.js:1
@@ -1579,7 +1614,7 @@ msgid "Fade"
 msgstr ""
 
 #: src/Admin/Settings.php:165
-#: assets/src/editor/add-to-cart.js:100
+#: assets/src/editor/add-to-cart.js:101
 #: build/editor.js:12
 msgid "Blur"
 msgstr ""
@@ -1588,7 +1623,7 @@ msgstr ""
 #: src/Admin/Settings.php:229
 #: assets/src/blocks/color-dots/edit.js:32
 #: assets/src/editor/account.js:53
-#: assets/src/editor/add-to-cart.js:108
+#: assets/src/editor/add-to-cart.js:109
 #: assets/src/editor/filters.js:86
 #: build/blocks/color-dots/index.js:1
 #: build/editor.js:8
@@ -1601,7 +1636,7 @@ msgstr ""
 #: src/Admin/Settings.php:228
 #: assets/src/editor/account.js:46
 #: assets/src/editor/account.js:52
-#: assets/src/editor/add-to-cart.js:112
+#: assets/src/editor/add-to-cart.js:113
 #: build/editor.js:8
 #: build/editor.js:12
 msgid "Flip"
@@ -1609,20 +1644,20 @@ msgstr ""
 
 #: src/Admin/Settings.php:169
 #: assets/src/blocks/color-dots/edit.js:31
-#: assets/src/editor/add-to-cart.js:116
+#: assets/src/editor/add-to-cart.js:117
 #: build/blocks/color-dots/index.js:1
 #: build/editor.js:12
 msgid "Wipe"
 msgstr ""
 
 #: src/Admin/Settings.php:170
-#: assets/src/editor/add-to-cart.js:120
+#: assets/src/editor/add-to-cart.js:121
 #: build/editor.js:12
 msgid "Circle reveal"
 msgstr ""
 
 #: src/Admin/Settings.php:171
-#: assets/src/editor/add-to-cart.js:124
+#: assets/src/editor/add-to-cart.js:125
 #: build/editor.js:12
 msgid "Color wash"
 msgstr ""
@@ -1753,8 +1788,10 @@ msgid "Side by side"
 msgstr ""
 
 #: src/Admin/Settings.php:227
+#: assets/src/blocks/tab-bar/edit.js:78
 #: assets/src/editor/account.js:51
 #: assets/src/editor/terms.js:59
+#: build/blocks/tab-bar/index.js:1
 #: build/editor.js:8
 #: build/editor.js:12
 msgid "Tabs"
@@ -1767,7 +1804,7 @@ msgid "Tab look"
 msgstr ""
 
 #: src/Admin/Settings.php:234
-#: assets/src/blocks/shelf-tag/edit.js:49
+#: assets/src/blocks/shelf-tag/edit.js:57
 #: assets/src/editor/account.js:56
 #: assets/src/editor/badge.js:9
 #: assets/src/editor/cards.js:567
@@ -1902,7 +1939,7 @@ msgid "Wash"
 msgstr ""
 
 #: src/Admin/Settings.php:263
-#: assets/src/blocks/wardrobe/edit.js:168
+#: assets/src/blocks/wardrobe/edit.js:303
 #: assets/src/editor/account.js:76
 #: assets/src/editor/cards.js:220
 #: build/blocks/wardrobe/index.js:1
@@ -1914,7 +1951,7 @@ msgstr ""
 #: src/Admin/Settings.php:264
 #: src/Admin/Settings.php:294
 #: assets/src/blocks/changing-room/choices.js:13
-#: assets/src/blocks/shelf-tag/edit.js:50
+#: assets/src/blocks/shelf-tag/edit.js:58
 #: assets/src/editor/account.js:77
 #: assets/src/editor/account.js:88
 #: assets/src/editor/stock.js:14
@@ -2084,7 +2121,6 @@ msgstr ""
 msgid "Size chart"
 msgstr ""
 
-#. translators: %s: name of the size chart the product's category shows.
 #: src/Admin/SizeChartFields.php:94
 #, php-format
 msgid "Category's chart (%s)"
@@ -2123,6 +2159,80 @@ msgstr ""
 
 #: src/Admin/SizeChartFields.php:209
 msgid "Products in this category show this chart and a Size guide link, unless a product picks its own."
+msgstr ""
+
+#: src/Admin/SpecGroupSettings.php:52
+#: src/Admin/SpecGroupSettings.php:79
+#: assets/src/editor/specs.js:54
+#: build/editor.js:12
+msgid "Specification groups"
+msgstr ""
+
+#. translators: %s: "Groups", the name of the option on the Product Specifications block.
+#: src/Admin/SpecGroupSettings.php:82
+#, php-format
+msgid "Split the Product Specifications table into groups, each with its own heading, like Overview, Connectivity and Power. It shows where the block has %s turned on in its Purplish panel. A row shows in the first group that holds it."
+msgstr ""
+
+#: src/Admin/SpecGroupSettings.php:83
+#: src/Admin/SpecGroupSettings.php:89
+#: assets/src/editor/specs.js:45
+#: build/editor.js:12
+msgid "Groups"
+msgstr ""
+
+#: src/Admin/SpecGroupSettings.php:90
+msgid "Groups show in this order. Only global attributes, from Products > Attributes, can join a group."
+msgstr ""
+
+#: src/Admin/SpecGroupSettings.php:96
+msgid "Heading for the rest"
+msgstr ""
+
+#: src/Admin/SpecGroupSettings.php:97
+msgid "Rows no group holds go last, under this heading."
+msgstr ""
+
+#: src/Admin/SpecGroupSettings.php:176
+#: src/Admin/SpecGroupSettings.php:194
+msgid "Group name"
+msgstr ""
+
+#: src/Admin/SpecGroupSettings.php:177
+#: src/Admin/SpecGroupSettings.php:195
+#: assets/src/blocks/showfloor/choices.js:51
+#: assets/src/blocks/showfloor/choices.js:61
+#: assets/src/blocks/tab-bar/edit.js:177
+#: assets/src/blocks/wardrobe/edit.js:241
+#: assets/src/editor/accordion.js:56
+#: build/blocks/showfloor/index.js:1
+#: build/blocks/tab-bar/index.js:2
+#: build/blocks/wardrobe/index.js:1
+#: build/editor.js:12
+msgid "Icon"
+msgstr ""
+
+#: src/Admin/SpecGroupSettings.php:178
+msgid "Pick rows…"
+msgstr ""
+
+#: src/Admin/SpecGroupSettings.php:178
+#: src/Admin/SpecGroupSettings.php:196
+msgid "Rows in this group"
+msgstr ""
+
+#: src/Admin/SpecGroupSettings.php:180
+#: assets/src/blocks/tab-bar/edit.js:101
+#: build/blocks/tab-bar/index.js:1
+msgid "Move up"
+msgstr ""
+
+#: src/Admin/SpecGroupSettings.php:197
+msgid "Actions"
+msgstr ""
+
+#: src/Admin/SpecGroupSettings.php:200
+msgid "Add group"
 msgstr ""
 
 #: src/Admin/TradeInOverride.php:50
@@ -2191,6 +2301,8 @@ msgid "A product or category can set its own in its Trade-in setting."
 msgstr ""
 
 #: src/Admin/TradeInSettings.php:108
+#: assets/src/blocks/shelf-tag/edit.js:52
+#: build/blocks/shelf-tag/index.js:1
 msgid "All products"
 msgstr ""
 
@@ -2431,7 +2543,7 @@ msgstr ""
 #: src/Blocks/ChangingRoom.php:269
 #: assets/src/blocks/changing-room/edit.js:72
 #: build/blocks/changing-room/index.js:6
-#, php-format,js-format
+#, js-format,php-format
 msgid "%1$s, %2$s or %3$s"
 msgstr ""
 
@@ -2439,7 +2551,7 @@ msgstr ""
 #: src/Blocks/ChangingRoom.php:272
 #: assets/src/blocks/changing-room/edit.js:75
 #: build/blocks/changing-room/index.js:8
-#, php-format,js-format
+#, js-format,php-format
 msgid "%1$s or %2$s"
 msgstr ""
 
@@ -2490,7 +2602,7 @@ msgstr ""
 #: src/Blocks/ChangingRoom.php:295
 #: assets/src/blocks/changing-room/photos.js:55
 #: build/blocks/changing-room/index.js:2
-#, php-format,js-format
+#, js-format,php-format
 msgid "%1$s and %2$s"
 msgstr ""
 
@@ -2525,10 +2637,8 @@ msgstr ""
 
 #. translators: 1: product name, 2: price.
 #. translators: 1: product name, 2: size, like M.
-#. translators: 1: size, like M, 2: stock line, like "9 in stock".
 #. translators: The photo's alt text while a color's photo shows. 1: the photo's own alt text, 2: the color's name.
 #. translators: 1: number of pieces, like "3 pieces", 2: look total.
-#. translators: 1: device model, like iPhone 13. 2: storage, like 128GB.
 #. translators: 1: brand and model, like Apple iPhone 13. 2: storage, like 128GB.
 #: src/Blocks/ChangingRoom.php:362
 #: src/Blocks/ChangingRoom.php:381
@@ -2539,7 +2649,7 @@ msgstr ""
 #: src/TradeIn.php:364
 #: assets/src/blocks/showfloor/edit.js:115
 #: build/blocks/showfloor/index.js:3
-#, php-format,js-format
+#, js-format,php-format
 msgid "%1$s, %2$s"
 msgstr ""
 
@@ -2569,6 +2679,7 @@ msgstr ""
 #: src/Blocks/ChangingRoom.php:478
 #: src/Blocks/Showfloor.php:516
 #: src/Blocks/Showfloor.php:517
+#: src/Blocks/TabBar.php:338
 msgid "Close"
 msgstr ""
 
@@ -2593,13 +2704,11 @@ msgstr ""
 msgid "In stock"
 msgstr ""
 
-#. translators: %s: items left.
 #: src/Blocks/ChangingRoomPiece.php:77
 #, php-format
 msgid "Only %s left"
 msgstr ""
 
-#. translators: 1: items left, 2: size, like M.
 #: src/Blocks/ChangingRoomPiece.php:79
 #, php-format
 msgid "Only %1$s left in %2$s"
@@ -2611,7 +2720,6 @@ msgstr ""
 msgid "%s in stock"
 msgstr ""
 
-#. translators: %s: size, like M.
 #: src/Blocks/ChangingRoomPiece.php:208
 #, php-format
 msgid "%s, sold out"
@@ -2637,7 +2745,7 @@ msgstr ""
 #: src/Blocks/ColorDots.php:281
 #: assets/src/blocks/color-dots/edit.js:52
 #: build/blocks/color-dots/index.js:1
-#, php-format,js-format
+#, js-format,php-format
 msgid "Colors: %s"
 msgstr ""
 
@@ -2645,7 +2753,7 @@ msgstr ""
 #: src/Blocks/ColorDots.php:284
 #: assets/src/blocks/color-dots/edit.js:56
 #: build/blocks/color-dots/index.js:2
-#, php-format,js-format
+#, js-format,php-format
 msgid "%d color"
 msgid_plural "%d colors"
 msgstr[0] ""
@@ -2661,73 +2769,83 @@ msgstr ""
 msgid "The colors the product comes in, for the Purplish Color Dots block."
 msgstr ""
 
-#. translators: %1$s: a delivery date, like Thu, Nov 26.
-#: src/Blocks/DeliveryLine.php:99
-#, php-format
-msgid "Arrives by %1$s"
-msgstr ""
-
-#. translators: 1: time left, like 3 hours 20 minutes. 2: a delivery date, like Thu, Nov 26.
-#: src/Blocks/DeliveryLine.php:101
-#, php-format
-msgid "Order within %1$s, arrives by %2$s"
-msgstr ""
-
 #. translators: 1: time left in hours, like 3 hours. 2: minutes, like 20 minutes.
 #. translators: 1: hours, like "3 hours". 2: minutes, like "20 minutes".
 #: src/Blocks/DeliveryLine.php:103
-#: src/Delivery.php:311
+#: src/Delivery.php:340
 #, php-format
 msgctxt "hours and minutes left"
 msgid "%1$s %2$s"
 msgstr ""
 
-#. translators: 1: the earliest delivery date. 2: the latest delivery date.
+#. translators: %1$s: the day the order ships, like Mon, Nov 23.
 #: src/Blocks/DeliveryLine.php:107
+#, php-format
+msgid "Ships %1$s"
+msgstr ""
+
+#. translators: 1: time left, like 3 hours 20 minutes. 2: the day the order ships, like Fri, Nov 20.
+#: src/Blocks/DeliveryLine.php:109
+#, php-format
+msgid "Order within %1$s to ship %2$s"
+msgstr ""
+
+#. translators: %1$s: a delivery date, like Thu, Nov 26.
+#: src/Blocks/DeliveryLine.php:112
+#, php-format
+msgid "Arrives by %1$s"
+msgstr ""
+
+#. translators: 1: time left, like 3 hours 20 minutes. 2: a delivery date, like Thu, Nov 26.
+#: src/Blocks/DeliveryLine.php:114
+#, php-format
+msgid "Order within %1$s, arrives by %2$s"
+msgstr ""
+
+#. translators: 1: the earliest delivery date. 2: the latest delivery date.
+#: src/Blocks/DeliveryLine.php:118
 #, php-format
 msgid "Arrives %1$s to %2$s"
 msgstr ""
 
 #. translators: 1: time left, like 3 hours 20 minutes. 2: the earliest delivery date. 3: the latest delivery date.
-#: src/Blocks/DeliveryLine.php:109
+#: src/Blocks/DeliveryLine.php:120
 #, php-format
 msgid "Order within %1$s, arrives %2$s to %3$s"
 msgstr ""
 
-#. translators: 1: pickup location name. 2: the date it's ready, like Fri, Nov 27.
-#: src/Blocks/DeliveryLine.php:115
+#: src/Blocks/DeliveryLine.php:126
 #, php-format
 msgid "Free pickup at %1$s from %2$s"
 msgstr ""
 
-#. translators: 1: pickup location name. 2: the date it's ready, like Fri, Nov 27.
-#: src/Blocks/DeliveryLine.php:117
+#: src/Blocks/DeliveryLine.php:128
 #, php-format
 msgid "Pickup at %1$s from %2$s"
 msgstr ""
 
-#. translators: %1$s: the date it's ready, like Fri, Nov 27.
-#: src/Blocks/DeliveryLine.php:121
+#: src/Blocks/DeliveryLine.php:132
 #, php-format
 msgid "Free pickup in store from %1$s"
 msgstr ""
 
-#. translators: %1$s: the date it's ready, like Fri, Nov 27.
-#: src/Blocks/DeliveryLine.php:123
+#: src/Blocks/DeliveryLine.php:134
 #, php-format
 msgid "Pickup in store from %1$s"
 msgstr ""
 
-#. translators: %d: number of days.
-#: src/Blocks/DeliveryLine.php:224
+#: src/Blocks/DeliveryLine.php:210
+msgid "Shipping methods"
+msgstr ""
+
+#: src/Blocks/DeliveryLine.php:291
 #, php-format
 msgid "Free returns within %d day"
 msgid_plural "Free returns within %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: number of days.
-#: src/Blocks/DeliveryLine.php:226
+#: src/Blocks/DeliveryLine.php:293
 #, php-format
 msgid "Returns within %d day"
 msgid_plural "Returns within %d days"
@@ -2764,11 +2882,12 @@ msgstr ""
 #: src/Blocks/Runway.php:203
 #: src/Blocks/Showfloor.php:512
 #: assets/src/blocks/color-dots/edit.js:124
-#: assets/src/blocks/delivery-line/edit.js:105
-#: assets/src/blocks/shelf-tag/edit.js:368
-#: assets/src/blocks/shelf-tag/edit.js:372
+#: assets/src/blocks/delivery-line/edit.js:149
+#: assets/src/blocks/shelf-tag/edit.js:425
+#: assets/src/blocks/shelf-tag/edit.js:429
 #: assets/src/blocks/showfloor-look/edit.js:137
 #: assets/src/blocks/showfloor/edit.js:393
+#: assets/src/blocks/tab-bar/edit.js:225
 #: assets/src/editor/count.js:115
 #: assets/src/editor/social.js:25
 #: assets/src/editor/terms.js:52
@@ -2776,6 +2895,7 @@ msgstr ""
 #: build/blocks/delivery-line/index.js:1
 #: build/blocks/shelf-tag/index.js:1
 #: build/blocks/showfloor/index.js:4
+#: build/blocks/tab-bar/index.js:3
 #: build/editor.js:12
 msgid "Look"
 msgstr ""
@@ -2794,27 +2914,27 @@ msgstr ""
 msgid "Next look"
 msgstr ""
 
-#: src/Blocks/ShelfTag.php:131
-#: assets/src/blocks/shelf-tag/edit.js:30
+#: src/Blocks/ShelfTag.php:184
+#: assets/src/blocks/shelf-tag/edit.js:35
 #: build/blocks/shelf-tag/index.js:1
 msgid "Best seller"
 msgstr ""
 
-#: src/Blocks/ShelfTag.php:133
+#: src/Blocks/ShelfTag.php:186
 #: assets/src/blocks/escalator/edit.js:40
-#: assets/src/blocks/shelf-tag/edit.js:32
+#: assets/src/blocks/shelf-tag/edit.js:37
 #: build/blocks/escalator/index.js:1
 #: build/blocks/shelf-tag/index.js:1
 msgid "Featured"
 msgstr ""
 
-#: src/Blocks/ShelfTag.php:134
-#: assets/src/blocks/shelf-tag/edit.js:33
+#: src/Blocks/ShelfTag.php:187
+#: assets/src/blocks/shelf-tag/edit.js:38
 #: build/blocks/shelf-tag/index.js:1
 msgid "Deal"
 msgstr ""
 
-#: src/Blocks/ShelfTag.php:416
+#: src/Blocks/ShelfTag.php:502
 msgid "Where the product stands for the Purplish tags on product cards."
 msgstr ""
 
@@ -2846,7 +2966,7 @@ msgstr ""
 #: src/Blocks/Showfloor.php:320
 #: assets/src/blocks/showfloor/edit.js:106
 #: build/blocks/showfloor/index.js:2
-#, php-format,js-format
+#, js-format,php-format
 msgid "%s piece"
 msgid_plural "%s pieces"
 msgstr[0] ""
@@ -2865,7 +2985,7 @@ msgstr[1] ""
 #: src/Blocks/Showfloor.php:480
 #: assets/src/blocks/showfloor/edit.js:326
 #: build/blocks/showfloor/index.js:4
-#, php-format,js-format
+#, js-format,php-format
 msgid "Look %1$s of %2$s"
 msgstr ""
 
@@ -2940,8 +3060,10 @@ msgstr ""
 #: src/Blocks/Showfloor.php:491
 #: assets/src/blocks/showfloor/choices.js:20
 #: assets/src/blocks/showfloor/edit.js:415
+#: assets/src/blocks/wardrobe/icons.js:34
 #: build/blocks/showfloor/index.js:1
 #: build/blocks/showfloor/index.js:4
+#: build/blocks/wardrobe/index.js:1
 msgid "Grid"
 msgstr ""
 
@@ -2994,7 +3116,6 @@ msgstr ""
 msgid "Size chart, body measurements"
 msgstr ""
 
-#. translators: %s: product name.
 #: src/Blocks/SizeChart.php:366
 #, php-format
 msgid "%s size chart, body measurements"
@@ -3016,7 +3137,6 @@ msgstr ""
 msgid "Where to measure: %s"
 msgstr ""
 
-#. translators: %s: measurement names, like "Chest, Waist".
 #: src/Blocks/SizeChart.php:496
 msgid "A drawn figure"
 msgstr ""
@@ -3039,21 +3159,84 @@ msgstr ""
 msgid "Next story"
 msgstr ""
 
-#: src/Blocks/Wardrobe.php:87
+#: src/Blocks/TabBar.php:78
+#: assets/src/blocks/tab-bar/edit.js:23
+#: build/blocks/tab-bar/index.js:1
+msgid "Filters"
+msgstr ""
+
+#: src/Blocks/TabBar.php:80
+#: src/Frontend/AccountStyle.php:44
+#: assets/src/blocks/tab-bar/edit.js:25
+#: assets/src/login/switch.js:71
+#: build/blocks/tab-bar/index.js:1
+#: build/editor.js:8
+#: build/login.js:1
+msgid "Account"
+msgstr ""
+
+#: src/Blocks/TabBar.php:81
+#: assets/src/blocks/tab-bar/edit.js:26
+#: build/blocks/tab-bar/index.js:1
+msgid "Cart"
+msgstr ""
+
+#: src/Blocks/TabBar.php:82
+#: src/Blocks/Wardrobe.php:406
+#: assets/src/blocks/tab-bar/edit.js:27
+#: build/blocks/tab-bar/index.js:1
+msgid "Menu"
+msgstr ""
+
+#: src/Blocks/TabBar.php:83
+#: assets/src/blocks/wardrobe/edit.js:201
+#: build/blocks/wardrobe/index.js:1
+msgid "Link"
+msgstr ""
+
+#: src/Blocks/TabBar.php:177
+msgid "Store"
+msgstr ""
+
+#: src/Blocks/TabBar.php:319
+#: src/Blocks/TabBar.php:321
+#: src/Blocks/TabBar.php:337
+#: assets/src/blocks/changing-room-piece/edit.js:137
+#: assets/src/blocks/showfloor-look/edit.js:208
+#: build/blocks/changing-room/index.js:8
+#: build/blocks/showfloor/index.js:5
+msgid "Search products"
+msgstr ""
+
+#: src/Blocks/Wardrobe.php:101
+#: assets/src/blocks/wardrobe/edit.js:42
+#: build/blocks/wardrobe/index.js:1
 msgid "Knitwear"
 msgstr ""
 
-#: src/Blocks/Wardrobe.php:87
-#: src/Blocks/Wardrobe.php:96
+#: src/Blocks/Wardrobe.php:101
+#: src/Blocks/Wardrobe.php:110
 msgid "Denim"
 msgstr ""
 
-#: src/Blocks/Wardrobe.php:175
+#: src/Blocks/Wardrobe.php:189
 msgid "New season"
 msgstr ""
 
-#: src/Blocks/Wardrobe.php:178
+#: src/Blocks/Wardrobe.php:192
 msgid "Long coats and soft layers."
+msgstr ""
+
+#: src/Blocks/Wardrobe.php:404
+#: assets/src/blocks/category-list/edit.js:63
+#: assets/src/blocks/changing-room/edit.js:323
+#: assets/src/blocks/delivery-line/edit.js:50
+#: assets/src/blocks/size-chart/inspector.js:152
+#: build/blocks/category-list/index.js:1
+#: build/blocks/changing-room/index.js:8
+#: build/blocks/delivery-line/index.js:1
+#: build/blocks/size-chart/index.js:2
+msgid "Show"
 msgstr ""
 
 #: src/Color/BlockStyles.php:100
@@ -3076,13 +3259,13 @@ msgid "Contrast"
 msgstr ""
 
 #. translators: PHP date format for a delivery date, short, with the weekday. See https://www.php.net/manual/datetime.format.php
-#: src/Delivery.php:284
+#: src/Delivery.php:313
 msgctxt "delivery date format"
 msgid "D, M j"
 msgstr ""
 
 #. translators: %d: number of hours.
-#: src/Delivery.php:300
+#: src/Delivery.php:329
 #, php-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -3090,43 +3273,64 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of minutes.
-#: src/Delivery.php:302
+#: src/Delivery.php:331
 #, php-format
 msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Frontend/AccountStyle.php:44
-#: assets/src/login/switch.js:71
-#: build/editor.js:8
-#: build/login.js:1
-msgid "Account"
+#. translators: %s: the order amount free shipping starts at, like $100.00.
+#: src/DeliveryMethods.php:190
+#, php-format
+msgid "Free over %s"
 msgstr ""
 
-#: src/Frontend/BlockEffects.php:804
-#: src/Frontend/BlockEffects.php:1116
+#: src/DeliveryMethods.php:192
+msgid "Free"
+msgstr ""
+
+#: src/DeliveryMethods.php:228
+msgid "Other locations"
+msgstr ""
+
+#. translators: 1: shipping zone name, like USA. 2: shipping method name, like Flat rate.
+#: src/DeliveryMethods.php:235
+#, php-format
+msgctxt "zone and shipping method"
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: src/Frontend/BlockEffects.php:822
+#: src/Frontend/BlockEffects.php:1151
 msgid "Hide filters"
 msgstr ""
 
-#: src/Frontend/BlockEffects.php:1013
+#: src/Frontend/BlockEffects.php:1037
 msgid "Larger cards"
 msgstr ""
 
-#: src/Frontend/BlockEffects.php:1013
+#: src/Frontend/BlockEffects.php:1037
 msgid "Smaller cards"
 msgstr ""
 
-#: src/Frontend/BlockEffects.php:1017
+#: src/Frontend/BlockEffects.php:1041
 msgid "Card size"
 msgstr ""
 
-#: src/Frontend/BlockEffects.php:1092
+#: src/Frontend/BlockEffects.php:1126
 msgid "Select options"
 msgstr ""
 
-#: src/Frontend/BlockEffects.php:1120
+#: src/Frontend/BlockEffects.php:1155
 msgid "Show filters"
+msgstr ""
+
+#: src/Frontend/BuyNow.php:67
+#: assets/src/editor/buy-now.js:31
+#: assets/src/editor/buy-now.js:50
+#: build/editor.js:1
+msgid "Buy now"
 msgstr ""
 
 #: src/Frontend/Extras.php:95
@@ -3157,7 +3361,7 @@ msgstr ""
 #: assets/src/editor/extras-preview.js:225
 #: build/blocks/matching-extras/index.js:2
 #: build/editor.js:2
-#, php-format,js-format
+#, js-format,php-format
 msgid "+ %s"
 msgstr ""
 
@@ -3172,11 +3376,11 @@ msgstr ""
 
 #. translators: %s: amount left to spend, such as $12.00.
 #: src/Frontend/FreeDelivery.php:222
-#: assets/src/editor/preview.js:253
+#: assets/src/editor/preview.js:254
 #: assets/src/meter/index.js:37
 #: build/editor.js:12
 #: build/meter.js:2
-#, php-format,js-format
+#, js-format,php-format
 msgid "Spend %s more for free shipping."
 msgstr ""
 
@@ -3236,7 +3440,7 @@ msgstr ""
 #: src/Frontend/ResultsCount.php:75
 #: assets/src/editor/count.js:25
 #: build/editor.js:9
-#, php-format,js-format
+#, js-format,php-format
 msgctxt "product count in brackets"
 msgid "(%s)"
 msgstr ""
@@ -3245,7 +3449,7 @@ msgstr ""
 #: src/Frontend/ResultsCount.php:79
 #: assets/src/editor/count.js:32
 #: build/editor.js:10
-#, php-format,js-format
+#, js-format,php-format
 msgid "%s product"
 msgid_plural "%s products"
 msgstr[0] ""
@@ -3453,6 +3657,54 @@ msgstr ""
 msgid "Around the fullest part of your hips, with your feet together."
 msgstr ""
 
+#: src/SpecGroups.php:64
+msgid "No icon"
+msgstr ""
+
+#: src/SpecGroups.php:65
+msgid "Info"
+msgstr ""
+
+#: src/SpecGroups.php:66
+msgid "Box"
+msgstr ""
+
+#: src/SpecGroups.php:67
+msgid "Ruler"
+msgstr ""
+
+#: src/SpecGroups.php:68
+msgid "Power"
+msgstr ""
+
+#: src/SpecGroups.php:69
+msgid "Signal"
+msgstr ""
+
+#: src/SpecGroups.php:70
+msgid "Shield"
+msgstr ""
+
+#: src/SpecGroups.php:71
+msgid "Battery"
+msgstr ""
+
+#: src/SpecGroups.php:72
+msgid "Gear"
+msgstr ""
+
+#: src/SpecGroups.php:98
+msgid "Other"
+msgstr ""
+
+#: src/SpecGroups.php:197
+msgid "Weight"
+msgstr ""
+
+#: src/SpecGroups.php:198
+msgid "Dimensions"
+msgstr ""
+
 #: src/TradeIn.php:66
 msgid "Estimate for a device in good condition."
 msgstr ""
@@ -3493,6 +3745,46 @@ msgstr ""
 msgid "Estimated trade-in value"
 msgstr ""
 
+#: assets/src/blocks/category-list/edit.js:26
+#: build/blocks/category-list/index.js:1
+msgid "No categories to show here yet. Pick another parent, or turn off Hide empty categories."
+msgstr ""
+
+#: assets/src/blocks/category-list/edit.js:64
+#: build/blocks/category-list/index.js:1
+msgid "The top-level categories, or the children of one category."
+msgstr ""
+
+#: assets/src/blocks/category-list/edit.js:73
+#: build/blocks/category-list/index.js:1
+msgid "Top-level categories"
+msgstr ""
+
+#: assets/src/blocks/category-list/edit.js:78
+#: build/blocks/category-list/index.js:1
+msgid "Loading…"
+msgstr ""
+
+#: assets/src/blocks/category-list/edit.js:91
+#: build/blocks/category-list/index.js:1
+msgid "Levels"
+msgstr ""
+
+#: assets/src/blocks/category-list/edit.js:92
+#: build/blocks/category-list/index.js:1
+msgid "Levels under the first open as submenus. The phone menu shows them open."
+msgstr ""
+
+#: assets/src/blocks/category-list/edit.js:110
+#: build/blocks/category-list/index.js:1
+msgid "Hide empty categories"
+msgstr ""
+
+#: assets/src/blocks/category-list/edit.js:111
+#: build/blocks/category-list/index.js:1
+msgid "A category with products only in its children still shows."
+msgstr ""
+
 #: assets/src/blocks/changing-room-piece/edit.js:107
 #: assets/src/blocks/changing-room-piece/edit.js:166
 #: assets/src/blocks/showfloor-look/edit.js:132
@@ -3530,13 +3822,6 @@ msgstr ""
 #: assets/src/blocks/changing-room-piece/edit.js:135
 #: build/blocks/changing-room/index.js:8
 msgid "Product"
-msgstr ""
-
-#: assets/src/blocks/changing-room-piece/edit.js:137
-#: assets/src/blocks/showfloor-look/edit.js:208
-#: build/blocks/changing-room/index.js:8
-#: build/blocks/showfloor/index.js:5
-msgid "Search products"
 msgstr ""
 
 #: assets/src/blocks/changing-room-piece/edit.js:157
@@ -3668,13 +3953,6 @@ msgstr ""
 #: assets/src/blocks/changing-room/edit.js:317
 #: build/blocks/changing-room/index.js:8
 msgid "Pieces two steps round show smaller and faded. Phones show the near pieces only."
-msgstr ""
-
-#: assets/src/blocks/changing-room/edit.js:323
-#: assets/src/blocks/size-chart/inspector.js:152
-#: build/blocks/changing-room/index.js:8
-#: build/blocks/size-chart/index.js:2
-msgid "Show"
 msgstr ""
 
 #: assets/src/blocks/changing-room/edit.js:324
@@ -3931,101 +4209,122 @@ msgstr ""
 msgid "Swap motion"
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:45
+#: assets/src/blocks/delivery-line/edit.js:46
 #: build/blocks/delivery-line/index.js:1
 msgid "Lines"
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:46
+#: assets/src/blocks/delivery-line/edit.js:55
+#: assets/src/blocks/delivery-line/edit.js:89
 #: build/blocks/delivery-line/index.js:1
 msgid "Delivery date"
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:51
+#: assets/src/blocks/delivery-line/edit.js:59
 #: build/blocks/delivery-line/index.js:1
-msgid "Date"
+msgid "Shipping methods, with price and time"
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:56
+#: assets/src/blocks/delivery-line/edit.js:67
 #: build/blocks/delivery-line/index.js:1
-msgid "Latest date (arrives by)"
+msgid "Lists the methods for the shopper’s country, or the store’s until they give one. Methods that can’t ship this product are left out."
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:63
+#: assets/src/blocks/delivery-line/edit.js:80
 #: build/blocks/delivery-line/index.js:1
-msgid "Date range"
-msgstr ""
-
-#: assets/src/blocks/delivery-line/edit.js:74
-#: build/blocks/delivery-line/index.js:1
-msgid "Time left before the cut-off"
-msgstr ""
-
-#: assets/src/blocks/delivery-line/edit.js:76
-#: build/blocks/delivery-line/index.js:1
-msgid "Shows “Order within …” while today’s cut-off still counts."
+msgid "Cut-off line"
 msgstr ""
 
 #: assets/src/blocks/delivery-line/edit.js:82
 #: build/blocks/delivery-line/index.js:1
+msgid "Shows “Order within … to ship …” under the list while today’s cut-off still counts, then the day it ships."
+msgstr ""
+
+#: assets/src/blocks/delivery-line/edit.js:94
+#: build/blocks/delivery-line/index.js:1
+msgid "Date"
+msgstr ""
+
+#: assets/src/blocks/delivery-line/edit.js:99
+#: build/blocks/delivery-line/index.js:1
+msgid "Latest date (arrives by)"
+msgstr ""
+
+#: assets/src/blocks/delivery-line/edit.js:106
+#: build/blocks/delivery-line/index.js:1
+msgid "Date range"
+msgstr ""
+
+#: assets/src/blocks/delivery-line/edit.js:118
+#: build/blocks/delivery-line/index.js:1
+msgid "Time left before the cut-off"
+msgstr ""
+
+#: assets/src/blocks/delivery-line/edit.js:120
+#: build/blocks/delivery-line/index.js:1
+msgid "Shows “Order within …” while today’s cut-off still counts."
+msgstr ""
+
+#: assets/src/blocks/delivery-line/edit.js:126
+#: build/blocks/delivery-line/index.js:1
 msgid "Returns line"
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:86
+#: assets/src/blocks/delivery-line/edit.js:130
 #: build/blocks/delivery-line/index.js:1
 msgid "Link to the returns policy"
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:88
+#: assets/src/blocks/delivery-line/edit.js:132
 #: build/blocks/delivery-line/index.js:1
 msgid "Links to WooCommerce’s Refund and Returns page when it’s published."
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:96
+#: assets/src/blocks/delivery-line/edit.js:140
 #: build/blocks/delivery-line/index.js:1
 msgid "Pickup line"
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:98
+#: assets/src/blocks/delivery-line/edit.js:142
 #: build/blocks/delivery-line/index.js:1
 msgid "Shows when Local pickup is on in WooCommerce, with a location."
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:106
+#: assets/src/blocks/delivery-line/edit.js:150
 #: assets/src/blocks/showfloor/choices.js:33
 #: build/blocks/delivery-line/index.js:1
 #: build/blocks/showfloor/index.js:1
 msgid "Icons"
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:110
+#: assets/src/blocks/delivery-line/edit.js:154
 #: build/blocks/delivery-line/index.js:1
 msgid "Date format"
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:115
+#: assets/src/blocks/delivery-line/edit.js:159
 #: build/blocks/delivery-line/index.js:1
 msgid "Short, with the weekday"
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:122
+#: assets/src/blocks/delivery-line/edit.js:166
 #: build/blocks/delivery-line/index.js:1
 msgid "The site’s date format"
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:135
+#: assets/src/blocks/delivery-line/edit.js:179
 #: build/blocks/delivery-line/index.js:1
-msgid "Processing days, the cut-off time, working days, holidays, delivery days and the returns window are set once for the whole store."
+msgid "Processing days, the cut-off time, working days, holidays, delivery days, each shipping method’s delivery time and the returns window are set once for the whole store."
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:141
+#: assets/src/blocks/delivery-line/edit.js:185
 #: build/blocks/delivery-line/index.js:1
 msgid "Delivery dates settings"
 msgstr ""
 
-#: assets/src/blocks/delivery-line/edit.js:157
+#: assets/src/blocks/delivery-line/edit.js:201
 #: build/blocks/delivery-line/index.js:1
-msgid "Nothing to show: every line is off, or this product doesn’t ship."
+msgid "Nothing to show: every line is off, this product doesn’t ship, or no shipping method can take it."
 msgstr ""
 
 #: assets/src/blocks/escalator/edit.js:33
@@ -4056,7 +4355,7 @@ msgstr ""
 #: assets/src/blocks/escalator/edit.js:46
 #: assets/src/blocks/hanging-rail/edit.js:28
 #: assets/src/blocks/scroll-lookbook/edit.js:18
-#: assets/src/blocks/shelf-tag/edit.js:57
+#: assets/src/blocks/shelf-tag/edit.js:65
 #: assets/src/editor/cards.js:496
 #: build/blocks/escalator/index.js:1
 #: build/blocks/hanging-rail/index.js:1
@@ -4485,32 +4784,37 @@ msgstr ""
 msgid "Photos work in every shot: they zoom slowly as the page scrolls."
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:38
+#: assets/src/blocks/shelf-tag/edit.js:43
 #: build/blocks/shelf-tag/index.js:1
 msgid "New products"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:39
+#: assets/src/blocks/shelf-tag/edit.js:44
 #: build/blocks/shelf-tag/index.js:1
 msgid "Featured products"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:40
+#: assets/src/blocks/shelf-tag/edit.js:45
 #: build/blocks/shelf-tag/index.js:1
 msgid "Products with a tag"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:41
+#: assets/src/blocks/shelf-tag/edit.js:46
 #: build/blocks/shelf-tag/index.js:1
 msgid "Products in a category"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:42
+#: assets/src/blocks/shelf-tag/edit.js:47
 #: build/blocks/shelf-tag/index.js:1
 msgid "Products on sale"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:48
+#: assets/src/blocks/shelf-tag/edit.js:50
+#: build/blocks/shelf-tag/index.js:1
+msgid "Products in a shipping class"
+msgstr ""
+
+#: assets/src/blocks/shelf-tag/edit.js:56
 #: assets/src/editor/stock.js:13
 #: assets/src/editor/terms.js:79
 #: build/blocks/shelf-tag/index.js:1
@@ -4519,26 +4823,26 @@ msgstr ""
 msgid "Chip"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:51
+#: assets/src/blocks/shelf-tag/edit.js:59
 #: assets/src/editor/badge.js:12
 #: build/blocks/shelf-tag/index.js:1
 #: build/editor.js:10
 msgid "Ribbon"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:52
+#: assets/src/blocks/shelf-tag/edit.js:60
 #: build/blocks/shelf-tag/index.js:1
 msgid "Image"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:56
+#: assets/src/blocks/shelf-tag/edit.js:64
 #: assets/src/editor/cards.js:492
 #: build/blocks/shelf-tag/index.js:1
 #: build/editor.js:8
 msgid "Small"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:58
+#: assets/src/blocks/shelf-tag/edit.js:66
 #: assets/src/editor/cards.js:500
 #: assets/src/editor/catalog-sorting.js:136
 #: build/blocks/shelf-tag/index.js:1
@@ -4547,7 +4851,7 @@ msgstr ""
 msgid "Large"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:64
+#: assets/src/blocks/shelf-tag/edit.js:70
 #: assets/src/editor/badge.js:18
 #: assets/src/editor/stock.js:19
 #: build/blocks/shelf-tag/index.js:1
@@ -4555,7 +4859,7 @@ msgstr ""
 msgid "Top right"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:65
+#: assets/src/blocks/shelf-tag/edit.js:71
 #: assets/src/editor/badge.js:17
 #: assets/src/editor/stock.js:18
 #: build/blocks/shelf-tag/index.js:1
@@ -4563,7 +4867,7 @@ msgstr ""
 msgid "Top left"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:66
+#: assets/src/blocks/shelf-tag/edit.js:72
 #: assets/src/editor/badge.js:19
 #: assets/src/editor/stock.js:20
 #: build/blocks/shelf-tag/index.js:1
@@ -4571,7 +4875,7 @@ msgstr ""
 msgid "Bottom left"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:67
+#: assets/src/blocks/shelf-tag/edit.js:73
 #: assets/src/editor/badge.js:20
 #: assets/src/editor/stock.js:21
 #: build/blocks/shelf-tag/index.js:1
@@ -4579,57 +4883,104 @@ msgstr ""
 msgid "Bottom right"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:236
+#: assets/src/blocks/shelf-tag/edit.js:85
+#: build/blocks/shelf-tag/index.js:1
+msgid "Leave it empty to use the name of the tag or category."
+msgstr ""
+
+#: assets/src/blocks/shelf-tag/edit.js:91
+#: build/blocks/shelf-tag/index.js:1
+msgid "Leave it empty to use the name of the product’s shipping class."
+msgstr ""
+
+#: assets/src/blocks/shelf-tag/edit.js:97
+#: build/blocks/shelf-tag/index.js:1
+msgid "The tag shows on every product, so it needs its own text, such as Free shipping or Handmade."
+msgstr ""
+
+#: assets/src/blocks/shelf-tag/edit.js:114
+#: build/blocks/shelf-tag/index.js:1
+msgid "Pick a tag or category"
+msgstr ""
+
+#: assets/src/blocks/shelf-tag/edit.js:117
+#: build/blocks/shelf-tag/index.js:1
+msgid "Pick a shipping class"
+msgstr ""
+
+#: assets/src/blocks/shelf-tag/edit.js:120
+#: build/blocks/shelf-tag/index.js:1
+msgid "Add the tag’s text"
+msgstr ""
+
+#: assets/src/blocks/shelf-tag/edit.js:259
 #: build/blocks/shelf-tag/index.js:1
 msgid "Not shown on this product: the rule or the dates don’t match."
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:245
+#: assets/src/blocks/shelf-tag/edit.js:268
+#: assets/src/blocks/wardrobe/icons.js:36
 #: build/blocks/shelf-tag/index.js:1
+#: build/blocks/wardrobe/index.js:1
 msgid "Tag"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:249
+#: assets/src/blocks/shelf-tag/edit.js:272
 #: build/blocks/shelf-tag/index.js:1
 msgid "Show on"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:260
+#: assets/src/blocks/shelf-tag/edit.js:283
 #: build/blocks/shelf-tag/index.js:1
 msgid "How many best sellers"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:261
+#: assets/src/blocks/shelf-tag/edit.js:284
 #: build/blocks/shelf-tag/index.js:1
 msgid "The products that sold the most, counted from orders."
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:277
+#: assets/src/blocks/shelf-tag/edit.js:300
 #: build/blocks/shelf-tag/index.js:1
 msgid "New for how many days"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:278
+#: assets/src/blocks/shelf-tag/edit.js:301
 #: build/blocks/shelf-tag/index.js:1
 msgid "Counted from the day the product was published."
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:296
+#: assets/src/blocks/shelf-tag/edit.js:319
 #: build/blocks/shelf-tag/index.js:1
 msgid "Product tag"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:301
+#: assets/src/blocks/shelf-tag/edit.js:324
 #: build/blocks/shelf-tag/index.js:1
 msgid "Add the tag to products in Products > Tags, or many at once with Bulk edit."
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:305
+#: assets/src/blocks/shelf-tag/edit.js:328
 #: build/blocks/shelf-tag/index.js:1
 msgid "Products in its subcategories get the tag too."
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:321
+#: assets/src/blocks/shelf-tag/edit.js:345
+#: build/blocks/shelf-tag/index.js:1
+msgid "Shipping classes"
+msgstr ""
+
+#: assets/src/blocks/shelf-tag/edit.js:348
+#: build/blocks/shelf-tag/index.js:1
+msgid "A variation with no class of its own uses its product’s class."
+msgstr ""
+
+#: assets/src/blocks/shelf-tag/edit.js:352
+#: build/blocks/shelf-tag/index.js:1
+msgid "This store has no shipping classes yet. Add them in WooCommerce > Settings > Shipping > Classes."
+msgstr ""
+
+#: assets/src/blocks/shelf-tag/edit.js:385
 #: assets/src/blocks/showfloor/choices.js:34
 #: assets/src/blocks/showfloor/choices.js:50
 #: assets/src/blocks/showfloor/choices.js:62
@@ -4638,62 +4989,57 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:324
-#: build/blocks/shelf-tag/index.js:1
-msgid "Leave it empty to use the name of the tag or category."
-msgstr ""
-
-#: assets/src/blocks/shelf-tag/edit.js:338
+#: assets/src/blocks/shelf-tag/edit.js:395
 #: build/blocks/shelf-tag/index.js:1
 msgid "Dates"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:345
+#: assets/src/blocks/shelf-tag/edit.js:402
 #: build/blocks/shelf-tag/index.js:1
 msgid "Show from"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:356
+#: assets/src/blocks/shelf-tag/edit.js:413
 #: build/blocks/shelf-tag/index.js:1
 msgid "Show until"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:357
+#: assets/src/blocks/shelf-tag/edit.js:414
 #: build/blocks/shelf-tag/index.js:1
 msgid "Both days count, in the store’s timezone. Leave them empty to show the tag all the time. A cached page shows the tag until the cache refreshes."
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:397
+#: assets/src/blocks/shelf-tag/edit.js:454
 #: build/blocks/shelf-tag/index.js:1
 msgid "Change image"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:401
+#: assets/src/blocks/shelf-tag/edit.js:458
 #: build/blocks/shelf-tag/index.js:1
 msgid "Pick image"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:417
+#: assets/src/blocks/shelf-tag/edit.js:474
 #: build/blocks/shelf-tag/index.js:1
 msgid "Remove image"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:423
+#: assets/src/blocks/shelf-tag/edit.js:480
 #: build/blocks/shelf-tag/index.js:1
 msgid "Alternative text"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:424
+#: assets/src/blocks/shelf-tag/edit.js:481
 #: build/blocks/shelf-tag/index.js:1
 msgid "What the image says, for people who can’t see it. Empty uses the image’s own alt text, then the tag’s text."
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:436
+#: assets/src/blocks/shelf-tag/edit.js:493
 #: build/blocks/shelf-tag/index.js:1
 msgid "Image width"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:448
+#: assets/src/blocks/shelf-tag/edit.js:505
 #: assets/src/editor/badge.js:50
 #: assets/src/editor/stock.js:59
 #: build/blocks/shelf-tag/index.js:1
@@ -4701,24 +5047,19 @@ msgstr ""
 msgid "Corner"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:449
+#: assets/src/blocks/shelf-tag/edit.js:506
 #: build/blocks/shelf-tag/index.js:1
 msgid "Where the tag sits on the photo, when it is inside the Product Image block."
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:462
+#: assets/src/blocks/shelf-tag/edit.js:519
 #: build/blocks/shelf-tag/index.js:1
 msgid "Shine on hover"
 msgstr ""
 
-#: assets/src/blocks/shelf-tag/edit.js:463
+#: assets/src/blocks/shelf-tag/edit.js:520
 #: build/blocks/shelf-tag/index.js:1
 msgid "A light passes over the tag once when the card is hovered."
-msgstr ""
-
-#: assets/src/blocks/shelf-tag/edit.js:486
-#: build/blocks/shelf-tag/index.js:1
-msgid "Pick a tag or category"
 msgstr ""
 
 #: assets/src/blocks/showfloor-look/edit.js:141
@@ -4744,10 +5085,13 @@ msgid "Pick the products in this look. Until then, visitors see the figure and n
 msgstr ""
 
 #. translators: %s: product name.
+#. translators: %s: the tab's name.
 #: assets/src/blocks/showfloor-look/edit.js:195
+#: assets/src/blocks/tab-bar/edit.js:123
 #: assets/src/editor/extras.js:146
 #: build/blocks/matching-extras/index.js:6
 #: build/blocks/showfloor/index.js:5
+#: build/blocks/tab-bar/index.js:2
 #: build/editor.js:6
 #, js-format
 msgid "Remove %s"
@@ -4875,14 +5219,6 @@ msgstr ""
 #: assets/src/blocks/showfloor/choices.js:46
 #: build/blocks/showfloor/index.js:1
 msgid "Numbers"
-msgstr ""
-
-#: assets/src/blocks/showfloor/choices.js:51
-#: assets/src/blocks/showfloor/choices.js:61
-#: assets/src/editor/accordion.js:56
-#: build/blocks/showfloor/index.js:1
-#: build/editor.js:12
-msgid "Icon"
 msgstr ""
 
 #: assets/src/blocks/showfloor/choices.js:56
@@ -5155,12 +5491,16 @@ msgid "Auto, from the lines"
 msgstr ""
 
 #: assets/src/blocks/size-chart/inspector.js:47
+#: assets/src/editor/add-to-cart.js:219
 #: build/blocks/size-chart/index.js:1
+#: build/editor.js:12
 msgid "Top"
 msgstr ""
 
 #: assets/src/blocks/size-chart/inspector.js:48
+#: assets/src/editor/add-to-cart.js:218
 #: build/blocks/size-chart/index.js:1
+#: build/editor.js:12
 msgid "Bottom"
 msgstr ""
 
@@ -5298,7 +5638,7 @@ msgid "Fanned"
 msgstr ""
 
 #: assets/src/blocks/story-deck/edit.js:28
-#: assets/src/blocks/wardrobe/edit.js:169
+#: assets/src/blocks/wardrobe/edit.js:304
 #: build/blocks/story-deck/index.js:1
 #: build/blocks/wardrobe/index.js:1
 msgid "Flat"
@@ -5346,64 +5686,282 @@ msgstr ""
 msgid "Fanned cards under the top one lean out like a hand of cards. The deck never moves on its own: visitors flick the top card away or use the buttons and arrow keys."
 msgstr ""
 
-#: assets/src/blocks/wardrobe/edit.js:122
+#: assets/src/blocks/tab-bar/edit.js:28
+#: build/blocks/tab-bar/index.js:1
+msgid "Custom link"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:32
+#: build/blocks/tab-bar/index.js:1
+msgid "Opens the shop page."
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:33
+#: build/blocks/tab-bar/index.js:1
+msgid "Shows on product archives only, and opens the Product Filters block’s overlay."
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:37
+#: build/blocks/tab-bar/index.js:1
+msgid "Opens a search field with Purplish Instant Search."
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:41
+#: build/blocks/tab-bar/index.js:1
+msgid "Opens My account."
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:42
+#: build/blocks/tab-bar/index.js:1
+msgid "Shows the Mini-Cart’s count and opens its drawer. Goes to the Cart page when the page has no Mini-Cart."
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:46
+#: build/blocks/tab-bar/index.js:1
+msgid "Opens the phone menu of the page’s Navigation block. Hidden when the page has none."
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:54
+#: build/blocks/tab-bar/index.js:1
+msgid "Heart"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:55
+#: assets/src/blocks/wardrobe/icons.js:35
+#: build/blocks/tab-bar/index.js:1
+#: build/blocks/wardrobe/index.js:1
+msgid "Star"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:56
+#: build/blocks/tab-bar/index.js:1
+msgid "Pin"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:57
+#: build/blocks/tab-bar/index.js:1
+msgid "Chat"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:58
+#: assets/src/blocks/wardrobe/icons.js:37
+#: build/blocks/tab-bar/index.js:1
+#: build/blocks/wardrobe/index.js:1
+msgid "Gift"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:80
+#: build/blocks/tab-bar/index.js:1
+msgid "Shows on phones only, fixed to the bottom of the screen. Put it in the Footer template part so every page has it."
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:111
+#: build/blocks/tab-bar/index.js:1
+msgid "Move down"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:139
+#: assets/src/editor/buy-now.js:49
+#: build/blocks/tab-bar/index.js:2
+#: build/editor.js:1
+msgid "Label"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:156
+#: build/blocks/tab-bar/index.js:2
+msgid "URL"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:160
+#: build/blocks/tab-bar/index.js:2
+msgid "The tab shows once it has a URL."
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:199
+#: build/blocks/tab-bar/index.js:2
+msgid "Add a tab"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:204
+#: build/blocks/tab-bar/index.js:2
+msgid "Choose a tab"
+msgstr ""
+
+#. translators: %d: the most tabs the bar holds.
+#: assets/src/blocks/tab-bar/edit.js:219
+#: build/blocks/tab-bar/index.js:3
+#, js-format
+msgid "The bar holds %d tabs."
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:228
+#: build/blocks/tab-bar/index.js:3
+msgid "Labels under the icons"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/edit.js:232
+#: build/blocks/tab-bar/index.js:3
+msgid "Screen readers still read each label."
+msgstr ""
+
+#: assets/src/blocks/wardrobe/edit.js:43
+#: build/blocks/wardrobe/index.js:1
+msgid "Gifts"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/edit.js:198
 #: build/blocks/wardrobe/index.js:1
 msgid "Settings"
 msgstr ""
 
-#: assets/src/blocks/wardrobe/edit.js:125
-#: build/blocks/wardrobe/index.js:1
-msgid "Link"
-msgstr ""
-
-#: assets/src/blocks/wardrobe/edit.js:126
+#: assets/src/blocks/wardrobe/edit.js:202
 #: build/blocks/wardrobe/index.js:1
 msgid "Phones and the Navigation overlay show the label as a link to this page. Leave it empty for the shop page."
 msgstr ""
 
-#: assets/src/blocks/wardrobe/edit.js:138
+#: assets/src/blocks/wardrobe/edit.js:214
+#: build/blocks/wardrobe/index.js:1
+msgid "Keep the list open"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/edit.js:215
+#: build/blocks/wardrobe/index.js:1
+msgid "Shows the rows as a column with no button, for a sidebar or the home page."
+msgstr ""
+
+#: assets/src/blocks/wardrobe/edit.js:227
+#: build/blocks/wardrobe/index.js:1
+msgid "Icon rail on desktop"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/edit.js:228
+#: build/blocks/wardrobe/index.js:1
+msgid "Slims the column to its icons until a pointer or keyboard focus reaches it."
+msgstr ""
+
+#: assets/src/blocks/wardrobe/edit.js:242
+#: build/blocks/wardrobe/index.js:1
+msgid "Shows before the label. The icon rail shows the first letter of a row without one."
+msgstr ""
+
+#: assets/src/blocks/wardrobe/edit.js:262
 #: build/blocks/wardrobe/index.js:1
 msgid "Panel width"
 msgstr ""
 
-#: assets/src/blocks/wardrobe/edit.js:141
+#: assets/src/blocks/wardrobe/edit.js:266
 #: build/blocks/wardrobe/index.js:1
 msgid "Wide"
 msgstr ""
 
-#: assets/src/blocks/wardrobe/edit.js:143
+#: assets/src/blocks/wardrobe/edit.js:270
 #: build/blocks/wardrobe/index.js:1
 msgid "Content"
 msgstr ""
 
-#: assets/src/blocks/wardrobe/edit.js:146
+#: assets/src/blocks/wardrobe/edit.js:274
 #: build/blocks/wardrobe/index.js:1
 msgid "Full"
 msgstr ""
 
-#: assets/src/blocks/wardrobe/edit.js:154
+#: assets/src/blocks/wardrobe/edit.js:287
+#: build/blocks/wardrobe/index.js:1
+msgid "List look"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/edit.js:288
 #: build/blocks/wardrobe/index.js:1
 msgid "Panel look"
 msgstr ""
 
-#: assets/src/blocks/wardrobe/edit.js:157
+#: assets/src/blocks/wardrobe/edit.js:292
 #: build/blocks/wardrobe/index.js:1
 msgid "A flat sheet straight under the header."
 msgstr ""
 
-#: assets/src/blocks/wardrobe/edit.js:161
+#: assets/src/blocks/wardrobe/edit.js:296
 #: build/blocks/wardrobe/index.js:1
 msgid "A card with rounded corners and a soft shadow."
 msgstr ""
 
-#: assets/src/blocks/wardrobe/edit.js:183
+#: assets/src/blocks/wardrobe/edit.js:319
 #: build/blocks/wardrobe/index.js:1
 msgid "Menu label"
 msgstr ""
 
-#: assets/src/blocks/wardrobe/edit.js:184
+#: assets/src/blocks/wardrobe/edit.js:320
 #: build/blocks/wardrobe/index.js:1
 msgid "Add label…"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:38
+#: build/blocks/wardrobe/index.js:1
+msgid "Shirt"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:39
+#: build/blocks/wardrobe/index.js:1
+msgid "Bolt"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:40
+#: build/blocks/wardrobe/index.js:1
+msgid "Plug"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:41
+#: build/blocks/wardrobe/index.js:1
+msgid "Light bulb"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:42
+#: build/blocks/wardrobe/index.js:1
+msgid "Home"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:43
+#: build/blocks/wardrobe/index.js:1
+msgid "Phone"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:44
+#: build/blocks/wardrobe/index.js:1
+msgid "Laptop"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:45
+#: build/blocks/wardrobe/index.js:1
+msgid "TV"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:46
+#: build/blocks/wardrobe/index.js:1
+msgid "Speaker"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:47
+#: build/blocks/wardrobe/index.js:1
+msgid "Camera"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:48
+#: build/blocks/wardrobe/index.js:1
+msgid "Watch"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:49
+#: build/blocks/wardrobe/index.js:1
+msgid "Game controller"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:50
+#: build/blocks/wardrobe/index.js:1
+msgid "Tool"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/icons.js:51
+#: build/blocks/wardrobe/index.js:1
+msgid "Leaf"
 msgstr ""
 
 #: assets/src/editor/accordion-group.js:19
@@ -5634,117 +6192,137 @@ msgstr ""
 msgid "Sample log in and register forms"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:20
+#: assets/src/editor/add-to-cart.js:21
 #: build/editor.js:6
 msgid "Selected option"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:54
+#: assets/src/editor/add-to-cart.js:55
 #: build/editor.js:12
 msgid "Parts of the product page that take the color of the variation a shopper picks."
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:58
+#: assets/src/editor/add-to-cart.js:59
 #: build/editor.js:12
 msgid "The editor shows them in a sample color."
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:132
+#: assets/src/editor/add-to-cart.js:133
 #: build/editor.js:12
 msgid "Title on a color change"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:138
+#: assets/src/editor/add-to-cart.js:139
 #: build/editor.js:12
 msgid "Title and price rise"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:142
+#: assets/src/editor/add-to-cart.js:143
 #: build/editor.js:12
 msgid "Title comes into focus"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:155
+#: assets/src/editor/add-to-cart.js:156
 #: build/editor.js:12
 msgid "Mesh background"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:156
+#: assets/src/editor/add-to-cart.js:157
 #: build/editor.js:12
 msgid "Soft blobs of the color over the tint, which move to a new place on each color change."
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:166
+#: assets/src/editor/add-to-cart.js:167
 #: build/editor.js:12
 msgid "Glow ring on the button"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:167
+#: assets/src/editor/add-to-cart.js:168
 #: build/editor.js:12
 msgid "A soft ring of the color around the add to cart button. Products without a page color, and variable products before a pick, use the theme’s button color."
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:176
+#: assets/src/editor/add-to-cart.js:177
 #: build/editor.js:12
 msgid "Large buy row"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:177
+#: assets/src/editor/add-to-cart.js:178
 #: build/editor.js:12
 msgid "The quantity box and the add to cart button share one 52px height."
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:186
+#: assets/src/editor/add-to-cart.js:187
 #: build/editor.js:12
 msgid "Sticky bar on phones"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:187
+#: assets/src/editor/add-to-cart.js:188
 #: build/editor.js:12
 msgid "Once the add to cart button scrolls up out of view on a phone, a bar with the name, price and button stays at the bottom of the screen. On variable products it scrolls back to the options until a shopper picks them. The editor shows a sample under the block."
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:196
+#: assets/src/editor/add-to-cart.js:198
+#: build/editor.js:12
+msgid "Show on desktop too"
+msgstr ""
+
+#: assets/src/editor/add-to-cart.js:199
+#: build/editor.js:12
+msgid "The same bar on wider screens, with the product photo, once the add to cart button scrolls up out of view. It hides again when the button comes back."
+msgstr ""
+
+#: assets/src/editor/add-to-cart.js:211
+#: build/editor.js:12
+msgid "Desktop bar position"
+msgstr ""
+
+#: assets/src/editor/add-to-cart.js:212
+#: build/editor.js:12
+msgid "The bar slides in from this edge. At the top it sits below a header that stays in view. Visitors who ask for reduced motion see it appear without sliding."
+msgstr ""
+
+#: assets/src/editor/add-to-cart.js:228
 #: build/editor.js:12
 msgid "Liquid glass button"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:197
+#: assets/src/editor/add-to-cart.js:229
 #: build/editor.js:12
 msgid "A frosted fill with a highlight that follows the mouse. Visitors who ask for reduced motion see the plain button."
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:206
+#: assets/src/editor/add-to-cart.js:238
 #: build/editor.js:12
 msgid "Spectrum ring on the button"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:207
+#: assets/src/editor/add-to-cart.js:239
 #: build/editor.js:12
 msgid "A rainbow ring travels once around the button on hover."
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:217
+#: assets/src/editor/add-to-cart.js:249
 #: build/editor.js:12
 msgid "Googly eyes on the button"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:225
+#: assets/src/editor/add-to-cart.js:257
 #: build/editor.js:12
 msgid "Halo after adding to cart"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:226
+#: assets/src/editor/add-to-cart.js:258
 #: build/editor.js:12
 msgid "A ring leaves the button and fades each time the product goes into the cart."
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:235
+#: assets/src/editor/add-to-cart.js:267
 #: build/editor.js:12
 msgid "Color dots on options"
 msgstr ""
 
-#: assets/src/editor/add-to-cart.js:236
+#: assets/src/editor/add-to-cart.js:268
 #: build/editor.js:12
 msgid "A dot in each color before its name on the option buttons."
 msgstr ""
@@ -5755,7 +6333,7 @@ msgstr ""
 #: assets/src/editor/chips.js:43
 #: assets/src/editor/gallery.js:50
 #: assets/src/editor/reviews.js:8
-#: assets/src/editor/specs.js:8
+#: assets/src/editor/specs.js:13
 #: assets/src/editor/stock.js:11
 #: assets/src/editor/thumbs.js:8
 #: build/editor.js:6
@@ -5862,6 +6440,36 @@ msgstr ""
 #: assets/src/editor/buy-button.js:94
 #: build/editor.js:10
 msgid "Used by the glow ring and the liquid glass. Without one, they use the theme's text color."
+msgstr ""
+
+#: assets/src/editor/buy-now.js:34
+#: build/editor.js:1
+msgid "Buy now button"
+msgstr ""
+
+#: assets/src/editor/buy-now.js:35
+#: build/editor.js:1
+msgid "A second button under Add to cart. It adds the product with the picked options, quantity and ticked matching extras, then opens checkout. With the sticky bar on, it shows in the bar too."
+msgstr ""
+
+#: assets/src/editor/buy-now.js:63
+#: build/editor.js:1
+msgid "Button color"
+msgstr ""
+
+#: assets/src/editor/buy-now.js:64
+#: build/editor.js:1
+msgid "Text in black or white, whichever reads better. Leave it empty for the add to cart button’s color."
+msgstr ""
+
+#: assets/src/editor/buy-now.js:80
+#: build/editor.js:1
+msgid "Empty the cart first"
+msgstr ""
+
+#: assets/src/editor/buy-now.js:81
+#: build/editor.js:1
+msgid "Takes other products out of the cart, so checkout has only this one. Off keeps them."
 msgstr ""
 
 #: assets/src/editor/cards.js:29
@@ -6479,7 +7087,7 @@ msgstr ""
 
 #: assets/src/editor/checkout-page.js:24
 #: assets/src/editor/extras.js:294
-#: assets/src/editor/specs.js:10
+#: assets/src/editor/specs.js:15
 #: build/blocks/matching-extras/index.js:6
 #: build/editor.js:6
 #: build/editor.js:10
@@ -7394,7 +8002,7 @@ msgstr ""
 msgid "The theme’s outline button style, as on the Button block."
 msgstr ""
 
-#: assets/src/editor/preview.js:316
+#: assets/src/editor/preview.js:318
 #: build/editor.js:12
 msgid "Product name"
 msgstr ""
@@ -7459,19 +8067,24 @@ msgstr ""
 msgid "Ring draws each icon in a thin round ring in the icon color, and fills it on hover. Set the icon color to match the section."
 msgstr ""
 
-#: assets/src/editor/specs.js:9
+#: assets/src/editor/specs.js:14
 #: build/editor.js:10
 msgid "Striped"
 msgstr ""
 
-#: assets/src/editor/specs.js:26
+#: assets/src/editor/specs.js:32
 #: build/editor.js:12
 msgid "Table style"
 msgstr ""
 
-#: assets/src/editor/specs.js:27
+#: assets/src/editor/specs.js:33
 #: build/editor.js:12
 msgid "Striped shades every other row. Cards gives each row its own soft card."
+msgstr ""
+
+#: assets/src/editor/specs.js:48
+#: build/editor.js:12
+msgid "A heading above each group of rows, from your specification groups. Shows on the store, not in the editor."
 msgstr ""
 
 #: assets/src/editor/stock.js:37
@@ -7667,6 +8280,62 @@ msgstr ""
 msgid "Log in to see your orders and saved addresses."
 msgstr ""
 
+#: assets/src/blocks/category-list/block.json
+#: build/blocks/category-list/block.json
+msgctxt "block title"
+msgid "Category List"
+msgstr ""
+
+#: assets/src/blocks/category-list/block.json
+#: build/blocks/category-list/block.json
+msgctxt "block description"
+msgid "Your product categories as menu items. Goes inside a Navigation block or a Submenu, and new categories show up on their own."
+msgstr ""
+
+#: assets/src/blocks/category-list/block.json
+#: build/blocks/category-list/block.json
+msgctxt "block keyword"
+msgid "categories"
+msgstr ""
+
+#: assets/src/blocks/category-list/block.json
+#: build/blocks/category-list/block.json
+msgctxt "block keyword"
+msgid "product categories"
+msgstr ""
+
+#: assets/src/blocks/category-list/block.json
+#: assets/src/blocks/tab-bar/block.json
+#: build/blocks/category-list/block.json
+#: build/blocks/tab-bar/block.json
+msgctxt "block keyword"
+msgid "menu"
+msgstr ""
+
+#: assets/src/blocks/category-list/block.json
+#: assets/src/blocks/wardrobe/block.json
+#: build/blocks/category-list/block.json
+#: build/blocks/wardrobe/block.json
+msgctxt "block keyword"
+msgid "submenu"
+msgstr ""
+
+#: assets/src/blocks/category-list/block.json
+#: assets/src/blocks/tab-bar/block.json
+#: assets/src/blocks/wardrobe/block.json
+#: build/blocks/category-list/block.json
+#: build/blocks/tab-bar/block.json
+#: build/blocks/wardrobe/block.json
+msgctxt "block keyword"
+msgid "navigation"
+msgstr ""
+
+#: assets/src/blocks/category-list/block.json
+#: build/blocks/category-list/block.json
+msgctxt "block keyword"
+msgid "shop"
+msgstr ""
+
 #: assets/src/blocks/changing-room-piece/block.json
 #: build/blocks/changing-room-piece/block.json
 msgctxt "block title"
@@ -7778,7 +8447,7 @@ msgstr ""
 #: assets/src/blocks/delivery-line/block.json
 #: build/blocks/delivery-line/block.json
 msgctxt "block description"
-msgid "When an order arrives, as a date, with the returns policy and a pickup line when Local pickup is on. The dates come from WooCommerce > Settings > Shipping > Delivery dates."
+msgid "When an order arrives, as a date or as a list of shipping methods with their price and delivery time, with the returns policy and a pickup line when Local pickup is on. The dates come from WooCommerce > Settings > Shipping > Delivery dates."
 msgstr ""
 
 #: assets/src/blocks/delivery-line/block.json
@@ -7788,7 +8457,9 @@ msgid "delivery"
 msgstr ""
 
 #: assets/src/blocks/delivery-line/block.json
+#: assets/src/blocks/shelf-tag/block.json
 #: build/blocks/delivery-line/block.json
+#: build/blocks/shelf-tag/block.json
 msgctxt "block keyword"
 msgid "shipping"
 msgstr ""
@@ -7815,6 +8486,18 @@ msgstr ""
 #: build/blocks/delivery-line/block.json
 msgctxt "block keyword"
 msgid "cut-off"
+msgstr ""
+
+#: assets/src/blocks/delivery-line/block.json
+#: build/blocks/delivery-line/block.json
+msgctxt "block keyword"
+msgid "methods"
+msgstr ""
+
+#: assets/src/blocks/delivery-line/block.json
+#: build/blocks/delivery-line/block.json
+msgctxt "block keyword"
+msgid "rates"
 msgstr ""
 
 #: assets/src/blocks/delivery-line/block.json
@@ -8175,6 +8858,54 @@ msgctxt "block keyword"
 msgid "cards"
 msgstr ""
 
+#: assets/src/blocks/tab-bar/block.json
+#: build/blocks/tab-bar/block.json
+msgctxt "block title"
+msgid "Tab Bar"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/block.json
+#: build/blocks/tab-bar/block.json
+msgctxt "block description"
+msgid "A row of tabs fixed to the bottom of the screen on phones: Shop, Search, Account, Cart, Menu and Filters, plus your own links. Put it in the Footer template part so every page has it."
+msgstr ""
+
+#: assets/src/blocks/tab-bar/block.json
+#: build/blocks/tab-bar/block.json
+msgctxt "block keyword"
+msgid "tab bar"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/block.json
+#: build/blocks/tab-bar/block.json
+msgctxt "block keyword"
+msgid "bottom bar"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/block.json
+#: build/blocks/tab-bar/block.json
+msgctxt "block keyword"
+msgid "phone"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/block.json
+#: build/blocks/tab-bar/block.json
+msgctxt "block keyword"
+msgid "mobile"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/block.json
+#: build/blocks/tab-bar/block.json
+msgctxt "block keyword"
+msgid "cart"
+msgstr ""
+
+#: assets/src/blocks/tab-bar/block.json
+#: build/blocks/tab-bar/block.json
+msgctxt "block keyword"
+msgid "app"
+msgstr ""
+
 #: assets/src/blocks/wardrobe/block.json
 #: build/blocks/wardrobe/block.json
 msgctxt "block title"
@@ -8184,7 +8915,7 @@ msgstr ""
 #: assets/src/blocks/wardrobe/block.json
 #: build/blocks/wardrobe/block.json
 msgctxt "block description"
-msgid "A menu item that opens a big panel of blocks: category links, photo tiles, a look. Goes inside the Navigation block."
+msgid "A menu item that opens a big panel of blocks, or a department list whose rows each open a panel to the side. Goes inside the Navigation block."
 msgstr ""
 
 #: assets/src/blocks/wardrobe/block.json
@@ -8208,11 +8939,41 @@ msgstr ""
 #: assets/src/blocks/wardrobe/block.json
 #: build/blocks/wardrobe/block.json
 msgctxt "block keyword"
-msgid "submenu"
+msgid "department menu"
 msgstr ""
 
 #: assets/src/blocks/wardrobe/block.json
 #: build/blocks/wardrobe/block.json
 msgctxt "block keyword"
-msgid "navigation"
+msgid "all categories"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/block.json
+#: build/blocks/wardrobe/block.json
+msgctxt "block variation title"
+msgid "Department menu"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/block.json
+#: build/blocks/wardrobe/block.json
+msgctxt "block variation description"
+msgid "An \"All categories\" button with a list of departments. Each row opens its own panel to the side."
+msgstr ""
+
+#: assets/src/blocks/wardrobe/block.json
+#: build/blocks/wardrobe/block.json
+msgctxt "block variation keyword"
+msgid "all categories"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/block.json
+#: build/blocks/wardrobe/block.json
+msgctxt "block variation keyword"
+msgid "departments"
+msgstr ""
+
+#: assets/src/blocks/wardrobe/block.json
+#: build/blocks/wardrobe/block.json
+msgctxt "block variation keyword"
+msgid "vertical menu"
 msgstr ""
