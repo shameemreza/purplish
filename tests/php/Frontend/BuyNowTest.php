@@ -30,7 +30,10 @@ class BuyNowTest extends WP_UnitTestCase {
 		wp_dequeue_style( BlockEffects::HANDLE );
 		unset( $GLOBALS['post'], $_REQUEST[ BuyNow::FIELD ] );
 		$emptied = new \ReflectionProperty( BuyNow::class, 'emptied' );
-		$emptied->setAccessible( true );
+		// Private properties need this before PHP 8.1, and PHP 8.5 deprecates it.
+		if ( PHP_VERSION_ID < 80100 ) {
+			$emptied->setAccessible( true );
+		}
 		$emptied->setValue( null, false );
 		parent::tear_down();
 	}

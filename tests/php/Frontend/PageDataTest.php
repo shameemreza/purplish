@@ -328,7 +328,10 @@ class PageDataTest extends WP_UnitTestCase {
 		$this->go_to( get_permalink( $product->get_id() ) );
 
 		$block_options = new \ReflectionProperty( PageData::class, 'block_options' );
-		$block_options->setAccessible( true );
+		// Private properties need this before PHP 8.1, and PHP 8.5 deprecates it.
+		if ( PHP_VERSION_ID < 80100 ) {
+			$block_options->setAccessible( true );
+		}
 		try {
 			PageData::use_block_options(
 				array(
@@ -363,7 +366,10 @@ class PageDataTest extends WP_UnitTestCase {
 		wp_styles()->remove( PageData::HANDLE );
 
 		$block_options = new \ReflectionProperty( PageData::class, 'block_options' );
-		$block_options->setAccessible( true );
+		// Private properties need this before PHP 8.1, and PHP 8.5 deprecates it.
+		if ( PHP_VERSION_ID < 80100 ) {
+			$block_options->setAccessible( true );
+		}
 		try {
 			PageData::use_block_options( $options );
 			$page = new PageData();

@@ -349,7 +349,8 @@ class PatternsTest extends WP_UnitTestCase {
 			$this->assertStringContainsString( '<path ', $svg, $icon );
 			$this->assertStringContainsString( 'aria-hidden="true"', $svg, $icon );
 		}
-		$this->assertStringContainsString( '<path fill-rule="evenodd"', wp_get_icon( 'purplish/lock' ) );
+		// WordPress 7.2 prints the path's attributes in a different order.
+		$this->assertMatchesRegularExpression( '/<path [^>]*fill-rule="evenodd"/', wp_get_icon( 'purplish/lock' ) );
 	}
 
 	/**

@@ -190,7 +190,8 @@ class WardrobeTest extends WP_UnitTestCase {
 		$html = $this->render( array( 'label' => '<strong>Shop</strong><script>alert(1)</script>' ) );
 		$this->assertStringNotContainsString( '<strong>', $html );
 		$this->assertStringNotContainsString( '<script>', $html );
-		$this->assertStringContainsString( '<span class="wp-block-navigation-item__label">Shopalert(1)</span>', $html );
+		// WordPress 7.2 drops the script's text along with its tags.
+		$this->assertMatchesRegularExpression( '#<span class="wp-block-navigation-item__label">Shop(alert\\(1\\))?</span>#', $html );
 
 		$this->assertSame( '', $this->render( array( 'label' => '' ) ) );
 		$this->assertSame( '', $this->render( array( 'label' => '  <em></em> ' ) ) );

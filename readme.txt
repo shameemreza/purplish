@@ -2,9 +2,9 @@
 Contributors: shameemreza
 Tags: woocommerce, woocommerce blocks, blocks, design, product gallery
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -275,6 +275,17 @@ Purplish doesn't collect, store or send personal data. It sets no cookies and ma
 Thanks to [Luigi Teschio](https://x.com/gigitux) for the idea, from [a discussion on X](https://x.com/shameemdev/status/2116510521612755209): set each variation's color by hand, or read it from the photo.
 
 == Changelog ==
+
+= 1.4.3 =
+
+* New: A Buy now button for Add to Cart + Options. It adds the product with the picked options, quantity and ticked matching extras, then opens checkout, with its own label and color, an option to empty the cart first, and a copy in the sticky bar on phones.
+* New: Show on desktop too for the sticky bar on Add to Cart + Options. The bar shows on wider screens with the product photo, name, price, add to cart and Buy now, slides in from the bottom or the top once the buy row leaves the screen, and hides when it comes back. Reduced motion shows it without sliding.
+* New: Groups for Product Specifications. Set them once in WooCommerce > Settings > Products > Specification groups, each with a name, an optional icon and the global attributes, weight and dimensions it holds, and turn on Groups in the block's Purplish panel. Each group gets a heading row, rows no group holds go last under Other, and it works with the striped and card table styles.
+* New: Shipping class and All products rules for the Shelf Tag. Pick one or more shipping classes and the tag shows on products in them, with the class's name as its text unless you type your own, and a variation with no class of its own uses its product's class. All products shows the tag on every product, for store-wide labels such as Free shipping or Handmade. Both work with the start and end dates and every look.
+* New: A Methods look for the Delivery Line. It lists the shipping methods for the shopper's country, or the store's until they give one, each with its price for the product, or Free, or "Free over $100.00" when Free shipping has a minimum, and a delivery time set per method in WooCommerce > Settings > Shipping > Delivery dates. Methods that can't take the product's shipping class are left out, and an optional line under the list gives the time left before the cut-off, like "Order within 3 hours to ship Mon, Nov 23".
+* New: A Tab Bar block for phones. It sits at the bottom of the screen below 782px and holds up to six tabs, each an icon and a short label, picked from Shop, Search, Account, Cart, Menu, Filters and a link of your own. Cart shows the Mini-Cart count and opens the cart drawer, Search opens Instant Search in a sheet, and Menu opens the phone menu. Filters shows on the shop, category, tag and product search pages and opens the filters. Put it in the Footer template part, and the page gets room at the bottom so the bar never covers it.
+* New: A Department menu for Wardrobe. Add the Department menu variation to the Navigation block, and each row gets its own Wardrobe panel that opens beside the list. It opens on hover or click, like your other submenus. The list opens from an All categories button in the header, or stays open as a column with Keep the list open. On desktop, that column can shrink to a slim icon rail that widens when you point at it. Each row takes one of 18 line icons, or shows its first letter on the rail. On phones the rows open as accordions, with Categories and Menu tabs when the menu has other links. The arrow keys move between rows, Right opens a row's panel and Left goes back.
+* New: A Category List block for Navigation menus. It lists your product categories as menu items, from the top level or under one category, up to three levels deep, and new categories show up on their own.
 
 = 1.4.2 =
 
