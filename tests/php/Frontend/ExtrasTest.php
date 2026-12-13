@@ -29,7 +29,10 @@ class ExtrasTest extends WP_UnitTestCase {
 		wp_dequeue_style( BlockEffects::HANDLE . '-extras' );
 		unset( $GLOBALS['post'], $_REQUEST[ Extras::FIELD ], $_REQUEST['add-to-cart'] );
 		$added = new \ReflectionProperty( Extras::class, 'added' );
-		$added->setAccessible( true );
+		// Private properties need this before PHP 8.1, and PHP 8.5 deprecates it.
+		if ( PHP_VERSION_ID < 80100 ) {
+			$added->setAccessible( true );
+		}
 		$added->setValue( null, false );
 		parent::tear_down();
 	}
