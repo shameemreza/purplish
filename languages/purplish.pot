@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T03:54:48+00:00\n"
-"Project-Id-Version: Purplish - Block Design Toolkit for WooCommerce 1.4.3\n"
+"POT-Creation-Date: 2026-12-20T11:23:42+00:00\n"
+"Project-Id-Version: Purplish - Block Design Toolkit for WooCommerce 1.4.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/purplish\n"
 "X-Domain: purplish\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -473,7 +473,7 @@ msgstr ""
 #: assets/src/editor/badge.js:32
 #: assets/src/editor/button.js:112
 #: assets/src/editor/buy-button.js:79
-#: assets/src/editor/cards.js:522
+#: assets/src/editor/cards.js:528
 #: assets/src/editor/cart-page.js:70
 #: assets/src/editor/catalog-sorting.js:90
 #: assets/src/editor/checkout-page.js:90
@@ -1502,7 +1502,8 @@ msgstr ""
 #: assets/src/blocks/wardrobe/edit.js:248
 #: assets/src/editor/add-to-cart.js:93
 #: assets/src/editor/add-to-cart.js:136
-#: assets/src/editor/cards.js:685
+#: assets/src/editor/cards.js:132
+#: assets/src/editor/cards.js:691
 #: assets/src/editor/checkout-page.js:16
 #: assets/src/editor/checkout-page.js:23
 #: assets/src/editor/checkout-page.js:29
@@ -1605,7 +1606,7 @@ msgstr ""
 #: assets/src/blocks/changing-room/choices.js:28
 #: assets/src/blocks/color-dots/edit.js:30
 #: assets/src/editor/add-to-cart.js:97
-#: assets/src/editor/cards.js:427
+#: assets/src/editor/cards.js:433
 #: build/blocks/changing-room/index.js:1
 #: build/blocks/color-dots/index.js:1
 #: build/editor.js:8
@@ -1807,7 +1808,7 @@ msgstr ""
 #: assets/src/blocks/shelf-tag/edit.js:57
 #: assets/src/editor/account.js:56
 #: assets/src/editor/badge.js:9
-#: assets/src/editor/cards.js:567
+#: assets/src/editor/cards.js:573
 #: assets/src/editor/count.js:127
 #: assets/src/editor/stock.js:12
 #: assets/src/editor/terms.js:77
@@ -1941,7 +1942,7 @@ msgstr ""
 #: src/Admin/Settings.php:263
 #: assets/src/blocks/wardrobe/edit.js:303
 #: assets/src/editor/account.js:76
-#: assets/src/editor/cards.js:220
+#: assets/src/editor/cards.js:224
 #: build/blocks/wardrobe/index.js:1
 #: build/editor.js:6
 #: build/editor.js:8
@@ -2008,7 +2009,7 @@ msgstr ""
 
 #: src/Admin/Settings.php:284
 #: assets/src/editor/account.js:450
-#: assets/src/editor/cards.js:230
+#: assets/src/editor/cards.js:234
 #: assets/src/editor/pagination.js:59
 #: build/editor.js:6
 #: build/editor.js:8
@@ -2249,8 +2250,8 @@ msgstr ""
 #: assets/src/blocks/color-dots/edit.js:24
 #: assets/src/blocks/showfloor/choices.js:16
 #: assets/src/blocks/showfloor/choices.js:47
-#: assets/src/editor/cards.js:216
-#: assets/src/editor/cards.js:362
+#: assets/src/editor/cards.js:220
+#: assets/src/editor/cards.js:368
 #: assets/src/editor/pagination.js:58
 #: build/blocks/changing-room/index.js:1
 #: build/blocks/color-dots/index.js:1
@@ -3894,7 +3895,7 @@ msgid "Reveal from the top"
 msgstr ""
 
 #: assets/src/blocks/changing-room/choices.js:30
-#: assets/src/editor/cards.js:426
+#: assets/src/editor/cards.js:432
 #: build/blocks/changing-room/index.js:1
 #: build/editor.js:8
 msgid "Instant"
@@ -4046,7 +4047,7 @@ msgid "Look and color"
 msgstr ""
 
 #: assets/src/blocks/changing-room/edit.js:384
-#: assets/src/editor/cards.js:546
+#: assets/src/editor/cards.js:552
 #: build/blocks/changing-room/index.js:8
 #: build/editor.js:12
 msgid "Button look"
@@ -4356,7 +4357,7 @@ msgstr ""
 #: assets/src/blocks/hanging-rail/edit.js:28
 #: assets/src/blocks/scroll-lookbook/edit.js:18
 #: assets/src/blocks/shelf-tag/edit.js:65
-#: assets/src/editor/cards.js:496
+#: assets/src/editor/cards.js:502
 #: build/blocks/escalator/index.js:1
 #: build/blocks/hanging-rail/index.js:1
 #: build/blocks/scroll-lookbook/index.js:1
@@ -4547,7 +4548,7 @@ msgstr ""
 #: assets/src/blocks/escalator/edit.js:330
 #: assets/src/editor/button.js:86
 #: assets/src/editor/buy-button.js:93
-#: assets/src/editor/cards.js:724
+#: assets/src/editor/cards.js:730
 #: assets/src/editor/cart-page.js:87
 #: assets/src/editor/checkout-page.js:144
 #: assets/src/editor/drawer.js:88
@@ -4836,14 +4837,14 @@ msgid "Image"
 msgstr ""
 
 #: assets/src/blocks/shelf-tag/edit.js:64
-#: assets/src/editor/cards.js:492
+#: assets/src/editor/cards.js:498
 #: build/blocks/shelf-tag/index.js:1
 #: build/editor.js:8
 msgid "Small"
 msgstr ""
 
 #: assets/src/blocks/shelf-tag/edit.js:66
-#: assets/src/editor/cards.js:500
+#: assets/src/editor/cards.js:506
 #: assets/src/editor/catalog-sorting.js:136
 #: build/blocks/shelf-tag/index.js:1
 #: build/editor.js:8
@@ -6622,97 +6623,97 @@ msgstr ""
 msgid "Bag and sweep"
 msgstr ""
 
-#: assets/src/editor/cards.js:187
+#: assets/src/editor/cards.js:191
 #: build/editor.js:6
 msgid "Plays while the mouse is on the card, alongside the card effect. Off on touch screens; looks that move are off for visitors who ask for reduced motion."
 msgstr ""
 
-#: assets/src/editor/cards.js:192
+#: assets/src/editor/cards.js:196
 #: build/editor.js:6
 msgid "This card effect already moves the card on hover, so the card look is off. The photo and button looks still play."
 msgstr ""
 
-#: assets/src/editor/cards.js:197
+#: assets/src/editor/cards.js:201
 #: build/editor.js:6
 msgid "This card effect already changes the photo on hover, so the photo look is off. The card and button looks still play."
 msgstr ""
 
-#: assets/src/editor/cards.js:209
+#: assets/src/editor/cards.js:213
 #: build/editor.js:6
 msgid "Hover plays on"
 msgstr ""
 
-#: assets/src/editor/cards.js:225
+#: assets/src/editor/cards.js:229
 #: assets/src/editor/extras.js:309
 #: build/blocks/matching-extras/index.js:6
 #: build/editor.js:6
 msgid "Photo"
 msgstr ""
 
-#: assets/src/editor/cards.js:234
+#: assets/src/editor/cards.js:238
 #: build/editor.js:6
 msgid "All"
 msgstr ""
 
-#: assets/src/editor/cards.js:253
+#: assets/src/editor/cards.js:259
 #: build/editor.js:6
 msgid "Fades to the product’s first gallery photo on the store. Products without one keep their photo. The editor shows the main photo only."
 msgstr ""
 
-#: assets/src/editor/cards.js:294
+#: assets/src/editor/cards.js:300
 #: build/editor.js:6
 msgid "Ring inside the card"
 msgstr ""
 
-#: assets/src/editor/cards.js:295
+#: assets/src/editor/cards.js:301
 #: build/editor.js:6
 msgid "Draws the ring just inside the card’s edge, so it doesn’t reach the cards next to it. Ruled cards always draw it inside."
 msgstr ""
 
-#: assets/src/editor/cards.js:302
+#: assets/src/editor/cards.js:308
 #: build/editor.js:6
 msgid "Square ring"
 msgstr ""
 
-#: assets/src/editor/cards.js:303
+#: assets/src/editor/cards.js:309
 #: build/editor.js:6
 msgid "Uses the theme’s corner size from theme.json, or square corners without one."
 msgstr ""
 
-#: assets/src/editor/cards.js:310
+#: assets/src/editor/cards.js:316
 #: build/editor.js:6
 msgid "Full color ring"
 msgstr ""
 
-#: assets/src/editor/cards.js:311
+#: assets/src/editor/cards.js:317
 #: build/editor.js:6
 msgid "The effect color at full strength instead of a light tint."
 msgstr ""
 
 #. translators: %d: the grid's own column count.
-#: assets/src/editor/cards.js:335
+#: assets/src/editor/cards.js:341
 #: build/editor.js:7
 #, js-format
 msgid "Two buttons beside Sort by switch the grid between its %d columns and these. The choice lasts for the visit. Phones keep their grid."
 msgstr ""
 
-#: assets/src/editor/cards.js:342
+#: assets/src/editor/cards.js:348
 #: build/editor.js:7
 msgid "Needs the Grid layout."
 msgstr ""
 
-#: assets/src/editor/cards.js:344
+#: assets/src/editor/cards.js:350
 #: build/editor.js:7
 msgid "Roster lays the cards out as its own list."
 msgstr ""
 
-#: assets/src/editor/cards.js:353
+#: assets/src/editor/cards.js:359
 #: build/editor.js:7
 msgid "Grid switch"
 msgstr ""
 
 #. translators: %s: a column count.
-#: assets/src/editor/cards.js:366
+#: assets/src/editor/cards.js:372
 #: build/editor.js:8
 #, js-format
 msgid "%s column"
@@ -6720,218 +6721,218 @@ msgid_plural "%s columns"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/src/editor/cards.js:395
+#: assets/src/editor/cards.js:401
 #: build/editor.js:8
 msgid "The new results fade in."
 msgstr ""
 
-#: assets/src/editor/cards.js:396
+#: assets/src/editor/cards.js:402
 #: build/editor.js:8
 msgid "The cards come up one after another."
 msgstr ""
 
-#: assets/src/editor/cards.js:397
+#: assets/src/editor/cards.js:403
 #: build/editor.js:8
 msgid "Cards that stay glide to their new places, and new ones fade in."
 msgstr ""
 
-#: assets/src/editor/cards.js:407
+#: assets/src/editor/cards.js:413
 #: build/editor.js:8
 msgid "How the cards change when shoppers filter, sort or change page. Visitors who ask for reduced motion see the swap without motion."
 msgstr ""
 
-#: assets/src/editor/cards.js:412
+#: assets/src/editor/cards.js:418
 #: build/editor.js:8
 msgid "Force page reload is on, so each change loads a new page."
 msgstr ""
 
-#: assets/src/editor/cards.js:421
+#: assets/src/editor/cards.js:427
 #: build/editor.js:8
 msgid "Results change"
 msgstr ""
 
-#: assets/src/editor/cards.js:428
+#: assets/src/editor/cards.js:434
 #: assets/src/editor/heading.js:9
 #: build/editor.js:8
 #: build/editor.js:10
 msgid "Rise"
 msgstr ""
 
-#: assets/src/editor/cards.js:429
+#: assets/src/editor/cards.js:435
 #: build/editor.js:8
 msgid "Move"
 msgstr ""
 
-#: assets/src/editor/cards.js:449
+#: assets/src/editor/cards.js:455
 #: build/editor.js:8
 msgid "A fifth of the next card shows at the end."
 msgstr ""
 
-#: assets/src/editor/cards.js:450
+#: assets/src/editor/cards.js:456
 #: build/editor.js:8
 msgid "A third of the next card shows at the end."
 msgstr ""
 
-#: assets/src/editor/cards.js:451
+#: assets/src/editor/cards.js:457
 #: build/editor.js:8
 msgid "Half of the next card shows at the end."
 msgstr ""
 
-#: assets/src/editor/cards.js:455
+#: assets/src/editor/cards.js:461
 #: build/editor.js:8
 msgid "The carousel ends on part of the next card, so shoppers can see there’s more to swipe. Cards line up from the start edge and arrows, swipe and keys land on a card."
 msgstr ""
 
-#: assets/src/editor/cards.js:460
+#: assets/src/editor/cards.js:466
 #: build/editor.js:8
 msgid "Needs the Carousel layout."
 msgstr ""
 
-#: assets/src/editor/cards.js:462
+#: assets/src/editor/cards.js:468
 #: build/editor.js:8
 msgid "This card effect places the cards itself, centered on one card."
 msgstr ""
 
-#: assets/src/editor/cards.js:472
+#: assets/src/editor/cards.js:478
 #: build/editor.js:8
 msgid "Show part of the next card"
 msgstr ""
 
-#: assets/src/editor/cards.js:485
+#: assets/src/editor/cards.js:491
 #: build/editor.js:8
 msgid "Peek size"
 msgstr ""
 
-#: assets/src/editor/cards.js:525
+#: assets/src/editor/cards.js:531
 #: build/editor.js:12
 msgid "Button on the photo"
 msgstr ""
 
-#: assets/src/editor/cards.js:528
+#: assets/src/editor/cards.js:534
 #: build/editor.js:12
 msgid "Details on the photo already puts the button on the photo."
 msgstr ""
 
-#: assets/src/editor/cards.js:532
+#: assets/src/editor/cards.js:538
 #: build/editor.js:12
 msgid "Title and price on one line, and add to cart on the photo. It shows on hover, and always on touch screens."
 msgstr ""
 
-#: assets/src/editor/cards.js:549
+#: assets/src/editor/cards.js:555
 #: build/editor.js:12
 msgid "A full-width bar across the bottom of the photo that slides up on hover."
 msgstr ""
 
-#: assets/src/editor/cards.js:553
+#: assets/src/editor/cards.js:559
 #: build/editor.js:12
 msgid "A small frosted button on the bottom right of the photo."
 msgstr ""
 
-#: assets/src/editor/cards.js:571
+#: assets/src/editor/cards.js:577
 #: assets/src/editor/filters.js:43
 #: build/editor.js:12
 msgid "Bar"
 msgstr ""
 
-#: assets/src/editor/cards.js:578
+#: assets/src/editor/cards.js:584
 #: assets/src/editor/pagination.js:73
 #: build/editor.js:12
 msgid "Outline button"
 msgstr ""
 
-#: assets/src/editor/cards.js:579
+#: assets/src/editor/cards.js:585
 #: build/editor.js:12
 msgid "Add to cart runs the width of the card with a thin edge in the text color and no fill. It fills with the effect color on hover and keyboard focus."
 msgstr ""
 
-#: assets/src/editor/cards.js:591
+#: assets/src/editor/cards.js:597
 #: build/editor.js:12
 msgid "Details on the photo"
 msgstr ""
 
-#: assets/src/editor/cards.js:594
+#: assets/src/editor/cards.js:600
 #: build/editor.js:12
 msgid "Roster shows the names as its own list, so it keeps the details where they are."
 msgstr ""
 
-#: assets/src/editor/cards.js:598
+#: assets/src/editor/cards.js:604
 #: build/editor.js:12
 msgid "Title, price and add to cart sit on the bottom of the photo over a soft shade. They show on hover, and always on touch screens."
 msgstr ""
 
-#: assets/src/editor/cards.js:610
+#: assets/src/editor/cards.js:616
 #: build/editor.js:12
 msgid "Ruled cards"
 msgstr ""
 
-#: assets/src/editor/cards.js:613
+#: assets/src/editor/cards.js:619
 #: build/editor.js:12
 msgid "Roster shows the cards as its own list, so it keeps its spacing."
 msgstr ""
 
-#: assets/src/editor/cards.js:617
+#: assets/src/editor/cards.js:623
 #: build/editor.js:12
 msgid "Thin lines between the cards instead of the gap, with no line on the outer edges. Each card’s button sits at its foot, so the buttons in a row line up. Phones show two cards a row. The Carousel layout keeps its own spacing."
 msgstr ""
 
-#: assets/src/editor/cards.js:631
+#: assets/src/editor/cards.js:637
 #: build/editor.js:12
 msgid "Tablet columns"
 msgstr ""
 
-#: assets/src/editor/cards.js:632
+#: assets/src/editor/cards.js:638
 #: build/editor.js:12
 msgid "Cards a row from 600 to 1023 pixels wide, with the lines counted for it. Pick fewer than the grid’s columns so names don’t wrap. The editor’s Tablet preview shows it."
 msgstr ""
 
-#: assets/src/editor/cards.js:642
+#: assets/src/editor/cards.js:648
 #: build/editor.js:12
 msgid "Same as the grid"
 msgstr ""
 
-#: assets/src/editor/cards.js:652
+#: assets/src/editor/cards.js:658
 #: build/editor.js:12
 msgid "Closing rule"
 msgstr ""
 
-#: assets/src/editor/cards.js:653
+#: assets/src/editor/cards.js:659
 #: build/editor.js:12
 msgid "Keeps the line under the last row, so the grid ends closed, like a ledger."
 msgstr ""
 
-#: assets/src/editor/cards.js:666
+#: assets/src/editor/cards.js:672
 #: assets/src/editor/gallery.js:24
 #: build/editor.js:6
 #: build/editor.js:12
 msgid "Photo wash"
 msgstr ""
 
-#: assets/src/editor/cards.js:667
+#: assets/src/editor/cards.js:673
 #: build/editor.js:12
 msgid "A light tint of the effect color behind each photo, with the photo blended into it, so photos on a white background take the tint."
 msgstr ""
 
-#: assets/src/editor/cards.js:677
+#: assets/src/editor/cards.js:683
 #: build/editor.js:12
 msgid "Card effect"
 msgstr ""
 
-#: assets/src/editor/cards.js:678
+#: assets/src/editor/cards.js:684
 #: build/editor.js:12
 msgid "Carousel effects need the Carousel layout and leave a grid as it is. Roster and Unfold need the Grid layout, and Roster shows the plain grid on phones and touch screens. Momentum, Helix and Reel can also be dragged with the mouse. Visitors who ask for reduced motion see no movement."
 msgstr ""
 
-#: assets/src/editor/cards.js:706
+#: assets/src/editor/cards.js:712
 #: build/editor.js:12
 msgid "Card hover fills the button"
 msgstr ""
 
-#: assets/src/editor/cards.js:710
+#: assets/src/editor/cards.js:716
 #: build/editor.js:12
 msgid "Hovering anywhere on a card fills its add to cart button with the effect color. Off on touch screens."
 msgstr ""
 
-#: assets/src/editor/cards.js:725
+#: assets/src/editor/cards.js:731
 #: build/editor.js:12
 msgid "Used by the button fill, the magnetic panel, the color reveal, the clothes line pegs, the card folder, the bookmark and the hover looks. Without one, the hover looks use the theme’s text color. On a product page with a variation color, that color is used instead."
 msgstr ""

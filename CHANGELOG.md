@@ -2,6 +2,12 @@
 
 Every change to Purplish that a user or contributor would notice. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.4.4] - 2026-12-20
+
+### Fixed
+
+- The Card, Photo and Button on hover lists in the Purplish panel now start with None. A part with no look saved shows None instead of its first look, which the store never drew, and None takes a look off again.
+
 ## [1.4.3] - 2026-12-13
 
 ### Added
