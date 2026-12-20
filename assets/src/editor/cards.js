@@ -127,6 +127,10 @@ const LOOKS = {
 	},
 };
 
+// Shown first in each look list, so a part with no saved look reads as off
+// instead of as its first look, which the store would not draw.
+const NO_LOOK = { value: '', label: __( 'None', 'purplish' ) };
+
 /**
  * The parts a hover target covers.
  *
@@ -245,9 +249,11 @@ function HoverControls( { saved, save } ) {
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
 							label={ label }
-							value={ values[ key ] || options[ 0 ].value }
-							options={ options }
-							onChange={ ( look ) => update( { [ key ]: look } ) }
+							value={ values[ key ] || '' }
+							options={ [ NO_LOOK, ...options ] }
+							onChange={ ( look ) =>
+								update( { [ key ]: look || undefined } )
+							}
 							help={
 								'photo' === part && 'second' === values[ key ]
 									? __(
